@@ -6,7 +6,7 @@ Spelet är förberett för att packas som app med **Capacitor**. Lägg spelet **
 
 | Vad | Hur |
 |---|---|
-| Fungerar offline | Typsnittet ligger inbäddat i filen. Spelet gör inga nätverksanrop alls. |
+| Fungerar offline | Typsnittet ligger inbäddat i filen. Spelet gör inga egna nätverksanrop. Bara köpet går via App Store, och gratisdelen fungerar utan nät. |
 | Ljud även när iPhonen står på ljudlöst | `navigator.audioSession.type = 'playback'` sätts innan ljudet startar |
 | Vibration på iPhone | Om pluginet `Haptics` finns används det, annars `navigator.vibrate` |
 | Sparning som inte försvinner | Sparningen speglas till pluginet `Preferences` och läses tillbaka om iOS har rensat webbvyns lagring |
@@ -56,3 +56,70 @@ Kör `cp` och `npx cap sync ios` igen varje gång spelet har uppdaterats.
 iOS-projektet finns i `ios/App/App.xcodeproj` med Bundle ID `com.nomarcus.klamp`.
 Använd en Mac med Xcode för att köra och signera. För lokal uppdatering: `npm ci`, `npm run build:ios`, `npx cap sync ios`, `npx cap open ios`.
 I Codemagic: välj arbetsflödet **Klamp - Internal TestFlight** på releasegrenen. Apple-integrationen behöver rätt team och en distributionsprofil för Klamp. Arbetsflödet laddar upp en intern testbuild, utan att skicka till beta- eller App Store-granskning. Lägg till den behandlade builden i **Klamp Internal** om den inte tilldelas automatiskt.
+
+## Köp i appen: hela sagan
+
+Spelet är gratis att ladda ner. Övningen och **kapitel 1, Midgard** (`SAGA` med `ch:0`) är gratis. Kapitlet har fyra banor och minispelet Jarlens gästabud. Resten av sagan låses upp med **ett enda engångsköp**:
+
+| | |
+|---|---|
+| Produkt-ID | `com.nomarcus.klamp.fullgame` |
+| Typ | Non-Consumable (permanent) |
+| Pris | 39 kr i Sverige. Spelet visar alltid Apples lokaliserade pris (`displayPrice`). |
+| Annonser och abonnemang | Inga |
+
+### Hur det fungerar
+
+- **Spärren** sitter i `index.html` (sök på `IAP` och "hela sagan: köpkortet"):
+  - Den gäller bara i appen. På webben är allt öppet som förut.
+  - `nodeOpen`, `startNode`, `startLevel`, `startMini`, `openNode`, minispelsmenyn och Nästa-knappen frågar alla `nodeLocked()`.
+  - Därför kan varken kartan, minispelsmenyn, "Öppna alla banor" eller en gammal sparfil öppna betalinnehållet före köp. Framstegen i en gammal sparfil finns kvar och syns igen efter köpet.
+- **Köpkortet** visas först när spelaren vill gå vidare till kapitel 2: Nästa efter Gravhögen, eller ett tryck på en låst nod när kapitel 1 är klart. Kortet har tre knappar:
+  - **Lås upp hela sagan** med priset
+  - **Fortsätt spela gratis**
+  - **Återställ köp**
+
+  Återställ köp finns också i Inställningar → Hela sagan.
+- **StoreKit 2** sitter i `ios/App/App/KlampStorePlugin.swift`, som registreras i `MainViewController.swift` (Main.storyboard pekar på den).
+  - Köprätten läses alltid från `Transaction.currentEntitlements`, alltså bara verifierade och inte återkallade köp. Den läses vid start, när appen kommer tillbaka från bakgrunden och via `Transaction.updates`.
+  - Spelets sparfil lagrar aldrig köpet.
+- **Fel och specialfall:**
+  - Avbrutet köp: ingenting låses upp och ingenting dras.
+  - Väntande köp (Be om lov): sagan låses upp av sig själv när köpet godkänns.
+  - Inget nät: spelaren får ett meddelande och knappen Försök igen.
+  - Återbetalt köp: sagan låses igen.
+  - I alla dessa fall går gratisdelen att spela som vanligt.
+
+### Testa lokalt i Xcode (ingen App Store Connect behövs)
+
+Schemat **App** pekar redan på `ios/App/App/KlampStore.storekit` (Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration). Testfilen använder butiken Sverige, så priset visas som 39,00 kr.
+
+1. Kör `npm ci`, `npm run build:ios`, `npx cap sync ios` och `npx cap open ios`. Kör sedan på en simulator.
+2. Spela kapitel 1 utan köp. Kartan och minispelsmenyn visar resten som låst.
+3. Tryck på Nästa efter Gravhögen. Köpkortet ska visa 39,00 kr.
+   - **Avbryt** i köprutan: meddelandet "Köpet avbröts".
+   - **Köp**: "Tack!" och sedan "Fortsätt sagan", som öppnar kapitel 2.
+4. Stäng appen helt och starta igen. Den ska fortfarande vara upplåst, och guld och stjärnor ska finnas kvar.
+5. Gå till Debug → StoreKit → Manage Transactions, välj köpet och **Refund Purchases** eller ta bort det. Sagan ska låsas igen.
+6. Gör samma sak igen och tryck **Återställ köp**.
+7. Väntande köp: Editor → **Enable Ask to Buy**, köp, och godkänn sedan i Manage Transactions. Sagan ska låsas upp av sig själv.
+8. Fel: Editor → **Fail Transactions** och välj till exempel Network Error. Prova också flygplansläge med kapitel 1.
+
+`python3 tests/iap_flow.py` och `python3 tests/iap_chapter.py` testar samma flöden i webbläsaren med testbutiken `tests/iap_mock.js`.
+
+I Codemagic finns arbetsflödet **Klamp - Purchase check**. Det bygger appen för simulatorn utan signering och laddar inte upp något. Använd det för att se att Swift-koden kompilerar.
+
+### Det här behöver göras hos Apple
+
+1. **Avtal:** Business → Agreements. Avtalet *Paid Applications* måste vara aktivt, och bank- och skatteuppgifterna måste vara ifyllda. Annars går inga köp att hämta.
+2. **Köpet:** App Store Connect → Klamp → Monetization → In-App Purchases → +.
+   - Typ: Non-Consumable
+   - Reference Name: `Klamp Full Saga`
+   - Product ID: `com.nomarcus.klamp.fullgame`
+3. **Pris:** välj Sverige som baspris, 39 kr. Apple räknar fram priser för andra länder.
+4. **Lokalisering:** Display Name "Full saga" / "Hela sagan" och en kort beskrivning på engelska och svenska.
+5. **Granskning:** lägg till en skärmdump av köpkortet och en rad i Review Notes, till exempel "Play chapter 1 (4 battles + 1 mini-game). Tap Next after The Barrow to see the purchase."
+6. **Första köpet skickas med en ny appversion** (In-App Purchases-sektionen på versionen).
+7. **Sandbox:** Users and Access → Sandbox → Testers. TestFlight-byggen använder sandbox automatiskt, och testköp kostar ingenting.
+8. **Capability:** kontrollera att App ID:t `com.nomarcus.klamp` har In-App Purchase påslaget. Det brukar vara på som standard.
+9. **Integritetspolicyn** kan behöva en mening om att köp hanteras av Apple och att spelet inte sparar några betaluppgifter. "Data Not Collected" gäller fortfarande.

@@ -32,6 +32,7 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 | spelets logik | Hövding → du → truppen, `press()`, cykler och slots, kombo, berserk, KLAMP-blast, superkraft |
 | fritt spel | Banor med `free:true` i `LEVELS` (just nu `fri1`, "Den tysta trumman"). Där trummar hövdingen inte: cykeln är två takter, du och sedan truppen. Du väljer kommandot ur minnet. `freeStep`, `beginFree`, `freePress`, `resolveFree`, `freeAttacks`. Anfallen bestäms en takt i förväg med `decide()` och visas som ett **!** över fienden: gult betyder SKÖLD, rött betyder RETRÄTT. `freeSuggest()` är bara till för testbotten (`__fbot`) |
 | pixelvärlden | Sprites och ritning med `hero()` och mer |
+| gratisdel och köp | `IAP`, `fullGame()`, `nodeLocked(n)`, `miniFree(typ, v)`, `showBuy(n)`. Övningen och kapitel 1 (`ch:0`) är gratis i appen, och resten kräver köpet `com.nomarcus.klamp.fullgame`. Spärren gäller bara i appen (pluginet `KlampStore` i `ios/App/App/KlampStorePlugin.swift`), så på webben är allt öppet. Köprätten kommer alltid från StoreKit och sparas aldrig i `REC` eller `SAVE`. Se APP.md |
 | minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning). Efter en vunnen omgång kan man fortsätta i endless med samma trummor: `startMini(typ, {v:'e', cont:1, from})` |
 | minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten. Mjödhallen har fyra låtar i `HALL_SONGS`, och valet sparas i `SET.hallSong` |
 | äventyrskartan v2 | `drawMap`, `mapFrame`: dimma, landmärken, truppen som går |
@@ -51,6 +52,7 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 - **Titta på resultatet:** ta skärmdumpar i mobilformat (390×844). Marcus spelar mest på mobil.
 - Testkroken `window.__klamp` exponerar intern state för bottarna. Ta inte bort den.
 - **Inga externa resurser:** spelet ska fungera offline som app, så lägg inte till typsnitt, bilder eller skript från nätet. Bädda in dem i filen i stället.
+- **Gratisdelen:** lägg inte nytt betalinnehåll i kapitel 1, och starta aldrig en bana eller ett minispel förbi `startNode`, `startLevel` eller `startMini`, eftersom spärren sitter där. Kör `python3 tests/iap_flow.py` efter ändringar i sagan, kartan, minispelsmenyn eller resultatskärmen.
 - **App-kopplingar:** `capPlug('Haptics' | 'Preferences')` används bara i appen (Capacitor), och all sparning går via `store`. Se `APP.md` och kör `python3 tests/app_check.py` efter ändringar i sparning, ljudstart eller vibration.
 
 ### Publicera alltid direkt

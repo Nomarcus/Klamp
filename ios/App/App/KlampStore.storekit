@@ -1,0 +1,41 @@
+{
+  "identifier" : "6E1B7A3C",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "39.0",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Unlock the whole saga: six more chapters, all battles and every mini-game.",
+          "displayName" : "Full saga",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Lås upp hela sagan: sex kapitel till, alla banor och alla minispel.",
+          "displayName" : "Hela sagan",
+          "locale" : "sv"
+        }
+      ],
+      "productID" : "com.nomarcus.klamp.fullgame",
+      "referenceName" : "Klamp Full Saga",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "sv_SE",
+    "_storefront" : "SWE"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

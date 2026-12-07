@@ -217,6 +217,15 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .mtroop{position:absolute;width:44px;height:52px;transform:translate(-50%,-100%);image-rendering:pixelated;z-index:3;pointer-events:none;animation:tbob .45s ease-in-out infinite alternate}
 .ncard{position:fixed;left:50%;bottom:calc(var(--sb) + 12px);transform:translateX(-50%);width:min(520px,calc(100vw - 20px));z-index:30;background:#fff6dc;color:#1b1024;border:3px solid #1b1024;border-radius:12px;box-shadow:0 6px 0 #07040a,0 0 0 100vmax rgba(8,4,14,.35);padding:12px 14px;font:700 16px/1.3 "Pixelify Sans",monospace}
 .ncard.intro{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+.ncard.buy{max-height:calc(100dvh - 24px);overflow:auto;z-index:40}
+.buyl{list-style:none;margin:2px 0 8px;padding:0;font-size:14px;font-weight:500;line-height:1.3}
+.buyl li{position:relative;padding:3px 0 3px 20px}
+.buyl li:before{content:'';position:absolute;left:3px;top:8px;width:6px;height:6px;background:#ffcc4d;border:2px solid #1b1024}
+.ncard .bst{min-height:20px;margin:4px 0 8px;font-size:14px;color:#a8341c}
+.ncard .bst.ok{color:#2c7a2c}
+#buyGo{width:100%}
+.bacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ncard .bacts .btn{background:#e8dcc4;color:#1b1024;border-color:#1b1024;font-size:14px;min-height:42px;padding:0 6px}
 .nci{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
 .nci canvas{width:52px;height:52px;image-rendering:pixelated;background:#3a2a44;border:3px solid #1b1024;border-radius:8px}
 .nct small{display:block;color:#a8341c;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
@@ -424,6 +433,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
       <div class="row"><span class="lb" id="lOpen" data-tx="s_open">Open all levels (test mode)</span><button class="sw" role="switch" data-t="allOpen" aria-labelledby="lOpen"></button><small data-tx="s_open_s"></small></div>
       <div class="row"><span class="lb" data-tx="s_tgold">Test gold</span><button class="btn sm" id="bGold">+500</button><small data-tx="s_tgold_s"></small></div>
       <div class="row"><span class="lb" id="lCalm" data-tx="s_calm">Calmer effects</span><button class="sw" role="switch" data-t="calm" aria-labelledby="lCalm"></button><small data-tx="s_calm_s"></small></div>
+      <div class="row" id="rowIap" hidden><span class="lb" data-tx="s_iap">Full saga</span><span class="val" id="vIap"></span><button class="btn sm" id="bRestore" data-tx="iap_restore">Restore purchase</button><small id="sIap"></small></div>
       <div class="row"><span class="lb" data-tx="s_rec">Records</span><button class="btn sm" id="bReset" data-tx="b_reset">Reset</button></div>
     </div>
   </div>
@@ -467,6 +477,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
   </div>
 </section>
 <div id="nodeCard" class="ncard" hidden><div class="nci"><canvas id="ncFace" width="16" height="16"></canvas><div class="nct"><small id="ncCh"></small><b id="ncName"></b><span id="ncSub"></span></div><button class="btn ic sm" id="ncX" aria-label="Close">✕</button></div><p id="ncStory"></p><div id="ncSongs"></div><div class="ncb"><span id="ncRec"></span><button class="btn pri" id="ncPlay">Play</button></div></div>
+<div id="buyCard" class="ncard intro buy" hidden role="dialog" aria-modal="true" aria-labelledby="buyH"><div class="nci"><canvas id="buyFace" width="16" height="16"></canvas><div class="nct"><small id="buySm"></small><b id="buyH" data-tx="iap_h">Unlock the full saga</b></div><button class="btn ic sm" id="buyX" aria-label="Close" data-txa="iap_free">✕</button></div><p id="buyP"></p><ul class="buyl" id="buyList"></ul><p class="bst" id="buySt" role="status" aria-live="polite"></p><button class="btn pri" id="buyGo"></button><div class="bacts"><button class="btn sm" id="buyFree" data-tx="iap_free">Keep playing for free</button><button class="btn sm" id="buyRest" data-tx="iap_restore">Restore purchase</button></div></div>
 <div id="sagaIntro" class="ncard intro" hidden><div class="nci"><canvas id="siFace" width="16" height="16"></canvas><div class="nct"><small data-tx="chief_name"></small><b data-tx="ch_0">Midgard</b></div></div><p data-tx="saga_intro"></p><div class="ncb"><span></span><button class="btn pri" id="siGo" data-tx="b_onward">Onward!</button></div></div>
 <section id="sRes" class="scr dim" hidden>
   <div class="panel res">
@@ -636,6 +647,8 @@ Object.assign(TX.sv,{t_sub:'Du är trummisen. Andetrumman visar takten – du sl
  how2h:'2. Slå samma takt',how2p:'Direkt efter är det din tur: slå samma takt i takt med basen. Rutorna till höger visar vilken trumma. Lite före eller efter är okej.',
  how4h:'4. Kombos',how4p:'5 i rad ger STRIDSYRA, 10 i rad KRIGSRUS och 16 i rad VALHALLA – truppen går snabbare, slår hårdare och i VALHALLA växer de till jättar! Första missen ger bara en varning men kostar en nivå.',
  how9h:'8. Fler trummor, fler rutor',how9p:'Senare banor ger dig TOCK (G) och LUR (H) – sex trummor totalt. Vissa trumslag har åtta rutor med pauser (KROSSA, STRIDSROP), och Bergakungens sal är en halling i 6/8 med sex rutor.'});
+Object.assign(TX.en,{iap_h:"Unlock the full saga",iap_sm:"{c} is safe ✔",iap_p:"Midgard is safe – but Fenrir is still loose. The rest of the saga waits beyond the fjord. Shall we march on?",iap_p_ok:"The whole saga is yours. Onward to the fjord, drummer!",iap_i1:"{n} more chapters: {c}",iap_i2:"{n} more battles, with bosses and new commands",iap_i3:"{n} mini-games along the way: {m}",iap_i4:"Hard mode and Endless for every mini-game",iap_i5:"One purchase, yours for good. No ads, no subscription.",iap_buy:"Unlock – {p}",iap_buy0:"Unlock",iap_free:"Keep playing for free",iap_restore:"Restore purchase",iap_go:"Continue the saga",iap_retry:"Try again",iap_loading:"Fetching the price from the App Store…",iap_check:"Checking your purchase…",iap_wait:"Waiting for the App Store…",iap_cancel:"The purchase was cancelled. Nothing was charged.",iap_pending:"The purchase is waiting for approval (for example Ask to Buy). The saga unlocks by itself once it is approved.",iap_offline:"No connection to the App Store. Check your internet and try again – the free part works as usual.",iap_fail:"The purchase did not go through. Please try again later.",iap_na:"Purchases are not available on this device right now.",iap_none:"No earlier purchase was found for this Apple ID.",iap_ok:"Thank you! The whole saga is unlocked.",s_iap:"Full saga",s_iap_own:"Unlocked ✓",s_iap_free:"Free part",s_iap_s:"Chapter 1 is free. Bought before? Restore it here.",m_lockiap:"Part of the full saga"});
+Object.assign(TX.sv,{iap_h:"Lås upp hela sagan",iap_sm:"{c} är räddat ✔",iap_p:"Midgard är räddat – men Fenrir är fortfarande lös. Resten av sagan väntar bortom fjorden. Ska vi marschera vidare?",iap_p_ok:"Hela sagan är din. Vidare mot fjorden, trummis!",iap_i1:"{n} kapitel till: {c}",iap_i2:"{n} banor till, med bossar och nya kommandon",iap_i3:"{n} minispel längs vägen: {m}",iap_i4:"Svårt läge och Endless i alla minispel",iap_i5:"Ett köp som gäller för alltid. Inga annonser, inget abonnemang.",iap_buy:"Lås upp – {p}",iap_buy0:"Lås upp",iap_free:"Fortsätt spela gratis",iap_restore:"Återställ köp",iap_go:"Fortsätt sagan",iap_retry:"Försök igen",iap_loading:"Hämtar priset från App Store…",iap_check:"Kontrollerar ditt köp…",iap_wait:"Väntar på App Store…",iap_cancel:"Köpet avbröts. Inget har dragits.",iap_pending:"Köpet väntar på godkännande (till exempel Be om lov). Sagan låses upp av sig själv när det är godkänt.",iap_offline:"Ingen kontakt med App Store. Kolla nätet och försök igen – gratisdelen funkar som vanligt.",iap_fail:"Köpet gick inte igenom. Försök igen senare.",iap_na:"Köp är inte tillgängliga på den här enheten just nu.",iap_none:"Inget tidigare köp hittades för det här Apple-ID:t.",iap_ok:"Tack! Hela sagan är upplåst.",s_iap:"Hela sagan",s_iap_own:"Upplåst ✓",s_iap_free:"Gratisdel",s_iap_s:"Kapitel 1 är gratis. Köpt förut? Återställ köpet här.",m_lockiap:"Ingår i hela sagan"});
 Object.assign(TX.en,{tip_up:'You have {g} gold – level up a warrior in the Village!',tip_save:'Next level-up costs {c} gold – {n} to go. Keep drumming!',tip_def:'Tip: stronger warriors win more easily. Level them up in the Village!',lvup:'LEVEL UP!',v_hint:'Earn gold in battle and level up your warriors (max Lv 5). Pick up to four.'});
 Object.assign(TX.sv,{tip_up:'Du har {g} guld – levla upp en kämpe i byn!',tip_save:'Nästa uppgradering kostar {c} guld – {n} kvar. Trumma vidare!',tip_def:'Tips: starkare kämpar vinner lättare. Levla upp dem i byn!',lvup:'NIVÅ UPP!',v_hint:'Tjäna guld i strid och levla upp dina kämpar (max Lv 5). Välj upp till fyra.'});
 Object.assign(TX.en,{df0:'Drum Apprentice',df1:'War Drummer',df2:'Chieftain',df0s:'Wide timing · +2 hearts',df1s:'The normal saga',df2s:'Tight timing · hidden boxes · +50% gold',
@@ -686,12 +699,22 @@ const SAGA=[
 const lvIdx=id=>LEVELS.findIndex(L=>L.id===id);
 const nodeOfLevel=i=>SAGA.findIndex(N=>N.k==='L'&&N.id===LEVELS[i].id);
 function nodeDone(n){const N=SAGA[n];if(!N)return false;const r=REC[N.id];if(N.k==='L')return !!r;return !!(r&&(r.won||r.skip));}
-function nodeOpen(n){if(n<=0||SET.allOpen)return true;if(nodeDone(n)||nodeDone(n-1))return true;for(let k=n+1;k<SAGA.length;k++)if(nodeDone(k))return true;return false;}
+function nodeOpen(n){if(nodeLocked(n))return false;if(n<=0||SET.allOpen)return true;if(nodeDone(n)||nodeDone(n-1))return true;for(let k=n+1;k<SAGA.length;k++)if(nodeDone(k))return true;return false;}
 function curNode(){for(let n=0;n<SAGA.length;n++)if(!nodeDone(n))return n;return SAGA.length-1;}
+/* Gratisdel och köp: övningen och kapitel 1 (SAGA ch 0) är gratis. Resten av sagan låses upp med ett engångsköp i appen.
+   Spärren gäller bara i iPhone-appen (eller med testbutiken __klampStoreMock). På webben är allt öppet som förut.
+   Köprätten läses alltid från StoreKit, aldrig från sparfilen, så en gammal sparfil kan inte öppna något. */
+const IAP={id:'com.nomarcus.klamp.fullgame',freeCh:0,on:false,P:null,owned:false,ready:false,product:null,loading:false,perr:'',busy:false,msg:'',ok:false,target:-1};
+const fullGame=()=>!IAP.on||IAP.owned;
+const nodePaid=n=>!!SAGA[n]&&SAGA[n].ch>IAP.freeCh;
+const nodeLocked=n=>nodePaid(n)&&!fullGame();
+const lastFree=()=>{let k=-1;SAGA.forEach((N,i)=>{if(N.ch<=IAP.freeCh)k=i;});return k;};
+const freeDone=()=>nodeDone(lastFree());
+const miniFree=(t,v)=>SAGA.some(N=>N.k==='M'&&N.ch<=IAP.freeCh&&N.type===t&&(v==='e'||N.v===v));
 function nodeName(n){const N=SAGA[n];return N.k==='L'?T('lv_'+N.id):T('nm_'+N.id);}
 function nodeSub(n){const N=SAGA[n];return N.k==='L'?T('lvs_'+N.id):T('nms_'+N.id);}
 function battleNo(n){let k=0;for(let i=0;i<=n;i++)if(SAGA[i].k==='L')k++;return k;}
-function startNode(n){const N=SAGA[n];if(!N)return;if(N.k==='L')startLevel(lvIdx(N.id));else startMini(N.type,{v:N.v,node:n});}
+function startNode(n){const N=SAGA[n];if(!N)return;if(nodeLocked(n)){showBuy(n);return;}if(N.k==='L')startLevel(lvIdx(N.id));else startMini(N.type,{v:N.v,node:n});}
 const MICON={ship:'⛵',smith:'🔨',hall:'🍺',duel:'🥁',eagle:'🦅'};
 const SAGA_TX={
  en:{ch_0:'Midgard',ch_1:'The Fjord',ch_2:'Giantlands',ch_3:'The Winterlands',ch_4:"Mountain King's Realm",ch_5:'Dragon Isle',ch_6:'Bifrost',
@@ -2369,7 +2392,7 @@ Object.assign(MINI.eagle,{
 });
 
 function startMini(type,opt){
-  opt=opt||{v:1};audioInit();if(!ctx)return;const v=opt.v||1,cfg=mcfg(type,v),mg=MINI[type];
+  opt=opt||{v:1};if(!fullGame()&&(opt.node!=null?nodeLocked(opt.node):!miniFree(type,opt.v||1))){if(opt.node!=null)showBuy(opt.node);return;}audioInit();if(!ctx)return;const v=opt.v||1,cfg=mcfg(type,v),mg=MINI[type];
   /* fortsättning i endless efter en vunnen omgång: behåll samma trummor som i omgången */
   if(opt.cont&&opt.from&&MVAR[type][opt.from])for(const k of['lanes','drums'])if(MVAR[type][opt.from][k]!==undefined)cfg[k]=MVAR[type][opt.from][k];
   const id=cfg.endless?'me_'+type:opt.node!=null?SAGA[opt.node].id:'mf_'+type+v;
@@ -2653,6 +2676,7 @@ const unwake=()=>{try{wl&&wl.release();}catch(e){}wl=null;};
 const drumsOf=lv=>{const st=new Set();for(const c of lv.cmds)for(const ch of CMDS[c].pat)if(DI[ch]!==undefined)st.add(DI[ch]);return st;};
 const DKEY=['A','S','D','F','G','H'];
 function startLevel(li,tut){
+  if(!tut&&nodeLocked(nodeOfLevel(li))){showBuy(nodeOfLevel(li));return;}
   audioInit();if(!ctx)return;$('#nodeCard').hidden=true;$('#sagaIntro').hidden=true;
   if(!tut){SET.li=li;saveSet();}G=newGame(li,tut?TUT_LV:null);G.on=true;$('#game').classList.remove('mini','nohearts','hallm','tutm');$('#game').classList.toggle('free',!!G.free);if(tut){G.tut=true;G.tutFree=tut==='free';}theme=G.lv.theme;
   PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.chant=['','','',''];camX=-200;
@@ -2743,7 +2767,7 @@ function showRes(){
   $('#rTip').textContent=tip;
   $('#rGold').innerHTML='<svg viewBox="0 0 8 8"><use href="#iC"/></svg>'+T('r_gold',{n:gold});
   {const cu=cheapestUp(),ru=$('#rUp');ru.hidden=false;ru.textContent=SAVE.gold>=cu?T('tip_up',{g:SAVE.gold}):!vic?T('tip_def'):T('tip_save',{c:cu,n:cu-SAVE.gold});goldUI();}
-  $('#rNext').hidden=false;$('#rSkip').hidden=true;$('#rNext').disabled=(G.li>=LEVELS.length-1&&!vic)||(nextN>=0&&!nodeOpen(nextN));$('#rNext').textContent=G.li>=LEVELS.length-1?T('b_epilogue'):T('b_next');
+  $('#rNext').hidden=false;$('#rSkip').hidden=true;$('#rNext').disabled=(G.li>=LEVELS.length-1&&!vic)||(nextN>=0&&!nodeOpen(nextN)&&!(nodeLocked(nextN)&&nodeDone(nn)));$('#rNext').textContent=G.li>=LEVELS.length-1?T('b_epilogue'):T('b_next');
   $('#rEndless').hidden=true;show('sRes');$('#rAgain').focus();
   setTimeout(()=>menuMusic(),700);
 }
@@ -2778,6 +2802,7 @@ addEventListener('keydown',e=>{
   }
   if(cur==='sCal'){if(e.code==='Space'||KEYMAP[e.code]!==undefined){e.preventDefault();if(!e.repeat)calTap(evPerf(e));}else if(e.code==='Escape')goBack();return;}
   const onCtl=e.target&&e.target.closest&&e.target.closest('button,input');
+  if(e.code==='Escape'&&!$('#buyCard').hidden){e.preventDefault();closeBuy(true);return;}
   if(e.code==='Escape'&&cur!=='sTitle'){e.preventDefault();goBack();}
   else if(e.code==='Enter'&&!onCtl){if(cur==='sTitle')go('sLevels');else if(cur==='sLevels'){if(NODE>=0&&nodeOpen(NODE)){const n=NODE;closeNode();startNode(n);}else openNode(curNode());}else if(cur==='sRes')startLevel(G.li);}
 });
@@ -2791,7 +2816,7 @@ function go(id){
   if(cur==='sCal'&&E.mode==='calib')engStop(true);
   if(id==='sSet'&&cur!=='sCal')setFrom=cur||'sTitle';
   if(id==='sVillage'){if(cur!=='sVillage')vilFrom=cur||'sTitle';renderVillage();}
-  if(id==='sLevels')renderLevels(true);if(id!=='sLevels'){$('#nodeCard').hidden=true;$('#sagaIntro').hidden=true;}
+  if(id==='sLevels')renderLevels(true);if(id!=='sLevels'){$('#nodeCard').hidden=true;$('#sagaIntro').hidden=true;}const bc=$('#buyCard');if(bc)bc.hidden=true;
   goldUI();
   if(id==='sSet')syncSet();
   show(id);
@@ -2944,8 +2969,8 @@ function mapHTML(){
   return h+'</div>';
 }
 function miniHTML(){
-  return '<div class="mlist">'+MTYPES.map(t=>{const ns=SAGA.map((N,i)=>[N,i]).filter(([N])=>N.k==='M'&&N.type===t),ul=SET.allOpen||ns.some(([,i])=>nodeOpen(i)),ul2=SET.allOpen||ns.some(([N,i])=>N.v===2&&nodeOpen(i)),best=(REC['me_'+t]||{}).best;
-    return '<div class="mcard'+(ul?'':' lk')+'"><span class="no">'+MICON[t]+'</span><div class="mtx"><b>'+T('m_'+t)+'</b><span class="ls">'+(ul?T('m_'+t+'_s'):T('m_lockmini'))+'</span>'+(ul?'<span class="mrec">'+(best?T('m_best',{n:best+' '+T('u_'+t)}):T('m_nobest'))+'</span>':'')+'</div>'+
+  return '<div class="mlist">'+MTYPES.map(t=>{const ns=SAGA.map((N,i)=>[N,i]).filter(([N])=>N.k==='M'&&N.type===t),paid=!fullGame()&&!miniFree(t,1),ul=(fullGame()||miniFree(t,1))&&(SET.allOpen||ns.some(([,i])=>nodeOpen(i))),ul2=(fullGame()||miniFree(t,2))&&(SET.allOpen||ns.some(([N,i])=>N.v===2&&nodeOpen(i))),best=(REC['me_'+t]||{}).best;
+    return '<div class="mcard'+(ul?'':' lk')+'"><span class="no">'+MICON[t]+'</span><div class="mtx"><b>'+T('m_'+t)+'</b><span class="ls">'+(ul?T('m_'+t+'_s'):paid?T('m_lockiap'):T('m_lockmini'))+'</span>'+(ul?'<span class="mrec">'+(best?T('m_best',{n:best+' '+T('u_'+t)}):T('m_nobest'))+'</span>':'')+'</div>'+
       (ul?'<div class="mbtns"><button class="btn sm" data-mp="'+t+'" data-v="1">'+T('b_play')+'</button>'+(ul2?'<button class="btn sm" data-mp="'+t+'" data-v="2">'+T('m_hard')+'</button>':'')+'<button class="btn sm pri" data-mp="'+t+'" data-v="e">∞ '+T('m_endless')+'</button></div>'+(t==='hall'?songPickHTML():''):'')+'</div>';}).join('')+'</div>';
 }
 function faceTo(cnv){const c=cnv.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,16,16);if(IMG.elder)c.drawImage(IMG.elder,-1,-1);}
@@ -2963,7 +2988,7 @@ function renderLevels(scroll){diffUI();
   renderLang($('#lang'),Object.keys(CMDS));
 }
 let NODE=-1;
-function openNode(n){NODE=n;const N=SAGA[n],op=nodeOpen(n),r=REC[N.id],fog=N.ch>SAGA[curNode()].ch&&!op;
+function openNode(n){if(nodeLocked(n)&&freeDone()){showBuy(n);return;}NODE=n;const N=SAGA[n],op=nodeOpen(n),r=REC[N.id],fog=N.ch>SAGA[curNode()].ch&&!op;
   $('#ncCh').textContent=T('ch_'+N.ch)+(N.k==='M'?' · '+T('m_mini'):' · '+battleNo(n)+'/'+LEVELS.length);$('#ncName').textContent=fog?'???':nodeName(n);$('#ncSub').textContent=fog?T('map_fog'):nodeSub(n);
   $('#ncStory').textContent=fog?T('map_fogst'):'“'+T('st_'+N.id)+'”';
   let rec='';if(N.k==='L'){const L=LEVELS[lvIdx(N.id)];rec=L.bpm+' BPM'+(L.bpb===3?' · 3/4':L.bpb===6?' · 6/8':'')+(r?' · '+'★'.repeat(r.stars||0)+'☆'.repeat(3-(r.stars||0)):'');}else rec=MICON[N.type]+' '+T('m_'+N.type)+(N.v===2?' II':'')+(r&&r.won?' · ✔':'');
@@ -3006,11 +3031,11 @@ function syncSet(){
   for(const b of $$('.sw'))b.setAttribute('aria-checked',String(!!SET[b.dataset.t]));
   for(const b of $$('#segStyle button'))b.setAttribute('aria-pressed',String(b.dataset.s===SET.style));
   for(const b of $$('#segLang button'))b.setAttribute('aria-pressed',String(b.dataset.l===SET.lang));
-  view.classList.toggle('crt',!!SET.crt);
+  view.classList.toggle('crt',!!SET.crt);if(typeof syncIap==='function')syncIap();
 }
 $$('#diffSel button').forEach(b=>b.addEventListener('click',()=>{SET.diff=+b.dataset.df;saveSet();diffUI();sBlip();if(ctx){const t=ctx.currentTime;for(let i=0;i<=SET.diff;i++)sBoom(t+i*.12,.6,A.sfx);}}));
 $('#bGold').addEventListener('click',()=>{SAVE.gold+=500;saveGame();goldUI();sBlip();if(ctx){sCoin(ctx.currentTime);sCoin(ctx.currentTime+.1);}});
-$$('#segLang button').forEach(b=>b.addEventListener('click',()=>{SET.lang=b.dataset.l;saveSet();applyLang();syncSet();}));
+$$('#segLang button').forEach(b=>b.addEventListener('click',()=>{SET.lang=b.dataset.l;saveSet();applyLang();syncSet();if(typeof syncIap==='function'){$('#sIap').textContent='';syncIap();buyUI();}}));
 $$('#segStyle button').forEach(b=>b.addEventListener('click',()=>{SET.style=b.dataset.s;saveSet();syncSet();if(ctx&&!E.on)menuMusic();}));
 $$('input[data-k]').forEach(i=>i.addEventListener('input',()=>{
   const k=i.dataset.k;SET[k]=+i.value;saveSet();$('#v'+k[0].toUpperCase()+k.slice(1)).textContent=fmtVal[k](SET[k]);applyVol();
@@ -3045,6 +3070,65 @@ function calTap(perf){
 $('#calTap').addEventListener('pointerdown',e=>{e.preventDefault();calTap(evPerf(e));});
 $('#calSave').addEventListener('click',()=>{if(CAL.val===null)return;SET.lat=CAL.val;saveSet();go('sSet');});
 
+/* ---------- hela sagan: köpkortet ----------
+   Pluginet KlampStore (ios/App/App/KlampStorePlugin.swift): getProduct, entitlement, purchase, restore och händelsen 'entitlement'. */
+function iapErr(e){const c=(e&&e.code)||'';return c==='NETWORK'?'iap_offline':c==='NOT_ALLOWED'||c==='UNAVAILABLE'||c==='UNIMPLEMENTED'||c==='NOT_FOUND'?'iap_na':c==='CANCELLED'?'iap_cancel':'iap_fail';}
+function iapSet(owned){const was=IAP.owned;IAP.owned=!!owned;IAP.ready=true;
+  if(was!==IAP.owned){if(IAP.owned){IAP.msg='iap_ok';IAP.ok=true;}if(cur==='sLevels'&&!G.on)renderLevels(false);}
+  syncIap();buyUI();}
+async function iapRefresh(){if(!IAP.P){IAP.ready=true;return;}try{const r=await IAP.P.entitlement({id:IAP.id});iapSet(r&&r.owned);}catch(e){IAP.ready=true;buyUI();}}
+async function iapProduct(force){if(!IAP.P||IAP.loading||(IAP.product&&!force))return;IAP.loading=true;IAP.perr='';buyUI();
+  try{const p=await IAP.P.getProduct({id:IAP.id});if(p&&p.price)IAP.product=p;else IAP.perr='iap_na';}catch(e){IAP.perr=iapErr(e);}IAP.loading=false;buyUI();}
+function iapInit(){const C=window.Capacitor,nat=!!(C&&(C.isNativePlatform?C.isNativePlatform():C.isNative));
+  IAP.P=window.__klampStoreMock||(nat&&C.Plugins&&C.Plugins.KlampStore)||null;IAP.on=nat||!!window.__klampStoreMock;
+  if(!IAP.on)return;if(!IAP.P){IAP.ready=true;return;}
+  try{IAP.P.addListener('entitlement',d=>iapSet(d&&d.owned));}catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)iapRefresh();});
+  iapRefresh().then(()=>{if(!IAP.owned&&freeDone())iapProduct();});
+}
+function buyList(){const chs=[...new Set(SAGA.filter((N,i)=>nodePaid(i)).map(N=>N.ch))],lv=SAGA.filter((N,i)=>nodePaid(i)&&N.k==='L').length,
+    mn=SAGA.filter((N,i)=>nodePaid(i)&&N.k==='M').length,nt=[...new Set(SAGA.filter((N,i)=>nodePaid(i)&&N.k==='M'&&!miniFree(N.type,1)).map(N=>N.type))];
+  return [T('iap_i1',{n:chs.length,c:chs.map(c=>T('ch_'+c)).join(', ')}),T('iap_i2',{n:lv}),T('iap_i3',{n:mn,m:nt.map(t=>T('m_'+t)).join(', ')}),T('iap_i4'),T('iap_i5')];}
+function buyUI(){const el=$('#buyCard');if(!el||el.hidden)return;
+  $('#buySm').textContent=freeDone()?T('iap_sm',{c:T('ch_'+IAP.freeCh)}):T('ch_n',{n:IAP.freeCh+2})+' · '+T('ch_'+(IAP.freeCh+1));
+  $('#buyP').textContent='“'+T(IAP.owned?'iap_p_ok':'iap_p')+'”';
+  $('#buyList').innerHTML=IAP.owned?'':buyList().map(x=>'<li>'+x+'</li>').join('');
+  const go=$('#buyGo'),st=$('#buySt'),pr=IAP.product&&IAP.product.price;let msg=IAP.msg;
+  if(IAP.owned){go.textContent=T('iap_go');go.disabled=false;msg='iap_ok';}
+  else if(!IAP.P){go.textContent=T('iap_buy0');go.disabled=true;msg=msg||'iap_na';}
+  else if(IAP.busy){go.textContent=pr?T('iap_buy',{p:pr}):T('iap_buy0');go.disabled=true;msg=msg||'iap_wait';}
+  else if(!IAP.ready){go.textContent=T('iap_buy0');go.disabled=true;msg=msg||'iap_check';}
+  else if(pr){go.textContent=T('iap_buy',{p:pr});go.disabled=false;}
+  else if(IAP.loading){go.textContent=T('iap_buy0');go.disabled=true;msg=msg||'iap_loading';}
+  else{go.textContent=T('iap_retry');go.disabled=false;msg=msg||IAP.perr||'iap_loading';}
+  st.textContent=msg?T(msg):'';st.className='bst'+(IAP.owned||IAP.ok?' ok':'');
+  $('#buyRest').hidden=IAP.owned;$('#buyFree').hidden=IAP.owned;$('#buyRest').disabled=$('#buyFree').disabled=false;$('#buyRest').disabled=IAP.busy||!IAP.P;}
+function showBuy(n){IAP.target=n!=null&&n>=0?n:lastFree()+1;IAP.msg='';IAP.ok=false;$('#nodeCard').hidden=true;NODE=-1;
+  faceTo($('#buyFace'));$('#buyCard').hidden=false;buyUI();if(!IAP.ready)iapRefresh();if(!IAP.product)iapProduct();$('#buyGo').focus();}
+function closeBuy(toMap){$('#buyCard').hidden=true;if(toMap&&cur!=='sLevels')go('sLevels');}
+async function iapBuy(){const go_=$('#buyGo');if(IAP.busy)return;
+  if(IAP.owned){const n=IAP.target;closeBuy(true);if(nodeOpen(n))openNode(n);else openNode(curNode());return;}
+  if(!IAP.product){IAP.msg='';iapProduct(true);return;}
+  IAP.busy=true;IAP.msg='';IAP.ok=false;buyUI();
+  try{const r=await IAP.P.purchase({id:IAP.id});const s=r&&r.state;
+    if(s==='purchased'&&r.owned){IAP.busy=false;iapSet(true);buyFx();return;}
+    IAP.msg=s==='cancelled'?'iap_cancel':s==='pending'?'iap_pending':'iap_fail';}
+  catch(e){IAP.msg=iapErr(e);}
+  IAP.busy=false;buyUI();if(go_&&!go_.disabled)go_.focus();}
+async function iapRestore(where){if(IAP.busy||!IAP.P)return;IAP.busy=true;IAP.msg='iap_wait';IAP.ok=false;buyUI();syncIap('iap_wait');let m='';
+  try{const r=await IAP.P.restore({id:IAP.id});if(r&&r.owned){IAP.busy=false;iapSet(true);buyFx();syncIap('iap_ok');return;}m='iap_none';}
+  catch(e){m=iapErr(e);if(m==='iap_cancel')m='';}
+  IAP.busy=false;IAP.msg=m;buyUI();syncIap(m);}
+function syncIap(m){const row=$('#rowIap');if(!row)return;row.hidden=!IAP.on;if(!IAP.on)return;
+  $('#vIap').textContent=IAP.owned?T('s_iap_own'):T('s_iap_free');$('#bRestore').hidden=IAP.owned;$('#bRestore').disabled=IAP.busy||!IAP.P;
+  if(m!==undefined)$('#sIap').textContent=m?T(m):'';else if(!$('#sIap').textContent)$('#sIap').textContent=T('s_iap_s');}
+$('#buyGo').addEventListener('click',()=>{sBlip();iapBuy();});
+$('#buyFree').addEventListener('click',()=>{sBlip();closeBuy(true);});
+$('#buyX').addEventListener('click',()=>{sBlip();closeBuy(true);});
+$('#buyRest').addEventListener('click',()=>{sBlip();iapRestore();});
+$('#bRestore').addEventListener('click',()=>{sBlip();iapRestore();});
+iapInit();syncIap();
+
 /* ---------- start ---------- */
 view.classList.toggle('crt',!!SET.crt);layout();requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>layout()).catch(()=>{});
@@ -3066,7 +3150,7 @@ function gallery(){
   }finally{px=keep;SAVE.own=keepOwn;}
   return {url:c.toDataURL(),labels:L};
 }
-window.__klamp={A,freeSuggest,ctx:()=>ctx,TUT:()=>TUT,startMini,startNode,SAGA,nodeOpen,nodeDone,curNode,MINI,MVAR,REC:()=>REC,gallery,LEVELS,CMDS,SONGS,E,SET,SAVE,saveGame,partyStats,go,G:()=>G,press,songTimeAt,audAt,startLevel,
+window.__klamp={A,freeSuggest,IAP,iapRefresh,nodeLocked,fullGame,showBuy,ctx:()=>ctx,TUT:()=>TUT,startMini,startNode,SAGA,nodeOpen,nodeDone,curNode,MINI,MVAR,REC:()=>REC,gallery,LEVELS,CMDS,SONGS,E,SET,SAVE,saveGame,partyStats,go,G:()=>G,press,songTimeAt,audAt,startLevel,
   offline:async(sec,fn)=>{const keep=ctx,keepA={...A};ctx=new OfflineAudioContext(2,44100*sec,44100);buildGraph();A.fade.gain.value=1;fn({ctx,A,E,SET,sBoom,sKlapp,sKling,sGong,sSing,music,musicChip,musicOrk,drum});const buf=await ctx.startRendering();ctx=keep;Object.assign(A,keepA);return buf;}};
 }
 </script>

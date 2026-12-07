@@ -38,6 +38,8 @@ You can also tap the drum buttons on mobile.
 
 ## App (iOS)
 
+In the app, the tutorial and chapter 1 are free. One purchase unlocks the rest of the saga, and the web version stays fully open.
+
 The game is ready to be packaged as an app with Capacitor. See [APP.md](APP.md). The privacy policy is at [privacy.html](https://nomarcus.github.io/Klamp/privacy.html).
 
 ## Tests
@@ -63,6 +65,8 @@ python3 tests/countin_shots.py ship,run             # screenshots of the count-i
 python3 tests/record_audio.py hall chip             # record a song …
 python3 tests/beat_analysis.py tests/out/audio_hall_chip.npz   # … and measure how clear the beat is
 python3 tests/app_check.py                          # app readiness: offline, haptics, saves that survive
+python3 tests/iap_flow.py                           # free part and purchase gate with the test store
+python3 tests/iap_chapter.py                        # play all of chapter 1 for free, then buy (takes a few minutes)
 ```
 
 Screenshots and recordings end up in `tests/out/`.
