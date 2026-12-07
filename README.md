@@ -1,2 +1,56 @@
-# Klamp
-Klamp game
+# KLAMP
+
+KLAMP is a rhythm game for the browser, inspired by Patapon. The chief drums a pattern, you answer with the same beat, and your little Viking troop marches, attacks and defends. It runs as one self-contained HTML file with pixel art, sounds generated live with Web Audio, and three music styles: 8-bit, orchestra and techno.
+
+*Svenska: KLAMP är ett rytmspel i webbläsaren. Hövdingen trummar ett mönster, du svarar i takt och truppen marscherar. Allt ligger i `index.html`.*
+
+## Play
+
+Open `index.html` in a browser. No build step and no install are needed.
+
+| Drum | Keys |
+|---|---|
+| BOOM | A · J · ← · 1 |
+| CLAP | S · K · ↓ · 2 |
+| CLANG | D · L · → · 3 |
+| GONG | F · ; · ↑ · 4 |
+| TOCK | G · 5 |
+| HORN | H · 6 |
+
+You can also tap the drum buttons on mobile.
+
+## What's in the game
+
+- **Saga:** a long adventure map with 35 stops across 6 chapters. It mixes 19 marching levels with 16 mini-games, and has fog, landmarks and a troop that walks between the stops.
+- **Mini-games (8):** Longship, Smithy, Jarl's Feast, Duel, Eagle Flight, The Escape, Shield Wall and Ice Fishing.
+  - Each has a normal mode, a hard mode and an endless mode.
+  - Each has its own song, and the notes follow the beat.
+- **Village:** spend gold on upgrades and new classes.
+- **Combos:**
+  - **Berserk:** the music builds as your combo grows.
+  - **KLAMP blast:** an automatic blast at a long combo.
+  - **Super power:** you trigger it yourself by drumming a special pattern.
+- **Settings:** music style, English or Swedish, difficulty and latency calibration.
+
+## Tests
+
+The tests are Playwright bots that play the game through the hook `window.__klamp`. Install them once:
+
+```bash
+pip install playwright numpy
+playwright install chromium
+```
+
+Then run:
+
+```bash
+python3 tests/syntax_check.py                       # syntax check of all JavaScript
+python3 tests/mini_bot.py perfect ship:1,hall:2     # play mini-games (1 = normal, 2 = hard, e = endless)
+python3 tests/level_bot.py 0 sloppy                 # play a level with a sloppy bot
+python3 tests/saga_flow.py                          # saga map: fail, skip, move on
+python3 tests/countin_shots.py ship,run             # screenshots of the count-in
+python3 tests/record_audio.py hall chip             # record a song …
+python3 tests/beat_analysis.py tests/out/audio_hall_chip.npz   # … and measure how clear the beat is
+```
+
+Screenshots and recordings end up in `tests/out/`.

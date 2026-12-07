@@ -1,0 +1,61 @@
+# KLAMP – anvisningar för Claude
+
+Marcus äger spelet. Skriv till honom på **svenska**, kort och gärna visuellt (tabeller, skärmdumpar). Han skriver ofta via röstinmatning, så tolka hellre vänligt än bokstavligt.
+
+## Vad spelet ska kännas som (viktigast först)
+
+1. **Takten är allt.** Allt ska ligga i takt och gå att gunga med. Om något känns otajt är det ett fel, inte en smaksak.
+   - Bastrumman ligger på slagen, klappen på 2 och 4 och hihat på "och".
+   - Noterna och mönstren ska följa musiken: BOOM på 1 och 3, CLAP på 2 och 4, CLANG på "och".
+2. **Patapon-känsla.** Hövdingen trummar och du svarar. Lyckas du går truppen framåt, misslyckas du ramlar de bakåt. Det ska vara svårt i början, och uppgraderingar ska kännas förtjänade.
+3. **Äkta pixelgrafik**, inte "AI-pixel". Gubbarna ska vara små och röra sig mycket. Pixel är enda grafikstilen: retro- och neonstilarna togs bort med flit.
+4. **Ljuden och basen ska vara riktigt bra.** Det finns tre musikstilar, 8-bit (`chip`), `ork` (orkester) och `techno`, och alla tre ska låta bra.
+5. **Spelets text är på engelska**, med svenska som eget språkval. All synlig text går genom `T('nyckel')`, med både `en` och `sv` i `TX`.
+6. **Minispelen startar med uppvärmning och inräkning** (REDO, 3, 2, 1, KÖR!) så att man hinner bli redo. Markera aldrig rutan eller trumman innan spelarens tur: den förvarningen togs bort på Marcus begäran.
+
+## Kodens upplägg
+
+Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsnitt. Behåll det så: spelet publiceras som en enda fil. Hitta rätt sektion genom att söka på kommentarerna `/* ---------- … ---------- */`.
+
+| Sektion | Innehåll |
+|---|---|
+| lagring och inställningar | `SET` (inställningar), `SAVE` (guld, by, uppgraderingar), `REC` (resultat per bana och nod) |
+| språk | `TX.en` / `TX.sv` och `T(key, vars)` |
+| sagan | `SAGA`: noder `{k:'L'\|'M', id, ch, type, v}`, plus `nodeOpen`, `nodeDone`, `curNode`, `startNode` |
+| trumspråk, fiender, banor | `DI` (B, K, L, G, T, H → 0–5), `CMDS` (kommandon som MARSCH='KKKB'), `LEVELS` |
+| låtar | `SONGS`: ackord, melodi, bas och trummönster per bana |
+| ljudmotor | Web Audio-grafen `A` (out, sum, mus, sfx …) och alla instrument: `sCKick`, `sChipLead`, `sHorn`, `sTKick` … |
+| musik | `music()` → `musicChip` / `musicOrk` / `musicTechno` |
+| klocka | Motorn `E`: `t0`, `step`, `beat`, `bar`, `sb` (steg per takt), `bpb`; `engStart`, `schedStep` |
+| spelets logik | Hövding → du → truppen, `press()`, cykler och slots, kombo, berserk, KLAMP-blast, superkraft |
+| pixelvärlden | Sprites och ritning med `hero()` och mer |
+| minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning) |
+| minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten |
+| äventyrskartan v2 | `drawMap`, `mapFrame`: dimma, landmärken, truppen som går |
+| byn, inställningar, kalibrering, start | Resten av gränssnittet |
+
+### Regler när du ändrar
+
+- **Ljud schemaläggs alltid på AudioContext-klockan** via motorn, aldrig med `setTimeout`. Spelhändelser i speltid läggs i `m.fx` (minispel) eller motsvarande.
+- **Ett nytt minispel** behöver:
+  - `MINI[typ]` och `MVAR[typ]` (1, 2, e)
+  - en låt i `SONGS_MINI`
+  - texter i `TX` (en och sv)
+  - noder i `SAGA` och ett landmärke på kartan
+  - en ikon och ett tema i `MICON` / `MTHEME`
+- **Kontrollera efter varje ändring:** `python3 tests/syntax_check.py`, och kör sedan bottarna för det du rört (se README). Alla minispel ska gå att vinna med `perfect`, och Endless ska ta slut med `none`.
+- **Rör du musiken:** spela in med `tests/record_audio.py` och mät med `tests/beat_analysis.py`. Pulsen (`ac_beat`) ska ligga på ungefär 0,6 eller mer.
+- **Titta på resultatet:** ta skärmdumpar i mobilformat (390×844). Marcus spelar mest på mobil.
+- Testkroken `window.__klamp` exponerar intern state för bottarna. Ta inte bort den.
+
+## Historik i korthet
+
+v13–v27 byggdes i Claude-chatten och publicerades som claude.ai-artefakt. Det handlade om:
+
+- minispel, sagakarta och endless-lägen
+- levande karta och superkraft
+- trummor i takt när hövdingen pratar
+- tre nya minispel och uppvärmning och inräkning
+- en egen groove för varje minispel
+
+Från och med nu är det här repot källan.
