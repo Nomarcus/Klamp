@@ -34,6 +34,10 @@ You can also tap the drum buttons on mobile.
   - **Super power:** you trigger it yourself by drumming a special pattern.
 - **Settings:** music style, English or Swedish, difficulty and latency calibration.
 
+## App (iOS)
+
+The game is ready to be packaged as an app with Capacitor. See [APP.md](APP.md). The privacy policy is at [privacy.html](https://nomarcus.github.io/Klamp/privacy.html).
+
 ## Tests
 
 The tests are Playwright bots that play the game through the hook `window.__klamp`. Install them once:
@@ -53,6 +57,7 @@ python3 tests/saga_flow.py                          # saga map: fail, skip, move
 python3 tests/countin_shots.py ship,run             # screenshots of the count-in
 python3 tests/record_audio.py hall chip             # record a song …
 python3 tests/beat_analysis.py tests/out/audio_hall_chip.npz   # … and measure how clear the beat is
+python3 tests/app_check.py                          # app readiness: offline, haptics, saves that survive
 ```
 
 Screenshots and recordings end up in `tests/out/`.
