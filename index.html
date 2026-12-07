@@ -193,7 +193,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .lvl{appearance:none;width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px;border:3px solid #07040a;border-radius:10px;background:var(--panel);box-shadow:0 5px 0 #07040a;cursor:pointer}
 .lvl:active{transform:translateY(3px);box-shadow:0 2px 0 #07040a}
 
-#game.mini .fev,#game.mini .gg,#game.mini #comboTxt{visibility:hidden}#game.nohearts .hearts{visibility:hidden}#game.hallm .slots,#game.hallm .fev{display:none}
+#game.mini .fev,#game.mini #comboTxt{visibility:hidden}#game.mini .gg,#game.nohearts .hearts{display:none}#game.hallm .slots,#game.hallm .fev{display:none}
 
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
 .tabs button{appearance:none;min-height:46px;border:3px solid #07040a;border-radius:8px;background:#2c1d3c;color:#e8dcc4;font:700 18px "Pixelify Sans",monospace;cursor:pointer;box-shadow:0 4px 0 #07040a}
@@ -1602,7 +1602,7 @@ function torch(x,T,pulse){
   x=Math.round(x);px.globalAlpha=.05+.05*pulse;for(let r=-14;r<=12;r+=2){const w=Math.round(Math.sqrt(196-r*r)*1.1);R(x-w,GY-18+r,2*w+1,2,'#ff9a3a');}px.globalAlpha=1;
   D('torch',x-2,GY-10);const f=pulse>.55?'flame2':['flame1','flame3','flame1'][Math.floor(T*8+x)%3];D(f,x-2,GY-10-IMG[f].height+1);
 }
-function flag(x,T){x=Math.round(x);R(x-1,GY-35,3,35,OUT);R(x,GY-34,1,34,'#d8c8a0');R(x-1,GY-36,3,1,'#ffd84a');for(let i=0;i<12;i++){const o=Math.round(Math.sin(T*6-i*.6));R(x+1+i,GY-34+o,1,9,OUT);R(x+1+i,GY-33+o,1,7,i%4<2?'#e8483a':'#c83a30');}R(x+4,GY-31+Math.round(Math.sin(T*6-2)),3,3,'#ffd84a');R(x-6,GY-2,13,2,'#7a6a5a');}
+function flag(x,T){x=Math.round(x);R(x-1,GY-35,3,35,OUT);R(x,GY-34,1,34,'#d8c8a0');R(x-1,GY-36,3,1,'#ffd84a');for(let i=0;i<12;i++){const o=Math.round(Math.sin(T*6-i*.6)),sh=i>7?1:0;R(x+1+i,GY-34+o,1,9,OUT);for(let r=0;r<7;r++)R(x+1+i,GY-33+o+r,1,1,((i/3|0)+(r<3?0:r<5?1:2))%2?(sh?'#2a2436':'#3a3448'):(sh?'#d8d0c0':'#f4ecdc'));}R(x-6,GY-2,13,2,'#7a6a5a');}
 function ambient(kind,T,cx){
   if(SET.calm)return;
   if(kind==='snow'){for(let i=0;i<40;i++){const sp=9+hsh(i)*12,x=((hsh(i+1)*VW*2+T*5-cx*(.4+hsh(i+2)*.6))%VW+VW)%VW,y=(hsh(i+3)*VH+T*sp)%VH;R(x,y,1,1,'#f4f8ff');}}
@@ -2095,16 +2095,30 @@ const MINI={
   arrow(x,y,d){const c=DCOL[d];if(d===0){R(x-3,y+1,7,2,OUT);R(x-2,y,5,1,OUT);R(x-1,y-1,3,1,OUT);R(x-2,y+1,5,1,c);R(x-1,y,3,1,c);R(x,y-1,1,1,c);}
     else if(d===3){R(x-3,y-1,7,2,OUT);R(x-2,y+1,5,1,OUT);R(x-1,y+2,3,1,OUT);R(x-2,y-1,5,1,c);R(x-1,y,3,1,c);R(x,y+1,1,1,c);}
     else{R(x-3,y-1,7,3,OUT);R(x-2,y,5,1,c);R(x+2,y-1,2,3,OUT);R(x+2,y,1,1,c);}},
-  bird(ex,ey,st,m){const ft=st-m.flap,ph=ft<.3?Math.floor(ft*13)%3:(Math.floor(st*3)%4===0?1:0),wy=[-11,-3,5][ph];
+  bird(ex,ey,st,m){const ft=st-m.flap,ph=ft<.3?Math.floor(ft*13)%3:(Math.floor(st*2.5)%2?3:4);
     const P=(x,y,w,h,c)=>R(ex+x,ey+y,w,h,c);
-    const wing=(x0,dark,len,sc)=>{for(let i=0;i<len;i++){const t=i/(len-1),yy=Math.round(wy*sc*t),th=Math.max(2,Math.round(5-t*3));P(x0-i,yy-2-(th>>1),2,th+1,OUT);P(x0-i,yy-1-(th>>1),1,th-1,i>len-4?'#3a2210':dark?'#5a3418':(i%3?'#8a5428':'#a86a38'));}};
-    wing(1,1,11,.75);
-    P(-15,0,6,4,OUT);P(-14,1,5,2,'#ffffff');P(-16,1,2,2,OUT);
-    P(-10,-2,19,7,OUT);P(-9,-1,17,5,'#7a4a24');P(-9,-1,17,1,'#a86a38');P(-6,3,10,1,'#5a3418');
-    P(-3,5,2,2,OUT);P(1,5,2,2,OUT);P(-3,5,1,1,'#ffd84a');P(1,5,1,1,'#ffd84a');
-    const c=IMG.drummer;px.drawImage(c,ex-10,ey-c.height+5);
-    wing(4,0,15,1);
-    P(7,-5,7,7,OUT);P(8,-4,5,5,'#ffffff');P(8,0,5,1,'#e0e0e8');P(13,-3,4,3,OUT);P(13,-2,3,1,'#ffd84a');P(15,-1,1,1,'#c48f22');P(11,-3,1,1,OUT);
+    /* vinge från axeln (rx,ry) till spetsen (tx,ty): framkant ljus, spetsfjädrar mörka, bakkant åt stjärten */
+    const wing=(rx,ry,tx,ty,w0,far)=>{const dx=tx-rx,dy=ty-ry,n=Math.max(Math.abs(dx),Math.abs(dy),1),vert=Math.abs(dy)>=Math.abs(dx);
+      const pts=[];for(let i=0;i<=n;i++){const t=i/n,f=t<.3?.75+t*.83:1-(t-.3)*1.05;pts.push([Math.round(rx+dx*t),Math.round(ry+dy*t),Math.max(1,Math.round(w0*f)-(t>.45&&i%2?2:0)),t,i]);}
+      for(const [x,y,th] of pts){if(vert)P(x-th,y-1,th+2,3,OUT);else P(x-1,y-1,3,th+2,OUT);}
+      for(const [x,y,th,t,i] of pts){const tip=t>.6,base=far?(tip?'#2a180c':'#4a2a14'):(tip?(i%2?'#3a2210':'#4a2c16'):(i%3?'#8a5428':'#7a4a24')),lead=far?'#5a3418':tip?'#5a3418':'#c08048';
+        if(vert){P(x-th+1,y,th,1,base);P(x,y,1,1,lead);if(tip&&!far&&th>1&&i%2)P(x-th+1,y,1,1,OUT);}
+        else{P(x,y,1,th,base);P(x,y,1,1,lead);if(tip&&!far&&th>1&&i%2)P(x,y+th-1,1,1,OUT);}}};
+    /* lägen: 0 upp, 1 mitt, 2 ned (vingslag), 3–4 glid */
+    const W=[[6,-17,8],[-7,2,5],[3,14,8],[6,-13,8],[5,-11,8]][ph],mid=ph===1;
+    if(!mid)wing(0,-1,W[0]-5,W[1]+(W[1]<0?2:-2),W[2]-1,1);
+    /* stjärt */
+    P(-21,-1,9,6,OUT);P(-20,0,8,4,'#ffffff');P(-20,3,8,1,'#d8dce8');P(-21,0,1,1,OUT);P(-21,3,1,1,OUT);P(-18,0,1,4,'#d8dce8');
+    /* kropp */
+    P(-14,-3,23,9,OUT);P(-13,-2,21,7,'#6a3e1e');P(-13,-2,21,1,'#a86a38');P(-12,-1,19,1,'#8a5428');P(-10,3,16,2,'#4a2a14');P(-14,-2,1,7,OUT);
+    /* klor */
+    P(-5,6,3,2,OUT);P(1,6,3,2,OUT);P(-4,6,1,1,'#ffd84a');P(2,6,1,1,'#ffd84a');
+    /* ryttaren sitter på ryggen, bakom vingen */
+    const c=IMG.drummer;px.drawImage(c,ex-15,ey-c.height+3);
+    /* huvud och näbb */
+    P(7,-7,8,9,OUT);P(8,-6,6,7,'#ffffff');P(8,0,6,1,'#d8dce8');P(7,1,2,2,'#ffffff');P(11,-4,1,1,OUT);P(10,-5,3,1,'#d8dce8');
+    P(14,-4,4,4,OUT);P(14,-3,3,1,'#ffd84a');P(14,-2,2,1,'#e0a830');P(17,-2,1,2,OUT);P(16,-1,1,1,'#c48f22');
+    wing(3,-1,W[0],W[1],W[2],0);
   },
   hy(h){const a=MTOP+12,b=GY-8;return Math.round(a+(4-h)*(b-a)/4);},
   hit(s,st){const m=G.mini;if(okRes(s.res)){m.from=m.y;m.y=s.h;m.mt=st;m.got++;s.got=1;if(s.d===0){m.flap=st;if(ctx)sWhoosh(ctx.currentTime);}if(ctx)sCoin(ctx.currentTime);}else this.miss(s,st);},

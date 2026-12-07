@@ -15,7 +15,7 @@ Marcus äger spelet. Skriv till honom på **svenska**, kort och gärna visuellt 
 
 ## Kodens upplägg
 
-Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsnitt. Behåll det så: spelet publiceras som en enda fil. Hitta rätt sektion genom att söka på kommentarerna `/* ---------- … ---------- */`.
+Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är inbäddat). Behåll det så: spelet publiceras som en enda fil. Hitta rätt sektion genom att söka på kommentarerna `/* ---------- … ---------- */`.
 
 | Sektion | Innehåll |
 |---|---|
