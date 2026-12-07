@@ -6,7 +6,9 @@ KLAMP is a rhythm game for the browser, inspired by Patapon. The chief drums a p
 
 ## Play
 
-Open `index.html` in a browser. No build step and no install are needed.
+**▶ Play online: https://nomarcus.github.io/Klamp/**
+
+Or open `index.html` in a browser. No build step and no install are needed.
 
 | Drum | Keys |
 |---|---|

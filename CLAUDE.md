@@ -59,3 +59,7 @@ v13–v27 byggdes i Claude-chatten och publicerades som claude.ai-artefakt. Det 
 - en egen groove för varje minispel
 
 Från och med nu är det här repot källan.
+
+## Publicering
+
+Spelet ligger live på **https://nomarcus.github.io/Klamp/** via GitHub Pages, som byggs från `main`. Allt som hamnar i `main` går alltså ut till spelarna direkt. Testa därför innan du mergar.
