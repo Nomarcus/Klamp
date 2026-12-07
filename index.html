@@ -2738,10 +2738,10 @@ MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
   return{rows:[[T('m_dist'),Math.round(m.dist)+' m'],[T('m_landed'),m.ok+' / '+m.tot],[T('st_P'),G.stats.P]],grade:a>=.95?3:a>=.82?2:1};},
  escore:m=>Math.round(m.dist),
  // perspektiv: tid kvar till landning → höjd på skärmen. Älven slingrar sig långt bort (bend), nära gubben ligger den still.
- geo(){const HZ=Math.max(MTOP+16,Math.round(VH*.25)),hy=VH-Math.max(12,Math.round(VH*.1)),D=hy-HZ,cx=VW/2,RW=Math.min(VW*.42,104),K=.55,HS=VW>=300?3:2,
+ geo(){const HZ=VH<140?Math.round(VH*.3):Math.max(MTOP+16,Math.round(VH*.25)),hy=Math.min(VH-Math.max(12,Math.round(VH*.1)),GY-6),D=Math.max(20,hy-HZ),cx=VW/2,RW=Math.min(VW*.42,104,VH*.55),K=.55,HS=VW>=300?3:VH<140?1:2,
    bend=(G.mini&&G.mini.bend)||0,
    y=dtt=>{const z=dtt/E.beat;return z>=0?HZ+D/(1+K*z):hy-z*D*K*1.15;},
-   sc=yy=>Math.max(.04,(yy-HZ)/D),
+   sc=yy=>Math.max(.04,Math.min(1.35,(yy-HZ)/D)),
    cxAt=yy=>yy>=hy?cx:cx+bend*Math.pow(1-sc(yy),2)*VW*.3;
   return{HZ,hy,D,cx,RW,K,HS,y,sc,cxAt,LZ:4.2,rw:yy=>RW*sc(yy),ux:(u,yy)=>cxAt(yy)+u*RW*.84*sc(yy)};},
  water(s){return s<.12?'#a6dcf2':s<.24?'#82c8f0':s<.42?'#5cb2e8':s<.68?'#4298dc':'#3484d0';},
@@ -2800,6 +2800,17 @@ MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
    const ph=Math.max(3,Math.round(14*s)),fx=x0+Math.max(1,Math.round(3*s)),fw=Math.max(2,Math.round(7*s)),fh2=Math.max(2,Math.round(5*s)),wv=Math.round(Math.sin(st*8+o.t)*s);
    R(fx-1,top-ph-1,3,ph+1,OUT);R(fx,top-ph,1,ph,'#5c3920');R(fx+1,top-ph+wv,fw,fh2,DCOL[o.d]);R(fx+1,top-ph+wv,fw,1,'#ffffff');R(fx+1,top-ph+wv+fh2,fw,1,OUT);
    px.globalAlpha=1;}
+  // målet: en brygga med flaggor och jublande bybor när färden är klar (inte i endless)
+  if(!m.cfg.endless){let dP=(m.cfg.bars+1)*E.bar+E.beat*2-st;if(dP<E.beat*g.LZ){dP=Math.max(0,dP);const yy=Math.round(g.y(dP)),s=g.sc(yy),c0=g.cxAt(yy),rw=Math.round(g.rw(yy)+8*s),x0=Math.round(c0-rw),
+    h=Math.max(2,Math.round(12*s)),fh=Math.max(1,Math.round(4*s)),top=yy-h,u=Math.max(1,Math.round(s*HS*.8));
+   for(let x=x0+Math.round(6*s);x<x0+rw*2;x+=Math.max(4,Math.round(22*s)))R(x,yy+fh,Math.max(1,Math.round(2*s)),Math.max(2,Math.round(7*s)),'#3a2410');
+   R(x0-1,top-1,rw*2+2,h+fh+2,OUT);R(x0,top,rw*2,h,'#b8844e');for(let x=x0;x<x0+rw*2;x+=Math.max(3,Math.round(7*s)))R(x,top,1,h,'#86592e');R(x0,top,rw*2,1,'#d8a468');R(x0,yy,rw*2,fh,'#5c3920');
+   for(let k=0;k*Math.max(3,Math.round(9*s))<rw*2;k++){const x=x0+k*Math.max(3,Math.round(9*s));R(x,top-Math.round(8*s),Math.max(2,Math.round(4*s)),Math.max(1,Math.round(3*s)),DCOL[k%3]);}
+   R(x0,top-Math.round(9*s),rw*2,1,'#3a2410');
+   const PC=['#e8483a','#4f86e0','#ffd84a','#86d24c','#c49aff','#ff8ac8'];
+   for(let k=0;k<6;k++){const x=Math.round(x0+rw*2*(k+.6)/6.6),j=Math.round(Math.abs(Math.sin(Math.PI*(beat+k*.37)))*3*u),by=top-j,c=PC[k];
+    R(x-2*u,by-6*u,4*u,6*u,c);R(x-2*u,by-9*u,4*u,3*u,'#f6c49c');R(x-2*u,by-10*u,4*u,1*u,['#ffd84a','#6a2e0e','#3a2010'][k%3]);
+    const up=(Math.floor(beat*2)+k)%2;R(x-3*u,by-(up?10:6)*u,u,(up?4:3)*u,'#f6c49c');R(x+2*u,by-(up?6:10)*u,u,(up?3:4)*u,'#f6c49c');}}}
   // ringar på vattnet efter landningar och plask
   for(const o of m.ring){const q=(st-o.st)/.7,yy=g.y(o.t-st),s=g.sc(yy),x=g.ux(o.u,yy),rx=(o.big?8:10)+q*(o.big?22:26),ry=rx*.32;px.globalAlpha=(1-q)*.8;
    for(let a=0;a<28;a++){const an=a/28*Math.PI*2;R(Math.round(x+Math.cos(an)*rx*s*HS*.5),Math.round(yy+2*s+Math.sin(an)*ry*s*HS*.5),1,1,'#e6f6ff');}px.globalAlpha=1;}
