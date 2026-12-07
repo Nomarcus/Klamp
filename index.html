@@ -144,6 +144,12 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 @keyframes word{0%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
 #game.land .gtop{position:absolute;left:0;right:0;top:0;background:linear-gradient(rgba(18,12,28,.9),rgba(18,12,28,0))}
 #game.land .vslot{display:none}
+.steer{display:none}#game.raftm .vslot{max-height:none}#game.raftm .slots{display:none}#game.raftm .drums{grid-template-columns:1fr;flex:0 0 auto;min-height:calc(96px + var(--sb));max-height:calc(124px + var(--sb))}
+#game.raftm .steer{display:flex;position:relative;align-items:center;justify-content:center;border:3px solid #07040a;border-radius:12px;background:#1d3a5a;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 5px 0 #07040a;touch-action:none;overflow:hidden}
+.steer:before{content:'';position:absolute;left:8%;right:8%;top:50%;height:8px;margin-top:-4px;background:#0e2238;border-radius:4px;box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.steer b{position:relative;font:700 15px/1 "Pixelify Sans",monospace;letter-spacing:.12em;color:#bfe6ff;opacity:.75;margin-top:44px}
+.steer i{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #07040a;border-radius:50%;background:#ffd84a;box-shadow:inset 0 -4px 0 #c48f22,0 3px 0 #07040a}
+#game.raftm,#view{touch-action:none}
 #game.land .panel2{position:absolute;top:calc(var(--st) + 64px);left:50%;transform:translateX(-50%);width:min(560px,62vw);background:rgba(18,12,28,.86);border:2px solid #07040a;border-radius:10px}
 #game.land .drums{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(640px,94vw);height:calc(clamp(92px,21vh,140px) + var(--sb));background:none}
 #game.land .slot{max-height:46px}
@@ -168,6 +174,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
     <div class="fev" id="fev"><i></i><i></i><i></i><i></i><i></i><span data-tx="fever">BERSERK</span></div>
   </div>
   <div class="drums">
+    <div class="steer" id="steer" aria-hidden="true"><i id="steerK"></i><b data-tx="m_raft_drag">◀ DRAG ▶</b></div>
     <button class="drum d0" data-d="0"><kbd>A</kbd><svg viewBox="0 0 16 16"><use href="#i0"/></svg><b>BOOM</b><span class="w">BOOM!</span></button>
     <button class="drum d1" data-d="1"><kbd>S</kbd><svg viewBox="0 0 16 16"><use href="#i1"/></svg><b data-tx="d1">CLAP</b><span class="w" data-tx="d1x">CLAP!</span></button>
     <button class="drum d2" data-d="2"><kbd>D</kbd><svg viewBox="0 0 16 16"><use href="#i2"/></svg><b data-tx="d2">CLANG</b><span class="w" data-tx="d2x">CLANG!</span></button>
@@ -297,6 +304,8 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .ub.hire{grid-column:1/-1;flex-direction:row;gap:10px;background:#3a2a14;border-color:#ffd34d;color:#ffd34d;font-size:17px}
 .ub.tog{grid-column:1/-1;flex-direction:row;gap:8px}.ub.tog[aria-pressed=true]{background:#2e6a3a;border-color:#07040a}
 .ub.max{background:#3a2a14}
+.nyb{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#7dff8a;color:#0b2a10;font-size:13px;font-style:normal;animation:lvupc 1s infinite alternate}
+.ub.req{grid-column:1/-1;opacity:1;color:var(--dim);background:#1a1224;font-size:13px;white-space:normal;line-height:1.2}
 .lvt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#ffd34d;color:#2a1606;font-size:14px}.lvt small{font-size:11px;opacity:.7}
 .troopRow div{position:relative}.lvb{position:absolute;bottom:2px;right:3px;font:700 12px/1 "Pixelify Sans",monospace;font-style:normal;color:#ffd34d;text-shadow:1px 1px 0 #07040a}
 .hcard.lvup{position:relative;animation:lvupc .7s}.hcard.lvup::after{content:attr(data-lvup);position:absolute;left:50%;top:6px;transform:translateX(-50%);font:700 26px/1 "Pixelify Sans",monospace;color:#ffd34d;text-shadow:2px 2px 0 #07040a;animation:lvupt 1.1s forwards;pointer-events:none}
@@ -515,14 +524,16 @@ let REC=store.get('klamp3.rec',{});
 const SAVE0=()=>({gold:50,own:{knight:{w:0,a:0},dwarf:{w:0,a:0},elf:{w:0,a:0},barb:{w:0,a:0}},party:['knight','dwarf','elf','barb']});
 const SAVE=Object.assign(SAVE0(),store.get('klamp6.save',{}));
 const saveGame=()=>store.set('klamp6.save',SAVE);
-const HEROES=['knight','dwarf','elf','barb','archer','volva','mage'];
-const HSTAT={knight:{pow:1},dwarf:{pow:1.25},elf:{pow:1},barb:{pow:1.25},archer:{pow:1,ranged:true,cost:150},volva:{pow:.5,cost:220},mage:{pow:.75,ranged:true,cost:300}};
+const HEROES=['knight','dwarf','elf','barb','raider','archer','maiden','volva','skald','ulf','smith','mage','valk'];
+const HSTAT={knight:{pow:1},dwarf:{pow:1.25},elf:{pow:1},barb:{pow:1.25},archer:{pow:1,ranged:true,cost:150},volva:{pow:.5,cost:220},mage:{pow:.75,ranged:true,cost:300},
+  raider:{pow:.75,cost:120},maiden:{pow:1,cost:160,req:'grotta'},skald:{pow:.5,cost:200,req:'n_smith1'},ulf:{pow:1.25,cost:240,req:'fors'},smith:{pow:1.25,cost:260,req:'torn'},valk:{pow:1,cost:400,req:'n_eagle1'}};
 const UPC={w:[80,200],a:[60,160]},RANGED=100;
 function partyStats(party){
   let melee=0,ranged=0,arm=0;
   for(const id of party){const o=SAVE.own[id]||{w:0,a:0},pw=HSTAT[id].pow+.5*o.w;if(HSTAT[id].ranged)ranged+=pw;else melee+=pw;arm+=o.a;}
   const has=id=>party.includes(id);
-  return{melee,ranged,hearts:Math.min(10,4+(has('knight')?1:0)+arm),elf:has('elf'),barb:has('barb'),volva:has('volva'),mage:has('mage'),mageW:has('mage')?SAVE.own.mage.w:0};
+  return{melee,ranged,hearts:Math.min(10,4+(has('knight')?1:0)+arm),elf:has('elf'),barb:has('barb'),volva:has('volva'),mage:has('mage'),mageW:has('mage')?SAVE.own.mage.w:0,
+    maiden:has('maiden')?1+((SAVE.own.maiden||{}).w>=1?1:0):0,skald:has('skald'),ulf:has('ulf'),smith:has('smith'),valk:has('valk'),raider:has('raider')};
 }
 const unlocked=i=>{const n=nodeOfLevel(i);return n<0||nodeOpen(n);};
 
@@ -588,6 +599,11 @@ Object.assign(TX.en,{
  hero_knight:'Knight',hero_dwarf:'Dwarf',hero_elf:'Elf',hero_barb:'Barbarian',hero_archer:'Archer',hero_volva:'Völva',hero_mage:'Rune Master',
  hd_knight:'Sword. The troop gets +1 heart.',hd_dwarf:'Axe. Hits hardest of all.',hd_elf:'Light feet – the troop marches further.',hd_barb:'Greatsword. CHARGE hits even harder.',
  hd_archer:'Bow. Shoots from afar – even flying enemies.',hd_volva:'Seeress with a staff. REST heals twice as much.',hd_mage:'Rune staff. Shoots from afar, and MAGIC hits harder.',
+ hero_maiden:'Shieldmaiden',hero_skald:'Skald',hero_ulf:'Ulfhednar',hero_smith:'Smith',hero_valk:'Valkyrie',hero_raider:'Raider',
+ hd_maiden:'Spear and shield. On SHIELD she strikes back at the attackers.',hd_skald:'War horn and songs. The troop reaches BERSERK sooner, and WAR CRY gives extra combo.',
+ hd_ulf:'Wolf warrior. With 2 hearts or fewer, the troop hits twice as hard.',hd_smith:'Hammer. Melee hits 25% harder, and SMASH stuns the enemies.',
+ hd_valk:'Spear. Reaches flying enemies up close, and saves the troop once per battle.',hd_raider:'Seax. The troop loots 50% more gold.',
+ bn_valk:'VALKYRIE!',bn_rage:'WOLF RAGE!',h_req:'Joins after: {n}',h_new:'NEW',
  c_RETREAT:'RETREAT',c_VILA:'REST',e_RETREAT:'jump back from a huge attack',e_VILA:'rest and heal hearts',
  hint_big:'A huge attack is coming – jump back!',hint_rest:'Calm for now – rest and heal.',hint_polska:'Polska! Three beats a bar – skip the first stroke.',
  bn_giant:'THE GIANT FELL!',bn_nacken:'THE NIX SANK!',bn_dragon:'THE LINDWORM FELL!',st_gold:'Gold',r_gold:'+{n} gold',
@@ -603,6 +619,11 @@ Object.assign(TX.sv,{
  hero_knight:'Riddare',hero_dwarf:'Dvärg',hero_elf:'Alv',hero_barb:'Barbar',hero_archer:'Bågskytt',hero_volva:'Völva',hero_mage:'Runmästare',
  hd_knight:'Svärd. Truppen får +1 hjärta.',hd_dwarf:'Yxa. Slår hårdast av alla.',hd_elf:'Lätta fötter – truppen marscherar längre.',hd_barb:'Tvåhandssvärd. STORMA slår ännu hårdare.',
  hd_archer:'Båge. Skjuter på håll – även flygande fiender.',hd_volva:'Sierska med stav. VILA läker dubbelt.',hd_mage:'Runstav. Skjuter på håll, och MAGI slår hårdare.',
+ hero_maiden:'Sköldmö',hero_skald:'Skald',hero_ulf:'Ulfhednar',hero_smith:'Smed',hero_valk:'Valkyria',hero_raider:'Plundrare',
+ hd_maiden:'Spjut och sköld. Vid SKÖLD stöter hon tillbaka mot anfallarna.',hd_skald:'Lur och kväden. Truppen når STRIDSYRA tidigare, och STRIDSROP ger extra kombo.',
+ hd_ulf:'Vargkrigare. Med 2 hjärtan eller färre slår truppen dubbelt så hårt.',hd_smith:'Hammare. Närstrid slår 25 % hårdare, och KROSSA bedövar fienderna.',
+ hd_valk:'Spjut. Når flygande fiender på nära håll och räddar truppen en gång per strid.',hd_raider:'Kniv. Truppen plundrar 50 % mer guld.',
+ bn_valk:'VALKYRIA!',bn_rage:'VARGRASERI!',h_req:'Ansluter efter: {n}',h_new:'NY',
  c_RETREAT:'RETRÄTT',c_VILA:'VILA',e_RETREAT:'hoppa undan en jätteattack',e_VILA:'vila och läk hjärtan',
  hint_big:'Jätteattack på väg – hoppa bakåt!',hint_rest:'Lugnt just nu – vila och läk.',hint_polska:'Polska! Tre slag i takten – hoppa över första slaget.',
  bn_giant:'JÄTTEN FÖLL!',bn_nacken:'NÄCKEN SJÖNK!',bn_dragon:'LINDORMEN FÖLL!',st_gold:'Guld',r_gold:'+{n} guld',
@@ -673,14 +694,22 @@ Object.assign(TX.sv,{m_run:'Flykten',m_run_s:'Hoppa, ducka och hugg i takt',m_ru
  m_duel_w0:'TROLLTRUMMISEN',m_duel_w1:'HÄRMA!',m_duel_w2:'DIN TAKT!',m_duel_w3:'KLARAR HAN DET?',m_duel_h0:'Lyssna på hans takt…',m_duel_h1:'Spela exakt samma sak.',m_duel_h2:'Hitta på en takt! Mellanslag och många trummor får honom att snubbla.',m_duel_h3:'Varje miss han gör flyttar mätaren mot dig.',
  m_eagle_w:'FLYG!',m_eagle_h:'BOOM = upp · KLAPP = glid · GONG = ner. Flyg genom ringarna!',
  m_dist:'Sträcka',m_rival:'Rivalen',m_crash:'Krockar',m_notes:'Smidda slag',m_acc:'Träffsäkerhet',m_meter:'Mätare',m_rmiss:'Trollets missar',m_rings:'Ringar',m_round:'Rond {n}/5',m_boring:'TRÅKIGT!'});
+Object.assign(TX.en,{m_raft:'Raft Hop',m_raft_s:'Steer – the hops keep the beat by themselves',m_raft_w:'STEER!',m_raft_h:'Drag sideways and land on the rafts – the hops keep the beat',m_raft_drag:'◀ DRAG ▶',m_raft_mile:'{n} M!',m_landed:'Landed',u_raft:'m',m_raft_he:'Every splash costs a life. How far down the river can you go?',
+ nm_n_raft1:'Raft Run',nms_n_raft1:'Hop downriver from raft to raft',nm_n_raft2:'The Wild River',nms_n_raft2:'Faster water, longer hops',
+ st_n_raft1:"The bridge is gone, and the timber rafts are drifting downriver. We follow them! Your legs keep the beat by themselves – you steer. Drag sideways and land on every raft, and each landing beats the drum: BOOM, CLAP or CLANG. Miss and you get a cold bath.",
+ st_n_raft2:"The river that runs from the dragon's mountain is wild and fast. The rafts dance in the current, and only those who keep the beat reach the sea. Hop – and don't look down!"});
+Object.assign(TX.sv,{m_raft:'Flotthoppet',m_raft_s:'Styr – hoppen går i takt av sig själva',m_raft_w:'STYR!',m_raft_h:'Dra åt sidan och landa på flottarna – hoppen går i takt',m_raft_drag:'◀ DRA ▶',m_raft_mile:'{n} M!',m_landed:'Landningar',u_raft:'m',m_raft_he:'Varje plask kostar ett liv. Hur långt nerför älven kommer du?',
+ nm_n_raft1:'Flottfärden',nms_n_raft1:'Hoppa nerför älven, flotte för flotte',nm_n_raft2:'Vildälven',nms_n_raft2:'Snabbare vatten, längre hopp',
+ st_n_raft1:'Bron är borta, och timmerflottarna driver nerför älven. Vi följer dem! Benen håller takten av sig själva – du styr. Dra åt sidan och landa på varje flotte, så slår landningen trumslaget: BOOM, KLAPP eller KLING. Missar du blir det ett kallt bad.',
+ st_n_raft2:'Älven som rinner från drakberget är vild och snabb. Flottarna dansar i forsen, och bara den som håller takten når havet. Hoppa – och titta inte ner!'});
 /* ---------- sagan: banor + minispel i en lång kedja ---------- */
 const SAGA=[
  {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_hall1',type:'hall',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'L',id:'grotta',ch:0},
- {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
+ {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_raft1',type:'raft',v:1,ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
  {k:'L',id:'tjarn',ch:2},{k:'L',id:'fors',ch:2},{k:'M',id:'n_shield1',type:'shield',v:1,ch:2},{k:'L',id:'fri1',ch:2},{k:'L',id:'torn',ch:2},{k:'M',id:'n_duel1',type:'duel',v:1,ch:2},
  {k:'L',id:'frost',ch:3},{k:'M',id:'n_fish1',type:'fish',v:1,ch:3},{k:'L',id:'eldgrotta',ch:3},{k:'M',id:'n_smith2',type:'smith',v:2,ch:3},{k:'L',id:'fjall',ch:3},{k:'M',id:'n_eagle1',type:'eagle',v:1,ch:3},
  {k:'L',id:'hall',ch:4},{k:'L',id:'gruva',ch:4},{k:'M',id:'n_shield2',type:'shield',v:2,ch:4},{k:'M',id:'n_duel2',type:'duel',v:2,ch:4},{k:'M',id:'n_ship2',type:'ship',v:2,ch:4},
- {k:'L',id:'drake',ch:5},{k:'M',id:'n_run2',type:'run',v:2,ch:5},{k:'M',id:'n_hall2',type:'hall',v:2,ch:5},{k:'L',id:'vargskog',ch:5},
+ {k:'L',id:'drake',ch:5},{k:'M',id:'n_run2',type:'run',v:2,ch:5},{k:'M',id:'n_raft2',type:'raft',v:2,ch:5},{k:'M',id:'n_hall2',type:'hall',v:2,ch:5},{k:'L',id:'vargskog',ch:5},
  {k:'L',id:'bifrostport',ch:6},{k:'M',id:'n_fish2',type:'fish',v:2,ch:6},{k:'M',id:'n_eagle2',type:'eagle',v:2,ch:6},{k:'L',id:'ragnarok',ch:6}
 ];
 const lvIdx=id=>LEVELS.findIndex(L=>L.id===id);
@@ -789,6 +818,8 @@ const PAT=cmd=>{const p=CMDS[cmd].pat;if(E.bpb===3)return p.slice(p.length===8?2
 const TM=[1,1.4,1.6,1.8],TD=[1,2,2.5,3];
 const DIFF=[{win:1.35,hp:.75,hearts:2,gold:.75,fever:4,show:true,ghost:true,big:2},{win:1,hp:1,hearts:0,gold:1,fever:5,show:null,ghost:null,big:2},{win:.78,hp:1.3,hearts:-1,gold:1.5,fever:6,show:false,ghost:false,big:3}];
 const DF=()=>DIFF[(typeof G!=='undefined'&&G&&G.diff!==undefined)?G.diff:(SET.diff??1)]||DIFF[1];
+const feverAt=()=>DF().fever-(typeof G!=='undefined'&&G&&G.ps&&G.ps.skald?2:0);
+const loot=g=>typeof G!=='undefined'&&G&&G.ps&&G.ps.raider?Math.round(g*1.5):g;
 const showPat=()=>{const v=DF().show;return v===null?SET.show:v;};
 const MAGR=120,FRONT=42;
 const FOES={
@@ -1313,7 +1344,7 @@ function freeAttacks(c,tc){
   const ok=['P','G','O'].includes(c.result),B=E.beat;
   for(const f of c.attackers){if(!f.alive||!f.charge)continue;const big=f.charge.big,hitT=f.charge.at,dm=big?DF().big+(f.enraged?1:0):f.dmg;
     atkSnd(f,tc,B,big);
-    if(ok&&(c.cmd==='RETREAT'||(c.cmd==='SKÖLD'&&!big))){if(c.cmd==='RETREAT')ev(hitT,'dodge',{f});else{sBlock(tc+B);ev(hitT,'block',{f});}G.score+=c.cmd==='RETREAT'?80:50;}
+    if(ok&&(c.cmd==='RETREAT'||(c.cmd==='SKÖLD'&&!big))){if(c.cmd==='RETREAT')ev(hitT,'dodge',{f});else{sBlock(tc+B);ev(hitT,'block',{f});counter(f,hitT,tc+B);}G.score+=c.cmd==='RETREAT'?80:50;}
     else{G.hearts=Math.max(0,G.hearts-dm);sHurt(tc+B);ev(hitT,'hurt',{f,dm});}}
 }
 /* bara för testbottarna: det kommando hövdingen själv hade valt */
@@ -1367,7 +1398,7 @@ function finalize(c){
     if(c.superHit){c.klamp=true;G.sp=0;G.spReady=false;G.superAt=c.armyStart+E.beat;}
     else if(G.fever&&G.canSuper&&!G.tut&&!G.spReady){G.sp=Math.min(SPN,(G.sp||0)+(r==='P'?1.5:1));if(G.sp>=SPN){G.spReady=true;ev(c.respEnd+.05,'spready');}}
     G.score+=Math.round({P:300,G:200,O:100}[r]*(1+Math.min(G.combo,10)*.1)*[1,2,3,4][G.tier]);
-    if(!G.fever&&(G.combo>=DF().fever||(G.combo>=DF().fever-2&&r==='P'))){G.fever=true;G.tier=1;c.feverStart=true;ev(c.armyStart+E.beat*2,'fever');}
+    if(!G.fever&&(G.combo>=feverAt()||(G.combo>=feverAt()-2&&r==='P'))){G.fever=true;G.tier=1;c.feverStart=true;ev(c.armyStart+E.beat*2,'fever');}
     else if(G.fever){const nt=G.combo>=16?3:G.combo>=10?2:1;if(nt>G.tier){G.tier=nt;c.tierStart=nt;ev(c.armyStart+E.beat*2,'tier',{n:nt});if(nt===3&&G.hearts<G.maxHearts){G.hearts++;ev(c.armyStart+E.beat*2.5,'heal',{n:1});}}}
   }else if(G.fever&&!G.warn){G.warn=true;if(G.tier>1){G.tier--;G.combo=G.tier===2?10:5;}ev(c.respEnd,'warn');}
   else if(r!=='near'||G.fever){if(G.fever)ev(c.respEnd,'feverEnd');G.kc=0;G.sp=0;G.spReady=false;G.combo=0;G.fever=false;G.warn=false;G.tier=0;}
@@ -1382,7 +1413,8 @@ function klampBlast(at,tc){
   ev(t0,'klamp',{n:tg.length});
   sBoom(ta,1,A.sfx);sSlam(ta+.01);sCrash(ta,.5);sWave(ta,.9);sHorn2(ta+.02,.8,A.sfx);if(SET.style==='chip')sChipCrash(ta,.3);for(let k=1;k<4;k++)sCoin(ta+.25+k*.09);
 }
-function killFoe(f,at,tc,dl){f.alive=false;f.charge=null;f.deadAt=at+dl;G.gold+=f.gold||0;sPoof(tc+dl);sCoin(tc+dl+.15);G.score+=f.boss?2000:f.t==='troll'?300:150;ev(f.deadAt,'death',{f});}
+function counter(f,hitT,tcH){const d=G.ps&&G.ps.maiden;if(!d||!f.alive||f.hp<=0)return;const k=Math.min(f.hp,d);f.hp-=k;G.score+=40;sSlash(tcH+.04);ev(hitT+.06,'hit',{f,d:k});if(f.hp<=0)killFoe(f,hitT,tcH,.25);}
+function killFoe(f,at,tc,dl){f.alive=false;f.charge=null;f.deadAt=at+dl;G.gold+=loot(f.gold||0);sPoof(tc+dl);sCoin(tc+dl+.15);G.score+=f.boss?2000:f.t==='troll'?300:150;ev(f.deadAt,'death',{f});}
 function blockX(){let m=G.lv.len-FRONT;for(const f of G.foes)if(f.alive)m=Math.min(m,f.x-12-FRONT);return m;}
 function applyAction(c,at,tc){
   const r=c.result,ok=r==='P'||r==='G'||r==='O',B=E.beat,nb=E.bpb,q={P:1,G:.67,O:.34}[r]||0,ps=G.ps,act={type:'IDLE',res:r,start:at,from:G.ax,to:G.ax,cmd:c.cmd};
@@ -1391,7 +1423,7 @@ function applyAction(c,at,tc){
     else if(r==='fail'){act.to=Math.max(0,G.ax-14);act.type='STUMBLE';sStumble(tc+B*.05);ev(at+B*.05,'stumble');}
   }else if(c.cmd==='HORN'){
     if(ok){act.type='HORN';const front=G.ax+FRONT;for(const f of G.foes)if(f.alive&&f.x-front<=170){f.cool=Math.max(f.cool||0,2);f.stunUntil=at+E.bar*3;f.charge=null;}
-      G.combo+=2;G.maxCombo=Math.max(G.maxCombo,G.combo);if(G.hearts<G.maxHearts){G.hearts++;ev(at+B*2,'heal',{n:1});}
+      G.combo+=ps.skald?4:2;G.maxCombo=Math.max(G.maxCombo,G.combo);if(G.hearts<G.maxHearts){G.hearts++;ev(at+B*2,'heal',{n:1});}
       sHorn2(tc,1,A.sfx);sHorn2(tc+B*.5,.9,A.sfx);sHorn2(tc+B,1,A.sfx);sBoom(tc+B,.9,A.sfx);ev(at+B*.1,'horn');}
     else if(r==='fail'){act.type='WHIFF';sStumble(tc+B*.5);}
   }else if(c.cmd==='MARSCH'){
@@ -1399,12 +1431,13 @@ function applyAction(c,at,tc){
     else if(r==='fail'){act.to=Math.max(0,G.ax-14);act.type='STUMBLE';sStumble(tc+B*.05);ev(at+B*.05,'stumble');}
   }else if(c.cmd==='HUGG'||c.cmd==='STORMA'||c.cmd==='SMASH'){
     if(ok){
-      act.type=c.cmd==='STORMA'?'STORM':c.cmd==='SMASH'?'SMASH':'ATTACK';const front=G.ax+FRONT,tg=G.foes.filter(f=>f.alive&&!f.fly&&f.x-front<=32),ns=nb-1;
-      const mult=TD[G.tier]*(c.cmd==='STORMA'?(ps.barb?2.5:2):1)*(c.cmd==='SMASH'?2:1);
-      const mD=ps.melee>0?Math.max(1,Math.round(ps.melee*q*.75*mult)):0,rD=ps.ranged>0?Math.max(1,Math.round(ps.ranged*q*.75*mult)):0;
+      act.type=c.cmd==='STORMA'?'STORM':c.cmd==='SMASH'?'SMASH':'ATTACK';const front=G.ax+FRONT,tg=G.foes.filter(f=>f.alive&&(!f.fly||ps.valk)&&f.x-front<=32),ns=nb-1;
+      const rage=ps.ulf&&G.hearts<=2,mult=TD[G.tier]*(c.cmd==='STORMA'?(ps.barb?2.5:2):1)*(c.cmd==='SMASH'?2:1)*(rage?2:1);if(rage&&!G.raged){G.raged=1;ev(at,'rage');}
+      const mD=ps.melee>0?Math.max(1,Math.round(ps.melee*q*.75*mult*(ps.smith?1.25:1))):0,rD=ps.ranged>0?Math.max(1,Math.round(ps.ranged*q*.75*mult)):0;
       const rt=ps.ranged>0?G.foes.filter(f=>f.alive&&f.x-front<=RANGED).sort((a,b)=>a.x-b.x)[0]:null;
       const hits=new Map();if(mD)for(const f of tg)hits.set(f,mD);if(rt)hits.set(rt,(hits.get(rt)||0)+rD);act.rt=rt;
       for(let i=0;i<ns;i++){if(ps.melee)sSlash(tc+i*B+.05);if(ps.ranged)sArrow(tc+i*B+.01);if(hits.size){sHit(tc+i*B+.1);if(c.cmd==='SMASH'){sBoom(tc+i*B+.1,.5,A.sfx);ev(at+i*B+.1,'smash');}}}
+      if(c.cmd==='SMASH'&&ps.smith)for(const f of hits.keys()){f.cool=Math.max(f.cool||0,1);f.stunUntil=at+E.bar*2;f.charge=null;}
       for(const [f,dmg] of hits){let left=dmg;
         for(let i=0;i<ns&&left>0&&f.hp>0;i++){const d=Math.min(f.hp,Math.ceil(left/(ns-i)));f.hp-=d;left-=d;ev(at+i*B+.1,'hit',{f,d});}
         if(f.hp<=0)killFoe(f,at,tc,(ns-1)*B+.25);}
@@ -1424,14 +1457,15 @@ function applyAction(c,at,tc){
     for(const f of c.attackers){
       if(!f.charge)continue;const hitT=f.charge.at,dm=f.charge.big?DF().big+(f.enraged?1:0):f.dmg;
       atkSnd(f,tc,B,f.charge.big);
-      if(ok){if(ret)ev(hitT,'dodge',{f});else{sBlock(tc+B);ev(hitT,'block',{f});}G.score+=ret?80:50;}
+      if(ok){if(ret)ev(hitT,'dodge',{f});else{sBlock(tc+B);ev(hitT,'block',{f});counter(f,hitT,tc+B);}G.score+=ret?80:50;}
       else{G.hearts=Math.max(0,G.hearts-dm);sHurt(tc+B);ev(hitT,'hurt',{f,dm});}
     }
   }else if(c.cmd==='VILA'){
     if(ok){act.type='REST';const n=Math.min(G.maxHearts-G.hearts,1+(ps.volva?1:0));if(n>0){G.hearts+=n;ev(at+B*1.4,'heal',{n});sHeal(tc+B*1.4);}}
   }
   G.acts.push(act);G.ax=act.to;
-  for(const ch of G.chests)if(!ch.open&&G.ax+FRONT>=ch.x-4){ch.open=true;ch.at=at+B*(nb-1);G.gold+=ch.gold;sCoin(tc+B*(nb-1));sCoin(tc+B*(nb-1)+.12);ev(ch.at,'chest',{ch});}
+  for(const ch of G.chests)if(!ch.open&&G.ax+FRONT>=ch.x-4){ch.open=true;ch.at=at+B*(nb-1);G.gold+=loot(ch.gold);sCoin(tc+B*(nb-1));sCoin(tc+B*(nb-1)+.12);ev(ch.at,'chest',{ch});}
+  if(G.hearts<=0&&G.ps.valk&&!G.valkUsed){G.valkUsed=true;G.hearts=1;sHeal(tc+B*1.3);sHorn2(tc+B*1.2,.6,A.sfx);ev(at+B*1.2,'valk');}
   if(G.hearts<=0){G.over='defeat';ev(at+B*1.2,'defeat');}
   else if((G.lv.endOnClear&&G.foes.length&&!G.foes.some(f=>f.alive))||(G.ax>=G.lv.len-FRONT-1&&!G.foes.some(f=>f.alive))){G.over='victory';ev(at+B*3,'victory');}
 }
@@ -1484,7 +1518,13 @@ const HER={
   barb:{spr:'barb',leg:'#5c3920',boot:'#1a1220',arm:'#f6cba2',wpn:'big',sh:{Q:'#5c3920',F:'#9c6538',f:'#5c3920'},lh:5},
   archer:{spr:'archer',leg:'#5c3920',boot:'#1a1220',arm:'#72d05c',wpn:'bow',sh:{Q:'#8a6a4a',F:'#72d05c',f:'#2f8744'},lh:5},
   volva:{spr:'volva',leg:'#2c4d98',boot:'#1a1220',arm:'#4f86e0',wpn:'staff',sh:{Q:'#8a6a4a',F:'#e6ecf4',f:'#4f86e0'},lh:5},
-  mage:{spr:'mage',leg:'#3d2266',boot:'#1a1220',arm:'#7a4ab8',wpn:'rune',sh:{Q:'#8a6a4a',F:'#7a4ab8',f:'#3d2266'},lh:5}
+  mage:{spr:'mage',leg:'#3d2266',boot:'#1a1220',arm:'#7a4ab8',wpn:'rune',sh:{Q:'#8a6a4a',F:'#7a4ab8',f:'#3d2266'},lh:5},
+  maiden:{spr:'maiden',leg:'#8792aa',boot:'#5c3920',arm:'#f6c49c',wpn:'spear',sh:{Q:'#8a6a4a',F:'#e8483a',f:'#f4f8ff'},lh:5},
+  skald:{spr:'skald',leg:'#2c4d98',boot:'#5c3920',arm:'#3a9ad0',wpn:'horn',sh:{Q:'#8a6a4a',F:'#3f8a2a',f:'#86d24c'},lh:5},
+  ulf:{spr:'ulf',leg:'#5a6274',boot:'#3a2a48',arm:'#f6c49c',wpn:'axe',sh:{Q:'#5c3920',F:'#8a93a6',f:'#5a6274'},lh:5},
+  smith:{spr:'smith',leg:'#5c3920',boot:'#1a1220',arm:'#b2bccf',wpn:'hammer',sh:{Q:'#5c3920',F:'#6f7b95',f:'#3a2a48'},lh:4},
+  valk:{spr:'valk',leg:'#4f86e0',boot:'#c48f22',arm:'#e6ecf4',wpn:'spear',tip:1,sh:{Q:'#c48f22',F:'#e6ecf4',f:'#4f86e0'},lh:5},
+  raider:{spr:'raider',leg:'#2c4d98',boot:'#5c3920',arm:'#f6c49c',wpn:'seax',sh:{Q:'#5c3920',F:'#e8483a',f:'#efe6cc'},lh:5}
 };
 const TIERQ=[null,'#e6ecf4','#ffd84a'];
 const BLADE=[['#e6ecf4','#b2bccf'],['#c8f4ff','#5ab8e8'],['#fff2a0','#ffc23a']];
@@ -1498,7 +1538,7 @@ function makeHouse(){
 }
 SPR.shield=["...kkk...",".kkQQQkk.",".kQFfFQk.","kQFFfFFQk","kQffyffQk","kQFFfFFQk",".kQFfFQk.",".kkQQQkk.","...kkk..."];
 SPR.shieldF=[".kk.","kQQk","kFfk","kFfk","kFfk","kyfk","kFfk","kFfk","kFfk","kQQk",".kk."];
-const SP7={"knight":[14,18,["#5e1a26","#1a1220","#ff7a5a","#e8483a","#4e566e","#a82a33","#f4f8ff","#c4cce0","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#d08a62","#8ab6ff","#4f86e0","#2c4d98","#fff2a0","#c48f22","#3a2010","#a86a38"],"......00...........1231.........033331........413514.......16666671.....4677777771....47888888871...9aaaaaaaaa1...467bc17bbc1...477ccbbccd1...4177cdddd1...167eeefef771.4677ffghfff7714777ffaaaff781.178fffieff81..48fgggfgggf1..jkkkkkakkkk1...1111111111.."],"dwarf":[14,15,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#ffb060","#d08a62","#b65a1c","#f5922e","#3a2010","#d89a5a","#a86a38","#6a4020"],".0.........0..012.33333.212.0442555562172..27566666672....2688888862....9aaaaaaaaa2...356bc2bbbc2...28dccbeeef2..2ddgceedddg2.higggddfggggg2hjjggggggggfi2hjjjgggfgffik2.2jjjgfffiij2..hjkkjajjkkk2...2222222222.."],"elf":[14,17,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#8a4a34","#fff2a0","#ffd84a","#ffe0c0","#f6c49c","#c48f22","#d08a62","#6a4610","#3a2010","#a86a38"],".....0000.........12223100.....1233332231...023444444331.503467777741.5814678891a81.59917799988b1..11c77999bb1.....01a99bb1.....12223b2231...023334443331..033337673331..033343a24341..03333323341....1344444441...deeeee7eeee1...1111111111.."],"barb":[14,17,["#6a2e0e","#1a1220","#ffb060","#f5922e","#b65a1c","#e8483a","#ffe0c0","#f6c49c","#d08a62","#4a3820","#e8d8b0","#bfa070","#d89a5a","#866a44","#6a4020","#3a2010","#a86a38","#ffd84a"],"....00000........1222231......123333331....02344444431...033555555531..03336671671...033367767771...1347777881....9167777819...1ab77777cab1.9abdb7778ebbb19bb66878c68bd1.1d77778e77671..17878c68781...17888e7881...fggggghgggg1...1111111111.."],"archer":[14,17,["#3a2010","#1a1220","#d89a5a","#a86a38","#6a4020","#ffe0c0","#f6c49c","#d08a62","#6a5e48","#fff8e8","#b0a080","#173f26","#a8ec8a","#62c050","#2f8744","#ffd84a"],"......0000........0122231......122333331....12333333331..023334444431..033345556631..033356661641..13336666571..89133366771...8a213437331b..023ccccccccd1.033ddeeddddd1.033dddfddddd1.033dddcedddd1..13deeeeeeee1..033333f33331...1111111111.."],"volva":[14,17,["#1a2c60","#1a1220","#8ab6ff","#4f86e0","#2c4d98","#e8e0cc","#ffffff","#ffe0c0","#f6c49c","#d08a62","#ffd84a","#b4a888","#a86a38"],"......00...........1231.........123331.......12333331.....0234444431....1245555531...02367778141...02358888781...0335588891....0333558991....13333222231..0233353333331.0333336343331.0333335aa3341..13334b33441...0344ccacc331...1111111111.."],"mage":[14,17,["#2e1858","#1a1220","#c49aff","#8a5ad0","#ffd84a","#55309a","#ffe0c0","#f6c49c","#8a4a34","#d08a62","#ffffff","#e8e0cc","#6a604a","#b4a888","#fff2a0","#a86a38"],".......00...........1231.........12331........1333331....001243333310.03335355555331.111677177111....89aaaab71.....cabbbbbb1....01bbbbbbd1...1223bbbbd231.023333bbd2331.0333533d23331.0333e33233351..13544355551...0353ff4ff331...1111111111.."],"drummer":[16,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#d08a62","#fff2a0","#e8d8b0","#c48f22","#bfa070","#4a3820","#866a44","#ff7a5a","#e8483a","#5e1a26","#a82a33","#3a2010","#a86a38"],".0...........0..012.3333333.212.044255555562172..2756666666672....268888888862....9aaaaaaaaaa2....356bbc2bbbc2....366cddbccdd2.....28eeacddea2....2faaaaeeeagf2..2fhhaaaaaagfhh2ifjjjkaaaagkhjh2ijkkkllaggklklj2.2lllllkkkllll2..mllllnlllllll2..mlnnnnnnnnnnn2..oppppppappppp2...222222222222.."],"drumbig":[13,10,["#3a2010","#1a1220","#a86a38","#ffffff","#e8e0cc","#6a604a","#b4a888","#5e1a26","#ff7a5a","#e8483a","#ffd84a","#a82a33"],"...0000000.....122222221...13333333341.54666666666417889a889a889179b989b989b9179a999a999a91799bbb9bbb9b10222222222221.11111111111."],"goblin":[15,15,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#ff4d3a","#e8e0cc","#a86a38","#d89a5a","#6a4020","#3a2010"],".....0000.........01222310.....00223333231.0.02133443344313103233153315331..133433442241....1416161341......13333341......1788888871....023777777331...041779777141....1a79999911......12311231......0344103431......111..111...."],"goblin2":[15,15,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#ff4d3a","#e8e0cc","#a86a38","#d89a5a","#3a2010","#6a4020"],"....................0000.........01222310.....00223333231.0.02133443344313103233153315331..133433442241..02141616134121.03313333341241..147888888741....1177777711......97aaaaa1.......12311231......0344103431......111..111...."],"draug":[13,18,["#3a2010","#1a1220","#d89a5a","#a86a38","#6a4020","#6a5e48","#fff8e8","#e8dcc0","#7dfff0","#b0a080","#e8e0cc"],"....00000.......1222231.....123333331...03444444431..56776677671..57817981771..57679177791...19a1a1a91....517666715...17717791771.56116171611615915777771591.1.5919191.1....0333331......5611161......171.571.....5791.5771.....11...11..."],"wolf":[22,13,["#363a4c","#1a1220","#d4d8e4","#9aa0b4","#646a80","#ff4d3a","#b4a888","#e8e0cc"],"......00.0.................123121...............12332331...........101243333331......00.1122353333333100001231034432333333322222231..16733333333333333341...1773333333333333341....11734434444334331......0241341111341341......131131...131131......0341341..0341341.......11.11....11.11...."],"wolf2":[22,13,["#363a4c","#1a1220","#d4d8e4","#9aa0b4","#646a80","#ff4d3a","#b4a888","#e8e0cc"],"......00.0.................123121........0......12332331......021..101243333331.....131.112235333333310001241.03443233333332222231...1673333333333333341....177333333333333341.....11734444444333341.....1234111111133441.....12411.......141131...0341..........131131...11............1..1.."],"fenrir":[34,20,["#1a1622","#1a1220","#6a6478","#4a4458","#2e2a3a","#ff4d3a","#b4a888","#ffffff","#e8e0cc","#6a604a","#f4f8ff","#c4cce0","#8792aa"],"........00.0.............................1231210..........................123323231........................14333333341...................1001243333333431.................112223523333334331................023333233333344333100000000....00.0344433333334443332222222231001231.167834333344333333333333332222341..1667833334333333333333333333331...9818133343333333333333333333431...98862334a3333333333333333333431....1123334bb333333333333333334341.....0333341bb33334333333343333341......1333411c1333444444444333441.......03341..1.13341111111333411........1341.....1341......13341.........12341....12341.....12341.........034441...034441....034441..........1111.....1111......1111......."],"spiritdrum":[15,11,["#1a4a70","#1a1220","#8fe2ff","#ffffff","#e8e0cc","#e0fbff","#b4a888","#7dfff0","#3a9ad0"],"....0000000.......122222221.....12333333421...0546666666451..1227527527521.052252252252221028222822282221022222222222281.1282228222881...12888888881.....111111111..."],"elder":[18,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#8a4a34","#ffe0c0","#e8e0cc","#f6c49c","#d08a62","#6a604a","#ffffff","#e8483a","#b4a888","#4a3820","#e8d8b0","#bfa070","#866a44"],".0..............0.012...333333...212044232555556232172.2445566666656172...27666666666672....36888888888862....9aaaaaaaaaaaa2....bcdddccccedddc2...bee2ceeeeee2ce2...beeceeffeeecee2...2eeeefeefeeeff2..ghdeffeeeeeffhd2..gddhhdeffffhhddd2.2ddddddiiihdddjj2klmdddddhhhdddjlm2kmmmdddddddddjlmm2kmnnmdjjjjjjjmnnn2.2222222222222222."],"elder2":[18,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#8a4a34","#ffe0c0","#e8e0cc","#f6c49c","#d08a62","#6a604a","#ffffff","#b4a888","#4a3820","#e8d8b0","#bfa070","#866a44"],".0..............0.012...333333...212044232555556232172.2445566666656172...27666666666672....36888888888862....9aaaaaaaaaaaa2....bcdddccccedddc2...bee2ceeeeee2ce2...beeceeffeeecee2...2eeeefeefeeeff2..ghdeffeeeeeffhd2..gddhhdeeeefhhddd2.2ddddddeffhdddii2jkldddddhhhdddikl2jllldddddddddikll2jlmmldiiiiiiilmmm2.2222222222222222."]};
+const SP7={"knight":[14,18,["#5e1a26","#1a1220","#ff7a5a","#e8483a","#4e566e","#a82a33","#f4f8ff","#c4cce0","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#d08a62","#8ab6ff","#4f86e0","#2c4d98","#fff2a0","#c48f22","#3a2010","#a86a38"],"......00...........1231.........033331........413514.......16666671.....4677777771....47888888871...9aaaaaaaaa1...467bc17bbc1...477ccbbccd1...4177cdddd1...167eeefef771.4677ffghfff7714777ffaaaff781.178fffieff81..48fgggfgggf1..jkkkkkakkkk1...1111111111.."],"dwarf":[14,15,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#ffb060","#d08a62","#b65a1c","#f5922e","#3a2010","#d89a5a","#a86a38","#6a4020"],".0.........0..012.33333.212.0442555562172..27566666672....2688888862....9aaaaaaaaa2...356bc2bbbc2...28dccbeeef2..2ddgceedddg2.higggddfggggg2hjjggggggggfi2hjjjgggfgffik2.2jjjgfffiij2..hjkkjajjkkk2...2222222222.."],"elf":[14,17,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#8a4a34","#fff2a0","#ffd84a","#ffe0c0","#f6c49c","#c48f22","#d08a62","#6a4610","#3a2010","#a86a38"],".....0000.........12223100.....1233332231...023444444331.503467777741.5814678891a81.59917799988b1..11c77999bb1.....01a99bb1.....12223b2231...023334443331..033337673331..033343a24341..03333323341....1344444441...deeeee7eeee1...1111111111.."],"barb":[14,17,["#6a2e0e","#1a1220","#ffb060","#f5922e","#b65a1c","#e8483a","#ffe0c0","#f6c49c","#d08a62","#4a3820","#e8d8b0","#bfa070","#d89a5a","#866a44","#6a4020","#3a2010","#a86a38","#ffd84a"],"....00000........1222231......123333331....02344444431...033555555531..03336671671...033367767771...1347777881....9167777819...1ab77777cab1.9abdb7778ebbb19bb66878c68bd1.1d77778e77671..17878c68781...17888e7881...fggggghgggg1...1111111111.."],"archer":[14,17,["#3a2010","#1a1220","#d89a5a","#a86a38","#6a4020","#ffe0c0","#f6c49c","#d08a62","#6a5e48","#fff8e8","#b0a080","#173f26","#a8ec8a","#62c050","#2f8744","#ffd84a"],"......0000........0122231......122333331....12333333331..023334444431..033345556631..033356661641..13336666571..89133366771...8a213437331b..023ccccccccd1.033ddeeddddd1.033dddfddddd1.033dddcedddd1..13deeeeeeee1..033333f33331...1111111111.."],"volva":[14,17,["#1a2c60","#1a1220","#8ab6ff","#4f86e0","#2c4d98","#e8e0cc","#ffffff","#ffe0c0","#f6c49c","#d08a62","#ffd84a","#b4a888","#a86a38"],"......00...........1231.........123331.......12333331.....0234444431....1245555531...02367778141...02358888781...0335588891....0333558991....13333222231..0233353333331.0333336343331.0333335aa3341..13334b33441...0344ccacc331...1111111111.."],"mage":[14,17,["#2e1858","#1a1220","#c49aff","#8a5ad0","#ffd84a","#55309a","#ffe0c0","#f6c49c","#8a4a34","#d08a62","#ffffff","#e8e0cc","#6a604a","#b4a888","#fff2a0","#a86a38"],".......00...........1231.........12331........1333331....001243333310.03335355555331.111677177111....89aaaab71.....cabbbbbb1....01bbbbbbd1...1223bbbbd231.023333bbd2331.0333533d23331.0333e33233351..13544355551...0353ff4ff331...1111111111.."],"drummer":[16,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#ffe0c0","#f6c49c","#d08a62","#fff2a0","#e8d8b0","#c48f22","#bfa070","#4a3820","#866a44","#ff7a5a","#e8483a","#5e1a26","#a82a33","#3a2010","#a86a38"],".0...........0..012.3333333.212.044255555562172..2756666666672....268888888862....9aaaaaaaaaa2....356bbc2bbbc2....366cddbccdd2.....28eeacddea2....2faaaaeeeagf2..2fhhaaaaaagfhh2ifjjjkaaaagkhjh2ijkkkllaggklklj2.2lllllkkkllll2..mllllnlllllll2..mlnnnnnnnnnnn2..oppppppappppp2...222222222222.."],"drumbig":[13,10,["#3a2010","#1a1220","#a86a38","#ffffff","#e8e0cc","#6a604a","#b4a888","#5e1a26","#ff7a5a","#e8483a","#ffd84a","#a82a33"],"...0000000.....122222221...13333333341.54666666666417889a889a889179b989b989b9179a999a999a91799bbb9bbb9b10222222222221.11111111111."],"goblin":[15,15,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#ff4d3a","#e8e0cc","#a86a38","#d89a5a","#6a4020","#3a2010"],".....0000.........01222310.....00223333231.0.02133443344313103233153315331..133433442241....1416161341......13333341......1788888871....023777777331...041779777141....1a79999911......12311231......0344103431......111..111...."],"goblin2":[15,15,["#173f26","#1a1220","#a8ec8a","#62c050","#2f8744","#ff4d3a","#e8e0cc","#a86a38","#d89a5a","#3a2010","#6a4020"],"....................0000.........01222310.....00223333231.0.02133443344313103233153315331..133433442241..02141616134121.03313333341241..147888888741....1177777711......97aaaaa1.......12311231......0344103431......111..111...."],"draug":[13,18,["#3a2010","#1a1220","#d89a5a","#a86a38","#6a4020","#6a5e48","#fff8e8","#e8dcc0","#7dfff0","#b0a080","#e8e0cc"],"....00000.......1222231.....123333331...03444444431..56776677671..57817981771..57679177791...19a1a1a91....517666715...17717791771.56116171611615915777771591.1.5919191.1....0333331......5611161......171.571.....5791.5771.....11...11..."],"wolf":[22,13,["#363a4c","#1a1220","#d4d8e4","#9aa0b4","#646a80","#ff4d3a","#b4a888","#e8e0cc"],"......00.0.................123121...............12332331...........101243333331......00.1122353333333100001231034432333333322222231..16733333333333333341...1773333333333333341....11734434444334331......0241341111341341......131131...131131......0341341..0341341.......11.11....11.11...."],"wolf2":[22,13,["#363a4c","#1a1220","#d4d8e4","#9aa0b4","#646a80","#ff4d3a","#b4a888","#e8e0cc"],"......00.0.................123121........0......12332331......021..101243333331.....131.112235333333310001241.03443233333332222231...1673333333333333341....177333333333333341.....11734444444333341.....1234111111133441.....12411.......141131...0341..........131131...11............1..1.."],"fenrir":[34,20,["#1a1622","#1a1220","#6a6478","#4a4458","#2e2a3a","#ff4d3a","#b4a888","#ffffff","#e8e0cc","#6a604a","#f4f8ff","#c4cce0","#8792aa"],"........00.0.............................1231210..........................123323231........................14333333341...................1001243333333431.................112223523333334331................023333233333344333100000000....00.0344433333334443332222222231001231.167834333344333333333333332222341..1667833334333333333333333333331...9818133343333333333333333333431...98862334a3333333333333333333431....1123334bb333333333333333334341.....0333341bb33334333333343333341......1333411c1333444444444333441.......03341..1.13341111111333411........1341.....1341......13341.........12341....12341.....12341.........034441...034441....034441..........1111.....1111......1111......."],"spiritdrum":[15,11,["#1a4a70","#1a1220","#8fe2ff","#ffffff","#e8e0cc","#e0fbff","#b4a888","#7dfff0","#3a9ad0"],"....0000000.......122222221.....12333333421...0546666666451..1227527527521.052252252252221028222822282221022222222222281.1282228222881...12888888881.....111111111..."],"elder":[18,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#8a4a34","#ffe0c0","#e8e0cc","#f6c49c","#d08a62","#6a604a","#ffffff","#e8483a","#b4a888","#4a3820","#e8d8b0","#bfa070","#866a44"],".0..............0.012...333333...212044232555556232172.2445566666656172...27666666666672....36888888888862....9aaaaaaaaaaaa2....bcdddccccedddc2...bee2ceeeeee2ce2...beeceeffeeecee2...2eeeefeefeeeff2..ghdeffeeeeeffhd2..gddhhdeffffhhddd2.2ddddddiiihdddjj2klmdddddhhhdddjlm2kmmmdddddddddjlmm2kmnnmdjjjjjjjmnnn2.2222222222222222."],"elder2":[18,18,["#6a5e48","#fff8e8","#1a1220","#4e566e","#e8dcc0","#f4f8ff","#c4cce0","#b0a080","#8792aa","#6a4610","#ffd84a","#8a4a34","#ffe0c0","#e8e0cc","#f6c49c","#d08a62","#6a604a","#ffffff","#b4a888","#4a3820","#e8d8b0","#bfa070","#866a44"],".0..............0.012...333333...212044232555556232172.2445566666656172...27666666666672....36888888888862....9aaaaaaaaaaaa2....bcdddccccedddc2...bee2ceeeeee2ce2...beeceeffeeecee2...2eeeefeefeeeff2..ghdeffeeeeeffhd2..gddhhdeeeefhhddd2.2ddddddeffhdddii2jkldddddhhhdddikl2jllldddddddddikll2jlmmldiiiiiiilmmm2.2222222222222222."],"maiden":[14,17,["#1a1220", "#f4f8ff", "#c4cce0", "#6f7b95", "#ffe27a", "#ffd84a", "#ffe0c0", "#c48f22", "#d08a62", "#f6c49c", "#e8483a", "#8792aa", "#e6ecf4", "#9e2a33", "#6a4020", "#a86a38", "#ffd84a"],"......000.........0011100......011122220....01222222230...033333333330.045066066030..047666666360..04708666960...05500889900....070aabbaa0...0aaaabcbaaa0..0adaabcbada0..0adaaabaada0..0adaaaaaada0...0aaaaaaaa0...0effffgffff0...0000000000.."],"skald":[14,17,["#1a1220", "#ff5a2a", "#ffe27a", "#86d24c", "#3f8a2a", "#f5922e", "#b65a1c", "#ffe0c0", "#f6c49c", "#3a9ad0", "#8fe2ff", "#ffd84a", "#2c4d98", "#c48f22", "#a86a38"],".00...........0110..0000.....0210033340.....0103333340....04444444440..056077077070..056777777780..05656777750....055566550.....09a555690....099ab9999990..09a9b9999a90..09a9b9999a90..09a9b9999a90...09cbcccc90...0deeeebeeee0...0000000000.."],"ulf":[14,17,["#1a1220", "#5a6274", "#8a93a6", "#c4cce0", "#f4f8ff", "#ffe0c0", "#f6c49c", "#d08a62", "#4f86e0", "#5c3920", "#9c6538", "#e8483a"],"..00...00......010..020......01200222000..0122222222230.0122222202233001222222220400012055055050..012555555560..01107555560....0100776600...012065555560..0120685558570.0110768585570..01076585570....0776666670...09aaabaaaaa0...0000000000.."],"smith":[14,17,["#1a1220", "#ffe0c0", "#f6c49c", "#d08a62", "#3a2a48", "#5a4a6a", "#b2bccf", "#9c6538", "#6f7b95", "#d8a85a", "#5c3920", "#ffd84a"],"...................00000........0111110......011111110.....0111111120...02110110120...02111111320...04451111440...04444544440..0604444444060.0660444440660.0667744477680.0687777777680.0687977797680..08777777780..0aaaabaaaaa0...0000000000.."],"valk":[14,17,["#1a1220", "#ffffff", "#e6ecf4", "#ffd84a", "#b2bccf", "#c48f22", "#ffe27a", "#ffe0c0", "#f6c49c", "#d08a62", "#4f86e0", "#6f7b95", "#2c4d98"],"00........00..0120.000.0210..012033330120...0433333330....05555555550..066077077070..063777777780..06309777780...06630098800...0630224220....060221242240..060422242440...0a4224244b0...0aa24444b0....0aaaaaaaa0...0c5555355550...0000000000.."],"raider":[14,17,["#1a1220", "#e8483a", "#9e2a33", "#3a2a48", "#ffe0c0", "#f6c49c", "#ffd84a", "#5a4a6a", "#efe6cc", "#4f86e0", "#6a4020", "#a86a38", "#c48f22"],"..................000000.......01111110.....0111111120...020222222220..020334404040...02344444450....0304444640....033373330....08033333080..0898803088980.0999999999990.0888888888880.0999999999990..08888888880..0abbbc6cbbb0...0000000000.."]};
 function mk7(d){const [w,h,pal,str]=d,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');for(let i=0;i<str.length;i++){const ch=str[i];if(ch==='.')continue;x.fillStyle=pal['0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch)];x.fillRect(i%w,Math.floor(i/w),1,1);}return c;}
 function buildSprites(){
   for(const k in SPR){if(k==='ground'||k==='planks'||k==='shield'||k==='shieldF')continue;IMG[k]=mk(SPR[k]);IMW[k]=whiteOf(IMG[k]);}
@@ -1583,8 +1623,18 @@ function weapon(hx,hy,ang,H,tier,o){
     if(H.wpn==='rune'){for(const [a,b] of[[0,0],[1,0],[0,-1],[1,-1]])px_.push([ex+a,ey+b,'#b2bccf']);px_.push([ex,ey-1,'#e8483a']);px_.push([ex+1,ey,oc]);}
     else{px_.push([ex,ey,oc]);px_.push([ex+1,ey,oc]);px_.push([ex,ey-1,'#ffffff']);px_.push([ex+1,ey-1,oc]);}
     if(o&&o.glow){px.globalAlpha=.35;R(ex-2,ey-3,6,6,oc);px.globalAlpha=1;}
+  }else if(H.wpn==='spear'){
+    for(let i=-5;i<=10;i++)px_.push([hx+dx*i,hy+dy*i,i%4===0?'#6a4020':'#9c6538']);
+    const ex=hx+dx*11,ey=hy+dy*11,tc=H.tip?['#ffd84a','#fff2a0','#ffffff'][tier||0]:bl[0];
+    px_.push([ex,ey,tc]);px_.push([ex+dx,ey+dy,'#ffffff']);px_.push([ex+pdx,ey+pdy,bl[1]]);px_.push([ex-pdx,ey-pdy,bl[1]]);if(H.tip){px_.push([ex-dx+pdx*2,ey-dy+pdy*2,'#ffffff']);px_.push([ex-dx-pdx*2,ey-dy-pdy*2,'#ffffff']);}
+  }else if(H.wpn==='horn'){
+    const rim=['#ffd84a','#e6ecf4','#fff2a0'][tier||0];
+    for(let i=0;i<=6;i++){const x0=hx+dx*i,y0=hy+dy*i,c=i===2?rim:'#efe6cc';px_.push([x0,y0,c]);if(i>=2)px_.push([x0+pdx,y0+pdy,i===2?rim:'#c8b890']);if(i>=5)px_.push([x0-pdx,y0-pdy,i===6?rim:'#efe6cc']);if(i===6){px_.push([x0+pdx*2,y0+pdy*2,rim]);px_.push([x0+dx,y0+dy,'#5c3920']);px_.push([x0+dx+pdx,y0+dy+pdy,'#5c3920']);}}
+  }else if(H.wpn==='hammer'){
+    for(let i=-1;i<7;i++)px_.push([hx+dx*i,hy+dy*i,i%2?'#9c6538':'#6a4020']);const ex=hx+dx*7,ey=hy+dy*7;
+    for(let a=-2;a<=1;a++)for(let b=-2;b<=1;b++)px_.push([ex+a,ey+b,a===-2||b===-2?bl[0]:a===1||b===1?'#6f7b95':bl[1]]);
   }else if(H.wpn==='axe'){for(let i=-1;i<7;i++)px_.push([hx+dx*i,hy+dy*i,i%2?'#9c6538':'#6a4020']);const ex=hx+dx*6,ey=hy+dy*6;for(const s_ of[-1,1,-2,2,-3])px_.push([ex+pdx*s_,ey+pdy*s_,s_<=-2?bl[0]:bl[1]]);px_.push([ex+pdx-dx,ey+pdy-dy,bl[1]]);px_.push([ex-pdx*2-dx,ey-pdy*2-dy,bl[1]]);px_.push([ex-pdx*3-dx,ey-pdy*3-dy,bl[0]]);}
-  else{const len=H.wpn==='big'?11:8;px_.push([hx-dx,hy-dy,'#6a4020']);px_.push([hx-dx*2,hy-dy*2,'#ffd84a']);px_.push([hx+pdx,hy+pdy,'#ffd84a']);px_.push([hx-pdx,hy-pdy,'#ffd84a']);px_.push([hx+pdx*2,hy+pdy*2,'#c48f22']);px_.push([hx-pdx*2,hy-pdy*2,'#c48f22']);for(let i=1;i<=len;i++)px_.push([hx+dx*i,hy+dy*i,i===len?'#ffffff':i%2?bl[0]:bl[1]]);for(let i=1;i<len-1;i++)px_.push([hx+dx*i+pdx,hy+dy*i+pdy,i%3===1?'#ffffff':bl[1]]);if(H.wpn==='big')for(let i=2;i<len;i++)px_.push([hx+dx*i-pdx,hy+dy*i-pdy,bl[1]]);}
+  else{const len=H.wpn==='big'?11:H.wpn==='seax'?6:8;px_.push([hx-dx,hy-dy,'#6a4020']);px_.push([hx-dx*2,hy-dy*2,'#ffd84a']);px_.push([hx+pdx,hy+pdy,'#ffd84a']);px_.push([hx-pdx,hy-pdy,'#ffd84a']);px_.push([hx+pdx*2,hy+pdy*2,'#c48f22']);px_.push([hx-pdx*2,hy-pdy*2,'#c48f22']);for(let i=1;i<=len;i++)px_.push([hx+dx*i,hy+dy*i,i===len?'#ffffff':i%2?bl[0]:bl[1]]);for(let i=1;i<len-1;i++)px_.push([hx+dx*i+pdx,hy+dy*i+pdy,i%3===1?'#ffffff':bl[1]]);if(H.wpn==='big')for(let i=2;i<len;i++)px_.push([hx+dx*i-pdx,hy+dy*i-pdy,bl[1]]);}
   OV=OUT;for(const [ox,oy] of OFS)for(const p of px_)R(p[0]+ox,p[1]+oy,1,1);OV=null;
   for(const p of px_)R(p[0],p[1],1,1,p[2]);
 }
@@ -1841,16 +1891,18 @@ function runEvents(st){
       case 'stumble':spark(ax+18,GY-2,8,['#8a6a4a','#bcae95'],30);break;
       case 'hit':e.f.dispHp=Math.max(0,e.f.dispHp-e.d);e.f.flashAt=st;spark(e.f.x-4,e.f.fly?foeTop(e.f,st)+4:GY-8,7,['#fff','#ffd84a','#ff8a2a'],70);num('-'+e.d,e.f.x,foeTop(e.f,st)-8,'#ffd84a');shake(1);break;
       case 'zap':{e.f.dispHp=Math.max(0,e.f.dispHp-e.d);e.f.flashAt=st;const ty=foeTop(e.f,st)+(FTOP[e.f.t]||16)*.5;ZAPS.push({x:e.f.x+(e.f.t==='dragon'?-8:0),y:Math.max(4,Math.round(ty)),t0:st,s:Math.floor(Math.random()*999)});spark(e.f.x,ty,10,['#fff','#8fe2ff','#a676e2'],80);num('-'+e.d,e.f.x,foeTop(e.f,st)-8,'#8fe2ff');shake(2);vib(25);break;}
-      case 'death':spark(e.f.x,foeTop(e.f,st)+6,e.f.boss?60:18,['#bcae95','#f7efe0','#7a6a8a'],e.f.boss?120:60);for(let i=0;i<(e.f.boss?14:4);i++)PART.push({x:e.f.x,y:foeTop(e.f,st)+4,vx:(Math.random()-.5)*90,vy:-120-Math.random()*60,l:.9,c:'#ffd84a',g:300,s:2});if(e.f.gold)num('+'+e.f.gold,e.f.x,foeTop(e.f,st)-6,'#ffd84a');if(e.f.boss)banner(T({dragon:'bn_dragon',nacken:'bn_nacken',giant:'bn_giant',trollking:'bn_trollking',fenrir:'bn_fenrir'}[e.f.t]||'bn_giant'),'cP');break;
+      case 'death':spark(e.f.x,foeTop(e.f,st)+6,e.f.boss?60:18,['#bcae95','#f7efe0','#7a6a8a'],e.f.boss?120:60);for(let i=0;i<(e.f.boss?14:4);i++)PART.push({x:e.f.x,y:foeTop(e.f,st)+4,vx:(Math.random()-.5)*90,vy:-120-Math.random()*60,l:.9,c:'#ffd84a',g:300,s:2});if(e.f.gold)num('+'+loot(e.f.gold),e.f.x,foeTop(e.f,st)-6,'#ffd84a');if(e.f.boss)banner(T({dragon:'bn_dragon',nacken:'bn_nacken',giant:'bn_giant',trollking:'bn_trollking',fenrir:'bn_fenrir'}[e.f.t]||'bn_giant'),'cP');break;
       case 'block':spark(front+3,GY-9,12,['#fff','#ffd84a','#8fe2ff'],80);shake(1);break;
       case 'hurt':G.hurtAt=st;G.dispHearts=Math.max(0,G.dispHearts-(e.dm||(e.f?e.f.dmg:1)));spark(front,GY-8,10,['#ff4d5e','#ff8a2a'],70);if(e.f&&e.f.charge&&e.f.charge.big)bigFx(e.f,front);shake(e.dm>1?6:4);vib(90);heartsUI(true);break;
       case 'dodge':bigFx(e.f,front+16);break;
       case 'heal':G.dispHearts=Math.min(G.maxHearts,G.dispHearts+e.n);heartsUI(false);for(let i=0;i<14;i++)PART.push({x:ax+Math.random()*44,y:GY-4-Math.random()*16,vx:(Math.random()-.5)*8,vy:-20-Math.random()*16,l:.8,c:i%3?'#7dff8a':'#d8ffb0',g:0});num('+'+e.n,ax+20,GY-30,'#7dff8a');break;
-      case 'chest':num('+'+e.ch.gold,e.ch.x,GY-12,'#ffd84a');spark(e.ch.x,GY-6,12,['#ffd84a','#fff2a0'],70);break;
+      case 'chest':num('+'+loot(e.ch.gold),e.ch.x,GY-12,'#ffd84a');spark(e.ch.x,GY-6,12,['#ffd84a','#fff2a0'],70);break;
       case 'spready':banner(T('sp_banner'),'cP');if(ctx){sHorn2(ctx.currentTime,.7,A.sfx);sChipCrash(ctx.currentTime,.18);}vib(150);for(let k=0;k<24;k++)PART.push({x:ax-22+Math.random()*10,y:GY-20-Math.random()*20,vx:(Math.random()-.5)*40,vy:-50-Math.random()*50,l:.8,c:k%2?'#ffd84a':'#fff2a0',g:60});break;
       case 'klamp':{G.blastAt=st;banner(T('bn_klamp'),'cP');shake(12);vib(300);const cols=['#ffffff','#ffd84a','#ff4dd8','#3dd6ff'];for(let k=0;k<4;k++)RINGS.push({x:ax+10,y:GY-14,t:st+k*.07,c:cols[k]});
         for(let k=0;k<60;k++){const a=Math.random()*Math.PI*2,v=60+Math.random()*160;PART.push({x:ax+10,y:GY-14,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.8+Math.random()*.5,c:cols[k%4],g:90,s:k%5===0?2:1});}
         num('+25',ax-20,GY-40,'#ffd84a');break;}
+      case 'valk':G.dispHearts=Math.max(G.dispHearts,1);heartsUI(false);banner(T('bn_valk'),'cP');vib(120);for(let i=0;i<30;i++)PART.push({x:ax+Math.random()*50,y:GY-40-Math.random()*20,vx:(Math.random()-.5)*30,vy:10+Math.random()*30,l:1.1,c:i%3?'#ffffff':'#ffd84a',g:-10});break;
+      case 'rage':banner(T('bn_rage'),'cfail');shake(4);vib(80);for(let i=0;i<16;i++)PART.push({x:ax+Math.random()*50,y:GY-Math.random()*20,vx:(Math.random()-.5)*20,vy:-30-Math.random()*20,l:.6,c:i%2?'#ff4d5e':'#8a93a6',g:0});break;
       case 'fever':banner(T('bn_fever'),'cP');if(ctx)sChipCrash(ctx.currentTime,.2);vib(60);break;
       case 'enrage':banner(T('bn_enrage'),'cfail');shake(8);vib(150);if(ctx){sWave(ctx.currentTime,.6);sSlam(ctx.currentTime+.3);}for(const w of G.foes)if(w.spawnAt!==undefined&&Math.abs(w.spawnAt-e.t)<.01)spark(w.x,GY-8,16,['#9aa0b4','#ffffff','#646a80'],70);break;
       case 'tier':banner(T('bn_t'+e.n),'cP');if(ctx){sChipCrash(ctx.currentTime,.25);sHorn2(ctx.currentTime,.7,A.sfx);if(e.n===3)sHorn2(ctx.currentTime+.18,.8,A.sfx);}shake(e.n*2);vib(120);for(let i=0;i<30;i++)PART.push({x:ax+Math.random()*56,y:GY-Math.random()*30,vx:(Math.random()-.5)*60,vy:-60-Math.random()*60,l:.9,c:e.n===3?(i%2?'#ffd84a':'#fff2a0'):(i%2?'#ff3a5a':'#ff8a2a'),g:120});break;
@@ -2428,7 +2480,7 @@ function startMini(type,opt){
   G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
   const hearts=cfg.endless?3:mg.hearts?mg.hearts+(G.diff===0?1:0):0;if(hearts){G.hearts=G.maxHearts=G.dispHearts=hearts;}
   theme=lv.theme;PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.grp=null;camX=0;
-  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm','free');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');
+  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm','free');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');gm.classList.toggle('raftm',!!mg.steer);
   $('#gName').textContent=(G.mini.node!=null?nodeName(G.mini.node):T('m_'+type)+(v===2?' II':''))+(cfg.endless?' ∞':'');heartsUI(false);
   const ds=new Set(mg.drumsFor?mg.drumsFor(cfg):mg.drums);$$('.drum').forEach((b,i)=>b.hidden=!ds.has(i));const dr=$('.drums');dr.classList.remove('four','n2','n3','n4','n5','n6');dr.classList.add('n'+ds.size);if(ds.size===4)dr.classList.add('four');
   $('#gGold').textContent='0';bubEl.hidden=true;for(const c of chEls)c.className='chant';
@@ -2441,7 +2493,7 @@ function miniStage(){const m=G.mini;m.stage++;m.stageReq=0;m.cfg.bpm=Math.min(15
 function showMiniRes(){
   const m=G.mini,type=m.type,mg=MINI[type],c=m.cfg,win=G.over==='victory',id=G.lv.id,old=REC[id]||{},sr=mg.stats(m);
   let gold=0,extra='',title,cls,stars='';
-  if(c.endless){const sc=mg.escore(m),best=old.best||0,rec=sc>best;REC[id]={best:Math.max(best,sc)};gold=Math.min(80,Math.round(sc*({ship:.06,smith:4,hall:.002,duel:3,eagle:.8,run:.6,shield:.8,fish:1.5}[type]||.5)))||0;
+  if(c.endless){const sc=mg.escore(m),best=old.best||0,rec=sc>best;REC[id]={best:Math.max(best,sc)};gold=Math.min(80,Math.round(sc*({ship:.06,smith:4,hall:.002,duel:3,eagle:.8,run:.6,shield:.8,fish:1.5,raft:.15}[type]||.5)))||0;
     title=rec&&sc>0?T('m_newrec'):T('m_over');cls=rec?'cP':'cG';sr.rows.unshift([T('m_endless'),T('m_score',{n:sc,u:T('u_'+type)})]);extra=T('m_best',{n:Math.max(best,sc)+' '+T('u_'+type)});}
   else{title=win?T('who_win'):T('who_lose');cls=win?'cP':'cfail';stars=win?'★'.repeat(sr.grade)+'☆'.repeat(3-sr.grade):'';
     if(m.node!=null){const base=mg.gold*(m.v===2?1.5:1);gold=win?base+(!old.won?base:0):10;
@@ -2595,6 +2647,188 @@ MINI.fish={drums:[0,1,2],gold:60,listen1:1,
   m.fly=m.fly.filter(f=>st-f.t<.8);
   drawFx(dt);}};
 
+/* ---------- Flotthoppet: hoppa mellan flottar i takt, sett bakifrån ---------- */
+// BOOM = vänster flotte, KLAPP = mitten, KLING = höger. Trumman väljs efter läget i takten (mdrum), så hoppen följer musiken.
+Object.assign(MVAR,{raft:{1:{bpm:100,bars:24},2:{bpm:112,bars:28,hard:1},e:{bpm:100,step:5,stageBars:12}}});
+Object.assign(MSONG,{raft:0});Object.assign(MTHEME,{raft:'skog'});Object.assign(MICON,{raft:'🛶'});MTYPES.push('raft');
+function sSplash(t,v){const n=nsrc(t,.35),bp=bq('bandpass',1400,.9),g=gn(0);bp.frequency.setValueAtTime(1800,t);bp.frequency.exponentialRampToValueAtTime(380,t+.3);env(g,t,.004,v*.5,.22);n.connect(bp);bp.connect(g);g.connect(A.sfx);
+  const o=osc('sine',140,t),og=gn(0);o.frequency.exponentialRampToValueAtTime(60,t+.18);env(og,t,.002,v*.6,.14);o.connect(og);og.connect(A.sfx);o.start(t);o.stop(t+.3);}
+// gubben bakifrån: vänstra halvan av sidobilden (nacke, rygg) speglad, sköld på ryggen
+const IMB={};
+function backImg(id){if(IMB[id])return IMB[id];const s=IMG[HER[id].spr],w=s.width,h=s.height,hf=Math.ceil(w/2),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(s,0,0,hf,h,0,0,hf,h);x.save();x.translate(w,0);x.scale(-1,1);x.drawImage(s,0,0,hf,h,0,0,hf,h);x.restore();
+  // ansiktet bort: hud och ögon i huvudet blir hår eller hjälm, så att man ser nacken
+  const d=x.getImageData(0,0,w,h),a=d.data,at=(i,j)=>(j*w+i)*4,hex=(i,j)=>{const k=at(i,j);return a[k+3]<10?'':'#'+[a[k],a[k+1],a[k+2]].map(v=>v.toString(16).padStart(2,'0')).join('');},
+   skin=new Set(['#ffe0c0','#f6c49c','#d08a62',HER[id].arm]),ol='#1a1220',lim=Math.round(h*.55);let s0=-1,s1=-1;
+  for(let j=0;j<lim;j++)for(let i=0;i<w;i++)if(skin.has(hex(i,j))){if(s0<0)s0=j;s1=j;}
+  if(s0>0){const cnt={};for(let j=Math.max(0,s0-3);j<s0;j++)for(let i=0;i<w;i++){const c=hex(i,j);if(c&&c!==ol&&!skin.has(c))cnt[c]=(cnt[c]||0)+1;}
+   const hc=Object.keys(cnt).sort((p,q)=>cnt[q]-cnt[p])[0];
+   if(hc){const r=parseInt(hc.slice(1,3),16),g=parseInt(hc.slice(3,5),16),b=parseInt(hc.slice(5,7),16);
+    for(let j=s0;j<=s1;j++){let L=-1,Rr=-1;for(let i=0;i<w;i++)if(hex(i,j)){if(L<0)L=i;Rr=i;}
+     for(let i=L+1;i<Rr;i++){const c=hex(i,j);if(skin.has(c)||c===ol){const k=at(i,j),sh=j===s1?.8:1;a[k]=r*sh;a[k+1]=g*sh;a[k+2]=b*sh;a[k+3]=255;}}}
+    x.putImageData(d,0,0);}}
+  return IMB[id]=c;}
+function heroBack(x,y,id,o){const H=HER[id];if(!H)return;const b=backImg(id),own=SAVE.own[id]||{w:0,a:0};x=Math.round(x);y=Math.round(y);
+  const top=y-H.lh-b.height+2,ay=top+b.height-7,up=o.arms==='up';
+  legs(x+1,y,H,o.leg||'stand');px.drawImage(b,x-7,top);
+  if(up){R(x-10,ay-6,3,7,OUT);R(x-9,ay-5,1,5,H.arm);R(x-10,ay-7,3,2,OUT);R(x+7,ay-6,3,7,OUT);R(x+8,ay-5,1,5,H.arm);R(x+7,ay-7,3,2,OUT);}
+  else{R(x-9,ay-2,3,6,OUT);R(x-8,ay-1,1,4,H.arm);R(x+6,ay-2,3,6,OUT);R(x+7,ay-1,1,4,H.arm);}
+  D('sh_'+id+own.a,x-4,ay-1);}
+// Flotthoppet: gubben hoppar själv, i takt, från flotte till flotte – du styr i sidled (dra med fingret, eller håll ← →).
+// Flottarna ligger där melodin går (låg ton = vänster, hög = höger). Landningen slår trumslaget: BOOM på 1 och 3, KLAPP på 2 och 4, KLING på "och".
+const RAFT={spr:null};
+function raftSpr(){if(RAFT.spr)return RAFT.spr;const S=mapSprites();
+  RAFT.spr={pine:S.pine,dark:S.dark,
+   birch:mk(SPR.birch,{e:'#86d65a',E:'#3f8a32',g:'#b4e87a',w:'#f4f8ff',l:'#c4cce0',k:'#2a2630'}),
+   bush:mk(SPR.bush,{e:'#6cc24e',E:'#2f7a32',k:'#16301a'}),
+   rock:mk(SPR.rock,{L:'#b8bcc8',l:'#e6eaf0',M:'#7a8090',k:'#2a2a36'}),
+   fl1:mk(SPR.flower,{y:'#ffd84a',r:'#ff6a4a',e:'#3f8a32'}),fl2:mk(SPR.flower2,{l:'#ffffff',p:'#ff8ac8',e:'#3f8a32'}),
+   hut:mk(['....kkkkkk....','...kRRRRRRk...','..kRRRRRRRRk..','.kRRRRRRRRRRk.','kkkkkkkkkkkkkk','.wrrrrrrrrrrw.','.wrwwwrrrrrrw.','.wrwywrrdddrw.','.wrwwwrrdddrw.','.wrrrrrrdddrw.','.kkkkkkkkkkkk.'],
+    {k:'#1a1220',R:'#5a4a52',r:'#b8341c',w:'#f4f8ff',y:'#ffe27a',d:'#5c3920'}),
+   fish:mk(['..kk.','kkwwk','kwwkk','.kk..'],{k:'#2a3a5a',w:'#d8e4f4'})};
+  return RAFT.spr;}
+MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
+ drumsFor:()=>[],
+ init(c){return{ok:0,tot:0,cr:0,dist:0,combo:0,best:0,hu:0,tu:0,kl:0,kr:0,dragId:null,genM:0,lastT:0,lastU:0,ring:[],fallT:-9,jt:-9,jk:'',bend:0,
+  rafts:[{t:9e9,u:0,hw:.34,d:0,start:1,res:'p',dec:1}]};},
+ hw(){const m=G.mini,c=m.cfg;return c.endless?Math.max(.17,.26-.02*(m.stage-1)):c.hard?.21:.26;},
+ // flottarnas plats i sidled följer melodin i takten
+ gen(M1){const m=G.mini,lv=lvOf(M1,m.cfg,m.stage),r=Math.random,odd=()=>1+2*((r()*4)|0);
+  let pos=lv===0?[0,4]:lv===1?[0,2,4,6]:lv===2?[0,2,4,6,odd()]:[0,2,4,6,odd(),odd()];
+  if(lv>=1&&lv<3&&r()<.25)pos=pos.filter(j=>j!==6);
+  pos=[...new Set(pos)].sort((a,b)=>a-b);
+  const P=SONGS_MINI.raft,n8=P.prog.length,jb=((M1-1)%n8+n8)%n8,sp=E.bar/8,hw=this.hw();
+  for(const j of pos){let semi=null;for(const [p,sm] of P.mel[jb])if(p<=j*2)semi=sm;if(semi==null){const pb=P.mel[(jb+n8-1)%n8];semi=pb[pb.length-1][1];}
+   const t=M1*E.bar+j*sp,gap=Math.max(.5,(t-m.lastT)/E.beat),maxDu=(m.cfg.hard?.45:.38)+.5*gap;
+   let u=(semi-10.5)/8.5*.8+(r()-.5)*.16;u=Math.max(m.lastU-maxDu,Math.min(m.lastU+maxDu,u));u=Math.max(-.84,Math.min(.84,u));
+   m.rafts.push({t,u,hw,d:j%2?2:j%4===0?0:1,res:'',dec:0});m.lastT=t;m.lastU=u;}},
+ bar(M,t){const m=G.mini,c=m.cfg;
+  if(c.endless){if(M>c.stageBars){m.stageReq=M*E.bar;return;}}else if(M>c.bars){miniEnd(m.ok/Math.max(1,m.tot)>=.7,M*E.bar);return;}
+  m.L=1+lvOf(M,c,m.stage);m.kind='army';
+  m.rafts=m.rafts.filter(o=>o.t>M*E.bar-E.bar*1.5||o===m.rafts[m.rafts.length-1]);
+  this.peek(M+1,c.endless?M>=c.stageBars:M>=c.bars);},
+ peek(M1,last){const m=G.mini;if(M1<=m.genM)return;m.genM=M1;
+  if(M1===1){const s=m.rafts.find(o=>o.start);if(s){s.t=E.bar-E.beat*2;m.lastT=s.t;m.lastU=s.u;}}
+  if(!last)this.gen(M1);},
+ // landningen avgörs strax före slaget (på ljudklockan) så att trumslaget hamnar exakt i takt
+ land(r){const m=G.mini,e=Math.abs(m.hu-r.u),ok=e<=r.hw+.05,res=ok?(e<=r.hw*.45?'p':'g'):'m',ta=E.t0+r.t;r.dec=1;r.res=res;m.tot++;
+  if(ok){drum(r.d,ta,.9,A.sfx);sWood(ta,.2,A.sfx);m.ok++;m.combo++;m.best=Math.max(m.best,m.combo);G.score+=res==='p'?300:200;if(res==='p')G.stats.P++;else G.stats.G++;
+   const b=m.dist;m.dist+=res==='p'?6:5;if(Math.floor(m.dist/100)>Math.floor(b/100))r.mile=Math.floor(m.dist/100)*100;}
+  else{sSplash(ta,.7);m.cr++;m.combo=0;G.stats.fail++;}
+  if(m.cfg.endless)G.score=Math.round(m.dist);
+  m.fx.push({t:r.t,fn:st=>this.landFx(r,st)});},
+ landFx(r,st){const m=G.mini,g=this.geo(),HS=g.HS;m.jt=st;m.jk=r.res;
+  if(r.res!=='m'){const x=g.ux(r.u,g.hy);m.ring.push({t:r.t,u:r.u,st});
+   for(let i=0;i<7;i++)PART.push({x:x-6*HS+Math.random()*12*HS,y:g.hy+1,vx:(Math.random()-.5)*50,vy:-20-Math.random()*30,l:.4,c:i%2?'#e6f6ff':'#8fe2ff',g:170});
+   if(r.mile){banner(T('m_raft_mile',{n:r.mile}),'cP');for(let i=0;i<24;i++)PART.push({x,y:g.hy-20*HS,vx:(Math.random()-.5)*140,vy:-40-Math.random()*60,l:.8,c:['#ffd84a','#ff8ac8','#8fe2ff','#ffffff'][i%4],g:120});}}
+  else{const x=g.ux(m.hu,g.hy);m.fallT=st;shake(4);vib(90);m.ring.push({t:r.t,u:m.hu,st,big:1});
+   for(let i=0;i<18;i++)PART.push({x:x-6*HS+Math.random()*12*HS,y:g.hy,vx:(Math.random()-.5)*70,vy:-50-Math.random()*50,l:.65,c:i%3?'#bfe6ff':'#ffffff',g:220});
+   if(m.cfg.endless)miniHurt(st);}},
+ tick(st,dt){const m=G.mini,kd=(m.kr?1:0)-(m.kl?1:0);
+  if(kd)m.tu=Math.max(-1,Math.min(1,m.tu+kd*dt*2.6));
+  m.hu+=(m.tu-m.hu)*Math.min(1,dt*24);
+  const k=$('#steerK');if(k){const v=Math.round(8+(m.hu+1)*42);if(k._v!==v){k._v=v;k.style.left=v+'%';}}
+  if(G.over||!ctx||m.stageReq)return;const now=ctx.currentTime;
+  for(const r of m.rafts){if(r.dec)continue;if(now<E.t0+r.t-.05)break;this.land(r);}
+  m.ring=m.ring.filter(o=>st-o.st<.7);},
+ stageReset(m){const u=Math.max(-.6,Math.min(.6,m.hu));m.rafts=[{t:9e9,u,hw:.34,d:0,start:1,res:'p',dec:1}];m.genM=0;m.ring=[];m.fallT=-9;m.jk='';m.lastU=u;},
+ ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),m.combo>2?m.combo+' '+T('inrow'):T('m_raft_w'));setTxt($('#cmdName'),Math.round(m.dist)+' m');
+  hintTxt(c.endless&&M<3&&m.stage===1?T('m_raft_he'):M<4?T('m_raft_h'):'');$('#gProg').style.width=(c.endless?((M-1)%c.stageBars)/c.stageBars*100:Math.min(100,(M-1)/c.bars*100))+'%';},
+ stats(m){const a=m.ok/Math.max(1,m.tot);if(m.cfg.endless)return{rows:[[T('m_dist'),Math.round(m.dist)+' m'],[T('m_crash'),m.cr],[T('st_P'),G.stats.P]],grade:0};
+  return{rows:[[T('m_dist'),Math.round(m.dist)+' m'],[T('m_landed'),m.ok+' / '+m.tot],[T('st_P'),G.stats.P]],grade:a>=.95?3:a>=.82?2:1};},
+ escore:m=>Math.round(m.dist),
+ // perspektiv: tid kvar till landning → höjd på skärmen. Älven slingrar sig långt bort (bend), nära gubben ligger den still.
+ geo(){const HZ=Math.max(MTOP+16,Math.round(VH*.25)),hy=VH-Math.max(12,Math.round(VH*.1)),D=hy-HZ,cx=VW/2,RW=Math.min(VW*.42,104),K=.55,HS=VW>=300?3:2,
+   bend=(G.mini&&G.mini.bend)||0,
+   y=dtt=>{const z=dtt/E.beat;return z>=0?HZ+D/(1+K*z):hy-z*D*K*1.15;},
+   sc=yy=>Math.max(.04,(yy-HZ)/D),
+   cxAt=yy=>yy>=hy?cx:cx+bend*Math.pow(1-sc(yy),2)*VW*.3;
+  return{HZ,hy,D,cx,RW,K,HS,y,sc,cxAt,LZ:4.2,rw:yy=>RW*sc(yy),ux:(u,yy)=>cxAt(yy)+u*RW*.84*sc(yy)};},
+ water(s){return s<.12?'#a6dcf2':s<.24?'#82c8f0':s<.42?'#5cb2e8':s<.68?'#4298dc':'#3484d0';},
+ draw(st,dt,T){const m=G.mini;m.bend=Math.sin(st*.23)*.75+Math.sin(st*.071+1)*.45;
+  const g=this.geo(),{HZ,hy,D,cx,HS}=g,SP=raftSpr(),beat=st/E.beat,hb=E.beat/2,fr=Math.floor(st*8);
+  // himmel, sol, moln och fåglar
+  skyBands(['#3c8ade','#549ee8','#6eb2ee','#8ac4f0','#a8d4f0','#cce4ec'],HZ);
+  {const sx=Math.round(VW*.8),sy=Math.max(9,Math.round(HZ*.32));R(sx-7,sy-5,15,11,'#fff2a0');R(sx-5,sy-7,11,15,'#fff2a0');R(sx-6,sy-6,13,13,'#fff2a0');R(sx-4,sy-4,9,9,'#ffffff');
+   if(Math.floor(beat)%2===0){R(sx-11,sy,2,1,'#fff2a0');R(sx+10,sy,2,1,'#fff2a0');R(sx,sy-11,1,2,'#fff2a0');R(sx,sy+10,1,2,'#fff2a0');}}
+  for(let k=0;k<4;k++){const w=20+k*6,x=Math.round(((k*61+st*(3+k))%(VW+60))-30),y=5+((k*17)%Math.max(8,HZ-26));R(x,y,w,3,'#ffffff');R(x+4,y-2,w-10,2,'#ffffff');R(x+2,y+3,w-4,1,'#d8e8f4');}
+  for(let k=0;k<3;k++){const x=Math.round((st*(9+k*4)+k*83)%(VW+40))-20,y=Math.round(8+k*7+Math.sin(st*2+k)*2),up=Math.floor(st*5+k)%2;R(x,y,1,1,'#2a3a5a');R(x-1-up*0,y-1+up,1,1,'#2a3a5a');R(x+1,y-1+up,1,1,'#2a3a5a');R(x-2,y-2+up*2,1,1,'#2a3a5a');R(x+2,y-2+up*2,1,1,'#2a3a5a');}
+  // berg i två lager och skogsbrynet vid horisonten (vrider sig lite med älven)
+  {const o1=Math.round(m.bend*8),o2=Math.round(m.bend*14);
+   for(let i=-2;i<VW/38+2;i++){const x=i*38+o1,h=14+((i*5+40)%4)*3;for(let r=0;r<h;r++){const w=r*2+1;R(x+19-r,HZ-h+r-3,w,1,r<3?'#f4f8ff':'#7a9cc0');if(r>=3)R(x+19,HZ-h+r-3,r+1,1,'#6888b0');}}
+   for(let i=-2;i<VW/26+2;i++){const x=i*26+o2+13,h=6+((i*3+30)%3)*2;for(let r=0;r<h;r++)R(x+13-r*2,HZ-h+r,r*4+1,1,'#5a9a6a');}
+   for(let x=0;x<VW;x+=2){const h=2+Math.floor(hsh(Math.floor((x-o2)/2))*3);R(x,HZ-h,2,h,'#3f7a4a');}}
+  // mark och älv, rad för rad (färgen djupnar närmare oss)
+  const GR=[['#9ad47a','#9ad47a'],['#84c862','#78bc56'],['#6cb84c','#60ac42'],['#5aa840','#4e9c38']];
+  for(let yy=HZ;yy<VH;yy++){const s=g.sc(yy),c0=g.cxAt(yy),rw=Math.round(g.rw(yy)),x0=Math.round(c0-rw),e=Math.max(1,Math.round(2*s)),
+    tt=yy>=hy?st-(yy-hy)/(D*g.K*1.15)*E.beat:st+(D/Math.max(.5,yy-HZ)-1)/g.K*E.beat,band=((Math.floor(tt/E.beat)%2)+2)%2;
+   R(0,yy,VW,1,GR[s<.15?0:s<.32?1:s<.6?2:3][band]);R(x0,yy,rw*2,1,this.water(s));R(x0-e,yy,e,1,'#ead8a4');R(x0+rw*2,yy,e,1,'#ead8a4');}
+  // vågränder och glitter som flyter mot oss, ett par per halvslag
+  {let py=-99;for(let k=Math.ceil((st+E.beat*22)/hb);k>=Math.floor((st-E.beat*1.6)/hb);k--){const yy=Math.round(g.y(k*hb-st));if(yy<HZ+1||yy>=VH)continue;if(yy-py<2&&yy<hy)continue;py=yy;
+    const s=g.sc(yy),c0=g.cxAt(yy),rw=g.rw(yy);
+    px.globalAlpha=k%2?.22:.38;const gx=Math.round(c0-rw+rw*2*hsh(k)),gl=Math.max(2,Math.round(rw*.5));R(Math.round(c0-rw+2*s),yy,Math.max(0,gx-Math.round(c0-rw+2*s)),1,'#ffffff');R(gx+gl,yy,Math.max(0,Math.round(c0+rw-2*s)-gx-gl),1,'#ffffff');px.globalAlpha=1;
+    if((k+fr)%3){const ux=c0+(hsh(k*7+1)*1.7-.85)*rw,L=Math.max(1,Math.round(3*s));R(Math.round(ux),yy-1,L,1,'#eaf8ff');}
+    if(s>.3&&(k+fr)%2){R(Math.round(c0-rw),yy,1,1,'#ffffff');R(Math.round(c0+rw)-1,yy,1,1,'#ffffff');}}}
+  // stränderna: blommor, buskar och stenar per halvslag, träd per slag (varannan sida), en röd stuga varannan takt
+  const items=[];
+  for(let k=Math.ceil((st+E.beat*14)/hb);k>=Math.floor((st-E.beat*1.6)/hb);k--){const tt=k*hb,yy=g.y(tt-st);if(yy<HZ+2||yy>VH+60)continue;
+   if(k%2===0){const kb=k/2,side=kb%2?1:-1,img=hsh(kb)>.62?SP.birch:hsh(kb)>.3?SP.pine:SP.dark;items.push({yy,img,side,off:6+hsh(kb+5)*22,sc:1});
+    items.push({yy:yy-.1,img:hsh(kb+9)>.5?SP.pine:SP.dark,side:-side,off:44+hsh(kb+3)*40,sc:1.15});
+    items.push({yy:yy-.15,img:hsh(kb+21)>.7?SP.birch:SP.dark,side,off:96+hsh(kb+13)*50,sc:1.25});
+    if(kb%8===5)items.push({yy:yy-.2,img:SP.hut,side:hsh(kb+1)>.5?1:-1,off:70+hsh(kb+2)*16,sc:1});}
+   if(yy>HZ+8)for(let q=0;q<2;q++){const sd=hsh(k*3+q)>.5?1:-1,s=g.sc(yy),x=Math.round(g.cxAt(yy)+sd*(g.rw(yy)+(14+hsh(k*7+q)*150)*s)),y1=Math.round(yy);if(s>.18){R(x,y1-1,1,2,'#3f8a32');R(x+1,y1-2,1,3,'#2f7a2a');R(x+2,y1-1,1,2,'#3f8a32');}}
+   if(hsh(k*5+3)>.45){const q=hsh(k*13),img=q<.35?SP.bush:q<.6?SP.rock:q<.8?SP.fl1:SP.fl2;items.push({yy:yy+.1,img,side:hsh(k*11)>.5?1:-1,off:2+hsh(k*17)*5,sc:.8});}}
+  items.sort((a,b)=>a.yy-b.yy);
+  for(const it of items){const yy=Math.round(it.yy),s=g.sc(yy),z=s*HS*it.sc,w=Math.max(1,Math.round(it.img.width*z)),h=Math.max(1,Math.round(it.img.height*z)),
+    x=Math.round(g.cxAt(yy)+it.side*(g.rw(yy)+it.off*s*HS*.5+w*.5)-w/2);px.drawImage(it.img,x,yy-h+Math.round(s),w,h);}
+  // en fisk som hoppar varannan takt
+  {const n=Math.floor(st/(E.bar*2)),tj=n*E.bar*2+E.beat*1.5,q=(st-tj)/.6;if(q>=0&&q<1){const tw=tj+E.beat*2.2,fu=hsh(n*3+1)*1.4-.7,yy0=g.y(tw-st),s=g.sc(yy0),x=g.ux(fu,yy0),yy=yy0-Math.sin(Math.PI*q)*14*s*HS*.5,
+    f=SP.fish,w=Math.max(2,Math.round(f.width*s*HS)),h=Math.max(1,Math.round(f.height*s*HS));px.drawImage(f,Math.round(x-w/2),Math.round(yy-h),w,h);
+    if(q<.15||q>.85){R(Math.round(x-3*s*HS),Math.round(yy0),Math.max(1,Math.round(6*s*HS)),1,'#ffffff');}}}
+  // flottarna, längst bort först
+  const RS=m.rafts,last=RS[RS.length-1],nxt=RS.find(o=>o.t>st);
+  const posOf=o=>{let dtt=o.t-st;if(o.start&&dtt>0)dtt=0;if(o===last&&dtt<0&&!nxt)dtt=0;return dtt;};
+  for(let i=RS.length-1;i>=0;i--){const o=RS[i],dtt=posOf(o),z=dtt/E.beat;if(z>g.LZ)continue;
+   const dip=o.res&&o.res!=='m'&&st-o.t>=0&&st-o.t<.35?Math.round((1-(st-o.t)/.35)*2*HS*.5):0,y0=g.y(dtt);if(y0>VH+12)continue;
+   const s=g.sc(y0),yy=Math.round(y0+Math.sin(st*3+o.t*5)*s+dip),x=g.ux(o.u,yy),w=Math.max(4,Math.round(o.hw*2*g.RW*.84*s)),h=Math.max(2,Math.round(9*s)),fh=Math.max(1,Math.round(3*s)),x0=Math.round(x-w/2),top=yy-h;
+   px.globalAlpha=z>g.LZ-.6?Math.max(0,(g.LZ-z)/.6):1;
+   px.globalAlpha*=.45;R(x0,yy+fh,w,Math.max(1,Math.round(2*s)),'#1d5296');px.globalAlpha=px.globalAlpha/.45;
+   R(x0-1,top-1,w+2,h+fh+2,OUT);R(x0,top,w,h,'#a0703e');const n=Math.max(2,Math.round(h/3));for(let k=1;k<n;k++)R(x0,top+Math.round(k*h/n),w,1,'#74502a');R(x0,top,w,1,'#cc9258');
+   if(w>9){R(x0+Math.round(w*.2),top,1,h,'#ecd6a6');R(x0+Math.round(w*.8),top,1,h,'#ecd6a6');}
+   R(x0,yy,w,fh,'#5c3920');R(x0,yy+Math.max(0,fh-Math.max(1,Math.round(1.5*s))),w,Math.max(1,Math.round(1.5*s)),DCOL[o.d]);
+   if(s>.25)for(let k=(fr+i)%3;k<w;k+=3)R(x0+k,yy+fh,1,1,'#e6f6ff');
+   const ph=Math.max(3,Math.round(14*s)),fx=x0+Math.max(1,Math.round(3*s)),fw=Math.max(2,Math.round(7*s)),fh2=Math.max(2,Math.round(5*s)),wv=Math.round(Math.sin(st*8+o.t)*s);
+   R(fx-1,top-ph-1,3,ph+1,OUT);R(fx,top-ph,1,ph,'#5c3920');R(fx+1,top-ph+wv,fw,fh2,DCOL[o.d]);R(fx+1,top-ph+wv,fw,1,'#ffffff');R(fx+1,top-ph+wv+fh2,fw,1,OUT);
+   px.globalAlpha=1;}
+  // ringar på vattnet efter landningar och plask
+  for(const o of m.ring){const q=(st-o.st)/.7,yy=g.y(o.t-st),s=g.sc(yy),x=g.ux(o.u,yy),rx=(o.big?8:10)+q*(o.big?22:26),ry=rx*.32;px.globalAlpha=(1-q)*.8;
+   for(let a=0;a<28;a++){const an=a/28*Math.PI*2;R(Math.round(x+Math.cos(an)*rx*s*HS*.5),Math.round(yy+2*s+Math.sin(an)*ry*s*HS*.5),1,1,'#e6f6ff');}px.globalAlpha=1;}
+  // gubben: hoppar själv i takt, styrs i sidled
+  let prev=null,next=null;for(const o of RS){if(o.t<=st)prev=o;else{next=o;break;}}
+  let hx=g.ux(m.hu,hy),lift=0,leg='stand',arms='down',sink=0;
+  const onRaft=(o,x)=>{const rx=g.ux(o.u,hy),w=o.hw*g.RW*.84*.8;return Math.max(rx-w,Math.min(rx+w,x));};
+  if(!prev||(next&&next.start)||!next){const o=next&&next.start?next:prev;if(o&&o.res!=='m')hx=onRaft(o,hx);lift=Math.round(Math.abs(Math.sin(Math.PI*beat))*HS);}
+  else{const gap=next.t-prev.t,p=Math.max(0,Math.min(1,(st-prev.t)/gap)),gb=gap/E.beat;lift=Math.round(Math.sin(Math.PI*p)*(5+5*Math.min(2,gb))*HS*.5);
+   arms=p>.12&&p<.88?'up':'down';leg=p>.08&&p<.92?'tuck':'stand';
+   const near=Math.abs(m.hu-next.u)<=next.hw+.05,mag=next.dec?next.res!=='m':near,w0=Math.min(.2,gap*.6);
+   if(mag&&next.t-st<w0){const q=1-(next.t-st)/w0;hx+=(g.ux(next.u,hy)-hx)*q*q;}
+   if(prev.res&&prev.res!=='m'&&st-prev.t<.12){const q=(st-prev.t)/.12,rx=prev.start?onRaft(prev,hx):g.ux(prev.u,hy);hx=rx+(hx-rx)*q;}
+   if(st-prev.t<.08&&prev.res!=='m')leg='crouch';
+   if(prev.res==='m'&&st-prev.t<.4)sink=Math.round(Math.sin(Math.PI*(st-prev.t)/.4)*5*HS);}
+  hx=Math.round(hx);
+  {const sw=Math.max(6,Math.round((14-lift*.3)*HS*.5));px.globalAlpha=.3;R(hx-(sw>>1),hy-1,sw,2,'#0a2a4a');px.globalAlpha=1;}
+  const id=(G.party||[])[0]||'knight',fy=hy-lift+sink;
+  px.save();px.translate(hx,fy);px.scale(HS,HS);px.translate(-hx,-fy);heroBack(hx,fy,id,{arms,leg});px.restore();
+  if(sink>0){R(hx-9*HS,hy-1,18*HS,sink+2,this.water(1));px.globalAlpha=.7;R(hx-9*HS,hy-1,18*HS,1,'#ffffff');px.globalAlpha=1;}
+  if(m.combo>=8&&lift>2&&Math.random()<.6)PART.push({x:hx-4*HS+Math.random()*8*HS,y:fy-2,vx:(Math.random()-.5)*16,vy:12,l:.35,c:['#ffd84a','#fff6c0','#ff8ac8','#8fe2ff'][(Math.random()*4)|0],g:20});
+  MINI.hall.judge(st,hx,Math.max(HZ+18,hy-30*HS-10));
+  drawFx(dt);}};
+// styrningen: dra var som helst i sidled (relativt, så att tummen inte skymmer gubben), eller håll ← → / A D
+const steerOn=()=>G.on&&G.mini&&MINI[G.mini.type].steer&&!G.paused;
+document.addEventListener('pointerdown',e=>{if(!steerOn()||(e.target.closest&&e.target.closest('button')))return;const m=G.mini;m.dragId=e.pointerId;m.dx0=e.clientX;m.du0=m.tu;},{passive:true});
+document.addEventListener('pointermove',e=>{if(!steerOn())return;const m=G.mini;if(m.dragId!==e.pointerId)return;m.tu=Math.max(-1,Math.min(1,m.du0+(e.clientX-m.dx0)/(Math.min(innerWidth,700)*.36)));},{passive:true});
+for(const n of['pointerup','pointercancel'])document.addEventListener(n,e=>{if(G.mini&&G.mini.dragId===e.pointerId)G.mini.dragId=null;},{passive:true});
+document.addEventListener('touchmove',e=>{if(steerOn())e.preventDefault();},{passive:false});
 /* ---------- minispelens egna grooves: bas på slagen, klapp på 2 & 4, hihat på "och" ---------- */
 // P: prog (ackord per takt), mel (melodi per takt: [steg,halvton,längd]), lead (grundton för melodin), ork (grundton i orkesterstil),
 // kick/clap/hat/bass/chick: 16-stegsmönster, oi: orkesterinstrument för melodin, callBare: bara takt (ingen melodi) när någon annan spelar
@@ -2668,6 +2902,12 @@ const SONGS_MINI={
  shield:{lead:67,ork:55,callBare:1,kick:'x.......x.......',bass:'1...1...1...1...',prog:[[7,'min'],[7,'min'],[3,'maj'],[5,'maj'],[7,'min'],[7,'min'],[3,'maj'],[2,'maj']],
   mel:[[[0,0,4],[4,3,4],[8,7,6],[14,5,2]],[[0,3,4],[4,2,2],[6,0,2],[8,0,8]],[[0,8,4],[4,3,4],[8,0,6],[14,5,2]],[[0,10,4],[4,14,4],[8,12,4],[12,10,4]],
    [[0,12,4],[4,10,4],[8,15,6],[14,12,2]],[[0,7,4],[4,3,2],[6,0,2],[8,7,8]],[[0,8,4],[4,10,4],[8,12,4],[12,15,4]],[[0,14,4],[4,11,4],[8,7,4],[12,2,4]]]},
+ // Flotthoppet: glad studsvisa i C-dur, bas som studsar mellan grundton och kvint
+ raft:{lead:72,ork:60,bass:'1.5.8.5.1.5.8.5.',prog:[[0,'maj'],[7,'maj'],[9,'min'],[5,'maj'],[0,'maj'],[7,'maj'],[5,'maj'],[7,'maj']],
+  mel:[[[0,7,2],[2,12,2],[4,7,2],[6,4,2],[8,7,2],[10,12,2],[12,16,4]],[[0,14,2],[2,11,2],[4,7,2],[6,11,2],[8,14,4],[12,11,2],[14,7,2]],
+   [[0,12,2],[2,9,2],[4,4,2],[6,9,2],[8,12,4],[12,16,4]],[[0,17,2],[2,16,2],[4,14,2],[6,12,2],[8,9,4],[12,5,4]],
+   [[0,7,2],[2,12,2],[4,16,2],[6,19,2],[8,16,2],[10,12,2],[12,7,4]],[[0,11,2],[2,14,2],[4,19,2],[6,14,2],[8,11,2],[10,7,2],[12,2,4]],
+   [[0,9,2],[2,12,2],[4,17,2],[6,12,2],[8,9,2],[10,5,2],[12,9,4]],[[0,7,2],[2,11,2],[4,14,2],[6,17,2],[8,19,4],[12,14,2],[14,11,2]]]},
  // Isfisket: lugn vintervisa i C-dur, nappen hörs tydligt
  fish:{lead:72,ork:60,oi:'str',callBare:1,dv:.7,mv:.8,duty:.125,bass:'1...1...5...5...',noPump:1,prog:[[0,'maj'],[9,'min'],[5,'maj'],[7,'maj'],[0,'maj'],[9,'min'],[2,'min'],[7,'maj']],
   mel:[[[0,7,4],[4,4,2],[6,7,2],[8,12,8]],[[0,9,4],[4,7,2],[6,4,2],[8,0,8]],[[0,5,4],[4,9,2],[6,12,2],[8,9,4],[12,5,4]],[[0,7,4],[4,11,2],[6,14,2],[8,11,8]],
@@ -2705,7 +2945,7 @@ const drumsOf=lv=>{const st=new Set();for(const c of lv.cmds)for(const ch of CMD
 const DKEY=['A','S','D','F','G','H'];
 function startLevel(li,tut){
   audioInit();if(!ctx)return;$('#nodeCard').hidden=true;$('#sagaIntro').hidden=true;
-  if(!tut){SET.li=li;saveSet();}G=newGame(li,tut?TUT_LV:null);G.on=true;$('#game').classList.remove('mini','nohearts','hallm','tutm');$('#game').classList.toggle('free',!!G.free);if(tut){G.tut=true;G.tutFree=tut==='free';}theme=G.lv.theme;
+  if(!tut){SET.li=li;saveSet();}G=newGame(li,tut?TUT_LV:null);G.on=true;$('#game').classList.remove('mini','nohearts','hallm','tutm','raftm');$('#game').classList.toggle('free',!!G.free);if(tut){G.tut=true;G.tutFree=tut==='free';}theme=G.lv.theme;
   PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.chant=['','','',''];camX=-200;
   show(null);$('#game').hidden=false;$('#gName').textContent=(li+1)+'. '+LN(li);heartsUI(false);
   const ds=drumsOf(G.lv),prev=li>0?drumsOf(LEVELS[li-1]):new Set([0,1,2]);$$('.drum').forEach((b,i)=>b.hidden=!ds.has(i));const dr=$('.drums');dr.classList.remove('four','n2','n3','n4','n5','n6');dr.classList.add('n'+ds.size);if(ds.size===4)dr.classList.add('four');
@@ -2824,6 +3064,7 @@ addEventListener('keydown',e=>{
   if(G.on){
     if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(G.paused)resumeGame();else pauseGame();return;}
     if(G.paused){if(e.code==='Enter'&&!e.target.closest?.('button')){e.preventDefault();resumeGame();}return;}
+    if(G.mini&&MINI[G.mini.type].steer){const k=STEERK[e.code];if(k!==undefined){e.preventDefault();if(k<0)G.mini.kl=1;else G.mini.kr=1;return;}}
     const d=KEYMAP[e.code];if(d!==undefined){e.preventDefault();if(e.repeat||held.has(e.code))return;held.add(e.code);press(d,evPerf(e));}
     return;
   }
@@ -2832,7 +3073,8 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape'&&cur!=='sTitle'){e.preventDefault();goBack();}
   else if(e.code==='Enter'&&!onCtl){if(cur==='sTitle')go('sLevels');else if(cur==='sLevels'){if(NODE>=0&&nodeOpen(NODE)){const n=NODE;closeNode();startNode(n);}else openNode(curNode());}else if(cur==='sRes')startLevel(G.li);}
 });
-addEventListener('keyup',e=>held.delete(e.code));
+const STEERK={ArrowLeft:-1,KeyA:-1,KeyJ:-1,ArrowRight:1,KeyD:1,KeyL:1};
+addEventListener('keyup',e=>{held.delete(e.code);const k=STEERK[e.code];if(k!==undefined&&G.mini){if(k<0)G.mini.kl=0;else G.mini.kr=0;}});
 
 /* ---------- skärmar ---------- */
 let cur='sTitle',setFrom='sTitle',vilFrom='sTitle';
@@ -2899,6 +3141,7 @@ function drawMap(){
     {const [tx,ty]=nodeAt('trollskog'),o=side('trollskog')<0?tx+12:tx-28;x.drawImage(S.dark,o,ty-18);x.drawImage(S.dark,o+8,ty-15);F(o+5,ty-4,6,6,'#3a5a2a');F(o+6,ty-6,4,3,'#4a6a3a');F(o+6,ty-5,1,1,'#ffd84a');F(o+8,ty-5,1,1,'#ffd84a');}
     {const [mx,my]=nodeAt('myr'),o=side('myr')<0?mx+12:mx-30;for(const [dx,dy,w] of[[0,-4,10],[8,2,8],[2,5,6]]){for(let r=0;r<3;r++)water(my+dy+r,o+dx+(r===1?0:1),o+dx+w-(r===1?0:1),'#2a4a40');}MFX.push({k:'wisp',x:o+5,y:my-8},{k:'wisp',x:o+14,y:my-2});}
     {const [hx,hy]=nodeAt('n_hall1'),o=side('n_hall1')<0?hx+12:hx-34;F(o,hy-6,22,8,'#1a1220');F(o+1,hy-5,20,7,'#7a4a24');F(o-1,hy-10,24,4,'#4a2a14');F(o-2,hy-11,2,3,'#ffd84a');F(o+22,hy-11,2,3,'#ffd84a');F(o+9,hy-2,4,4,'#ffb347');MFX.push({k:'fire',x:o+11,y:hy});}}
+  {const [rx,ry]=nodeAt('n_raft1'),o=side('n_raft1')<0?rx+12:rx-34;for(let r=0;r<5;r++)water(ry-2+r,o-2,o+24,r===0?'#86b0d8':'#2c5482');F(o+3,ry-2,9,3,'#8a5a30');F(o+3,ry-2,9,1,'#b07a48');F(o+14,ry,8,3,'#8a5a30');F(o+14,ry,8,1,'#b07a48');F(o+5,ry-7,1,5,'#3a2410');F(o+6,ry-7,3,2,'#ff6a4a');F(o+16,ry-5,1,5,'#3a2410');F(o+17,ry-5,3,2,'#4cc9ff');}
   // ===== kapitel 2: Jättemarken =====
   {const [y0,y1]=chRange(2);for(let k=0;k<26;k++){const a=Math.floor(hsh(k+121)*MW),b=y0+Math.floor(hsh(k+123)*(y1-y0));if(near(a,b,9))continue;F(a,b,5,3,'#5a5a66');F(a+1,b-1,3,1,'#8a8a98');F(a,b+3,5,1,'rgba(0,0,0,.2)');}
     {const [tx,ty]=nodeAt('tjarn'),o=side('tjarn')<0?tx+14:tx-36;for(let r=0;r<9;r++){const w=Math.round(Math.sqrt(Math.max(0,81-(r-4)*(r-4)*4))*2.4);water(ty-4+r,o+11-w/2,o+11+w/2,r===0?'#86b0b8':'#2c5482');}MFX.push({k:'nix',x:o+11,y:ty});}
@@ -2927,6 +3170,7 @@ function drawMap(){
     for(let k=0;k<18;k++){const a=12+Math.floor(hsh(k+211)*(MW-24)),b=y0+Math.floor(hsh(k+213)*(y1-y0-16));tree(S.fire,a,b);}
     {const [hx,hy]=nodeAt('n_hall2'),o=side('n_hall2')<0?hx+13:hx-22;F(o,hy+1,10,2,'#5c3920');MFX.push({k:'fire',x:o+5,y:hy});}
     {const [vx,vy]=nodeAt('vargskog');for(let k=0;k<4;k++)MFX.push({k:'eyes',x:(side('vargskog')<0?vx+14:vx-28)+k*5,y:vy-6+(k%2)*4});}}
+  {const [rx,ry]=nodeAt('n_raft2'),o=side('n_raft2')<0?rx+12:rx-34;for(let r=0;r<5;r++)water(ry-2+r,o-2,o+24,r===0?'#bfe6ff':'#3a6ab0');F(o+2,ry-2,9,3,'#8a5a30');F(o+2,ry-2,9,1,'#b07a48');F(o+13,ry,9,3,'#8a5a30');F(o+13,ry,9,1,'#b07a48');F(o+4,ry-7,1,5,'#3a2410');F(o+5,ry-7,3,2,'#ffd84a');F(o+20,ry-5,1,5,'#3a2410');F(o+21,ry-5,3,2,'#ff6a4a');}
   // ===== kapitel 6: Bifrost =====
   {const [y0,y1]=chRange(6);for(let k=0;k<80;k++){const a=Math.floor(hsh(k+231)*MW),b=y0+Math.floor(hsh(k+233)*(y1-y0));if(!near(a,b,4)){F(a,b,1,1,k%5?'#e8dcff':'#ffd84a');if(k%9===0)MFX.push({k:'star',x:a,y:b});}}
     const cols=['#ff4d5e','#ff9a3a','#ffd84a','#62c050','#4f86e0','#8a5ad0'],cxr=MW/2,cyr=y0+40;for(let i=0;i<6;i++){const R_=58-i*3;for(let a=0;a<=180;a+=1.2){const rad=a*Math.PI/180,px_=cxr+Math.cos(rad)*R_,py=cyr-Math.sin(rad)*R_*.55;if(py>y0+1)F(px_,py,2,2,cols[i]);}}
@@ -3025,7 +3269,9 @@ function closeNode(){$('#nodeCard').hidden=true;NODE=-1;}
 
 /* ---------- byn ---------- */
 const coinI='<svg viewBox="0 0 8 8"><use href="#iC"/></svg>';
-function cheapestUp(){let b=1e9;for(const id of HEROES){const o=SAVE.own[id];if(!o){b=Math.min(b,HSTAT[id].cost);continue;}for(const k of['w','a']){const c=UPC[k][o[k]];if(c!==undefined)b=Math.min(b,c);}}return b;}
+const reqNode=id=>{const r=HSTAT[id].req;return r?SAGA.findIndex(N=>N.id===r):-1;};
+const heroOpen=id=>{const n=reqNode(id);return n<0||nodeDone(n);};
+function cheapestUp(){let b=1e9;for(const id of HEROES){const o=SAVE.own[id];if(!o){if(heroOpen(id))b=Math.min(b,HSTAT[id].cost);continue;}for(const k of['w','a']){const c=UPC[k][o[k]];if(c!==undefined)b=Math.min(b,c);}}return b;}
 const hlv=id=>{const o=SAVE.own[id];return o?1+o.w+o.a:0;};
 let LVUP='';
 function goldUI(){for(const e of $$('.goldN'))e.textContent=SAVE.gold;const can=SAVE.gold>=cheapestUp();for(const b of $$('[data-go="sVillage"],#rVillage'))b.classList.toggle('can',can);}
@@ -3034,16 +3280,18 @@ function renderVillage(){
   goldUI();
   $('#troopRow').innerHTML=[0,1,2,3].map(i=>{const id=SAVE.party[i];return id?'<div class="f"><canvas width="30" height="30" data-p="'+id+'"></canvas><em class="lvb">Lv '+hlv(id)+'</em></div>':'<div></div>';}).join('');
   $('#heroList').innerHTML=HEROES.map(id=>{
-    const own=SAVE.own[id],inT=SAVE.party.includes(id),cost=HSTAT[id].cost;
-    let h='<div class="hcard'+(inT?' in':'')+(own?'':' lock')+(LVUP===id?' lvup':'')+'" data-card="'+id+'"><canvas width="30" height="30" data-p="'+id+'"></canvas><div><b>'+T('hero_'+id)+'</b>'+(own?' <span class="lvt">Lv '+hlv(id)+'<small>/5</small></span>':'')+'<span class="hd">'+T('hd_'+id)+'</span></div><div class="ups">';
-    if(!own)h+='<button class="ub hire" data-hire="'+id+'"'+(SAVE.gold<cost?' disabled':'')+'>'+T('hire')+' <i>'+coinI+cost+'</i></button>';
+    const own=SAVE.own[id],inT=SAVE.party.includes(id),cost=HSTAT[id].cost,open=heroOpen(id),isNew=!own&&open&&HSTAT[id].req&&!(SET.hSeen||[]).includes(id);
+    let h='<div class="hcard'+(inT?' in':'')+(own?'':' lock')+(LVUP===id?' lvup':'')+'" data-card="'+id+'"><canvas width="30" height="30" data-p="'+id+'"></canvas><div><b>'+T('hero_'+id)+'</b>'+(own?' <span class="lvt">Lv '+hlv(id)+'<small>/5</small></span>':'')+(isNew?' <em class="nyb">'+T('h_new')+'</em>':'')+'<span class="hd">'+T('hd_'+id)+'</span></div><div class="ups">';
+    if(!own&&!open)h+='<button class="ub req" disabled>🔒 '+T('h_req',{n:nodeName(reqNode(id))})+'</button>';
+    else if(!own)h+='<button class="ub hire" data-hire="'+id+'"'+(SAVE.gold<cost?' disabled':'')+'>'+T('hire')+' <i>'+coinI+cost+'</i></button>';
     else{for(const k of['w','a']){const t=own[k],c=UPC[k][t],pips='●'.repeat(t+1)+'○'.repeat(2-t);
         h+='<button class="ub'+(c===undefined?' max':'')+'" data-up="'+k+'" data-h="'+id+'"'+(c===undefined||SAVE.gold<c?' disabled':'')+'><span>'+T(k==='w'?'weapon':'armor')+' <span class="pips">'+pips+'</span></span><i>'+(c===undefined?T('max'):coinI+c)+'</i></button>';}
       h+='<button class="ub tog" data-tog="'+id+'" aria-pressed="'+inT+'"'+(!inT&&SAVE.party.length>=4?' disabled':'')+'>'+(inT?'✓ '+T('in_troop'):SAVE.party.length>=4?T('full'):'+ '+T('join'))+'</button>';}
     return h+'</div></div>';}).join('');
   for(const c of $$('#sVillage canvas[data-p]'))portrait(c,c.dataset.p);
+  {const seen=SET.hSeen||[],nw=HEROES.filter(id=>HSTAT[id].req&&heroOpen(id)&&!seen.includes(id));if(nw.length){SET.hSeen=seen.concat(nw);saveSet();}}
   for(const c of $$('#heroList .hcard'))c.dataset.lvup=T('lvup');
-  $$('#heroList [data-hire]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.hire,c=HSTAT[id].cost;if(SAVE.gold<c)return;SAVE.gold-=c;SAVE.own[id]={w:0,a:0};if(SAVE.party.length<4)SAVE.party.push(id);saveGame();buyFx();renderVillage();}));
+  $$('#heroList [data-hire]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.hire,c=HSTAT[id].cost;if(SAVE.gold<c||!heroOpen(id))return;SAVE.gold-=c;SAVE.own[id]={w:0,a:0};if(SAVE.party.length<4)SAVE.party.push(id);saveGame();buyFx();renderVillage();}));
   $$('#heroList [data-up]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.h,k=b.dataset.up,o=SAVE.own[id],c=UPC[k][o[k]];if(c===undefined||SAVE.gold<c)return;SAVE.gold-=c;o[k]++;saveGame();buyFx();LVUP=id;renderVillage();LVUP='';}));
   $$('#heroList [data-tog]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.tog,i=SAVE.party.indexOf(id);if(i>=0){if(SAVE.party.length<=1)return;SAVE.party.splice(i,1);}else{if(SAVE.party.length>=4)return;SAVE.party.push(id);}saveGame();sBlip();renderVillage();}));
 }
@@ -3100,20 +3348,21 @@ $('#calSave').addEventListener('click',()=>{if(CAL.val===null)return;SET.lat=CAL
 view.classList.toggle('crt',!!SET.crt);layout();requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>layout()).catch(()=>{});
 function gallery(){
-  const c=document.createElement('canvas');c.width=330;c.height=250;const keep=px,keepOwn=JSON.parse(JSON.stringify(SAVE.own));px=c.getContext('2d');px.imageSmoothingEnabled=false;
+  const c=document.createElement('canvas');c.width=520;c.height=300;const keep=px,keepOwn=JSON.parse(JSON.stringify(SAVE.own));px=c.getContext('2d');px.imageSmoothingEnabled=false;
   const L=[];const lab=(t,x,y)=>L.push({t,x,y});
   try{
-    px.fillStyle='#241a30';px.fillRect(0,0,330,250);
-    const hs=['knight','dwarf','elf','barb','archer','volva','mage'];
+    px.fillStyle='#241a30';px.fillRect(0,0,520,300);
+    const hs=HEROES;
     for(const h of hs)SAVE.own[h]={w:0,a:0};
     let x=34;chief(x,52,{T:.3,leg:'stand',hit:true,spirit:1});lab('drummer',x,8);x+=40;
     hs.forEach((h,i)=>{hero(x+i*34,52,h,{leg:'stand',ang:-45,shield:'back',lift:0,T:0});lab(h,x+i*34,14);});
     for(const h of hs)SAVE.own[h]={w:2,a:2};
     const poses=[{ang:'0',leg:'a'},{shield:'front',leg:'crouch'},{ang:'-135',leg:'tuck',lift:2},{ang:'0',leg:'crouch',draw:true},{ang:'-90',leg:'crouch',glow:true},{ang:'-90',leg:'stand',glow:true},{ang:'45',leg:'a'}];
-    hs.forEach((h,i)=>{hero(74+i*34,104,h,Object.assign({shield:'back',lift:0,T:0},poses[i]));});lab('gold gear + poses',74+3*34,64);
+    hs.forEach((h,i)=>{hero(74+i*34,104,h,Object.assign({shield:'back',lift:0,T:0},poses[i%poses.length]));});lab('gold gear + poses',74+3*34,64);
     const foe=(t,xx,yy,extra)=>{const f=Object.assign({t,id:0,flashAt:-9,dispHp:1,maxHp:1,charge:null,fly:false,x:xx},FOES[t]||{},extra||{});drawFoe(f,xx,yy,0,0,0);lab(t==='vatte'?'goblin':t==='skel'?'draug':t,xx,yy-(FTOP[t]||16)-12);};
     foe('vatte',30,160);foe('skel',62,160);foe('wolf',100,160);foe('wisp',136,160);foe('troll',170,160);foe('trollking',212,160);foe('bat',246,145,{fly:true});foe('giant',290,160);
     foe('nacken',40,232);foe('fenrir',116,232);foe('dragon',230,232);
+    hs.forEach((h,i)=>heroBack(74+i*34,292,h,{arms:i%2?'up':'down',leg:i%2?'tuck':'stand'}));lab('back (raft)',74+3*34,250);
   }finally{px=keep;SAVE.own=keepOwn;}
   return {url:c.toDataURL(),labels:L};
 }
