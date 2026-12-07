@@ -110,6 +110,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .slot.off{display:none}.slot.rest{background:transparent;border-style:dashed;border-color:#3a2a48}
 .grp.act{background:#2c1d3c}.grp.you.act{background:#3a2a14;border-color:#ffd34d}
 .arw{color:var(--dim);font-size:18px;text-align:center}
+#game.free .slots{display:flex;justify-content:center}#game.free #gCall,#game.free .arw{display:none}#game.free #gResp{width:min(62%,300px)}
 .slot{position:relative;aspect-ratio:1;max-height:62px;border-radius:5px;background:#0f0a16;border:2px solid #07040a;display:grid;place-items:center;transition:transform .06s}
 .slot svg{width:74%;height:74%;opacity:0;image-rendering:pixelated}
 .slot .n{position:absolute;font:700 22px/1 "Pixelify Sans",monospace;color:var(--dim)}
@@ -676,7 +677,7 @@ Object.assign(TX.sv,{m_run:'Flykten',m_run_s:'Hoppa, ducka och hugg i takt',m_ru
 const SAGA=[
  {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_hall1',type:'hall',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'L',id:'grotta',ch:0},
  {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
- {k:'L',id:'tjarn',ch:2},{k:'L',id:'fors',ch:2},{k:'M',id:'n_shield1',type:'shield',v:1,ch:2},{k:'L',id:'torn',ch:2},{k:'M',id:'n_duel1',type:'duel',v:1,ch:2},
+ {k:'L',id:'tjarn',ch:2},{k:'L',id:'fors',ch:2},{k:'M',id:'n_shield1',type:'shield',v:1,ch:2},{k:'L',id:'fri1',ch:2},{k:'L',id:'torn',ch:2},{k:'M',id:'n_duel1',type:'duel',v:1,ch:2},
  {k:'L',id:'frost',ch:3},{k:'M',id:'n_fish1',type:'fish',v:1,ch:3},{k:'L',id:'eldgrotta',ch:3},{k:'M',id:'n_smith2',type:'smith',v:2,ch:3},{k:'L',id:'fjall',ch:3},{k:'M',id:'n_eagle1',type:'eagle',v:1,ch:3},
  {k:'L',id:'hall',ch:4},{k:'L',id:'gruva',ch:4},{k:'M',id:'n_shield2',type:'shield',v:2,ch:4},{k:'M',id:'n_duel2',type:'duel',v:2,ch:4},{k:'M',id:'n_ship2',type:'ship',v:2,ch:4},
  {k:'L',id:'drake',ch:5},{k:'M',id:'n_run2',type:'run',v:2,ch:5},{k:'M',id:'n_hall2',type:'hall',v:2,ch:5},{k:'L',id:'vargskog',ch:5},
@@ -720,6 +721,8 @@ const SAGA_TX={
   st_n_hall2:'We beat the lindworm! Before the last march we feast – a troop that has danced together will fight together. Faster now, with four drums.',st_vargskog:"Fenrir's cubs hunt us through the Wolfwood.",
   st_bifrostport:'At the gate of Bifrost you gain the HORN – six drums now.',st_n_eagle2:'Bifrost is burning and the wolf is heading for Asgard. The eagle carries us one last time. Fly in time – the whole world is counting on us now!',
   st_ragnarok:'Fenrir is loose. This is Ragnarök. Drum like never before!',
+  lv_fri1:'The Silent Drum',lvs_fri1:'Free play – drum the commands from memory',st_fri1:"The spirit drum has fallen silent in the giant's shadow. Now you lead the troop – drum the commands from memory! A yellow ! means an attack is coming: SHIELD. A red ! means a huge one: RETREAT.",
+  hint_free0:'Free play! No spirit drum – you choose the commands.',hint_free:'Your turn – drum any command from memory.',hint_free_att:'Yellow ! = {s} · Red ! = {r}',free_unk:'Unknown command!',hint_free_fail:'Forgot? Pause to see the drum language.',hint_free_time:'Right command – but keep the beat!',
   saga_intro:'Hear me, drummer! Fenrir has broken his chains. If the wolf reaches Bifrost, Ragnarök comes. We march from the village – over fjords, mountains and snow – all the way to the rainbow bridge. Your drum leads the way!',
   b_onward:'Onward!',map_title:'The Road to Bifrost',ch_n:'Chapter {n}',map_fog:'Shrouded in mist',map_fogst:'No one knows what waits beyond the mist. Fight your way there to see.',tab_saga:'Adventure',tab_mini:'Mini-games',b_play:'Play',m_hard:'Hard',m_endless:'Endless',m_best:'Best ∞: {n}',m_nobest:'No endless record yet',
   m_lockmini:'Found on the adventure',m_skip:'Skip',m_tempo:'TEMPO {n}!',m_over:'GAME OVER',m_newrec:'New record!',m_score:'{n} {u}',
@@ -753,6 +756,8 @@ const SAGA_TX={
   st_n_hall2:'Vi besegrade lindormen! Innan sista marschen festar vi – en trupp som har dansat tillsammans slåss också tillsammans. Snabbare nu, med fyra trummor.',st_vargskog:'Fenrirs ungar jagar oss genom Vargskogen.',
   st_bifrostport:'Vid Bifrosts port får du LUREN – sex trummor nu.',st_n_eagle2:'Bifrost brinner och vargen är på väg mot Asgård. Örnen bär oss en sista gång. Flyg i takt – hela världen räknar med oss nu!',
   st_ragnarok:'Fenrir är lös. Detta är Ragnarök. Trumma som aldrig förr!',
+  lv_fri1:'Den tysta trumman',lvs_fri1:'Fritt spel – trumma kommandona ur minnet',st_fri1:'Andetrumman har tystnat i jättens skugga. Nu leder du truppen – trumma kommandona ur minnet! Ett gult ! betyder att ett anfall kommer: SKÖLD. Ett rött ! betyder ett stort anfall: RETRÄTT.',
+  hint_free0:'Fritt spel! Ingen andetrumma – du väljer kommandona.',hint_free:'Din tur – trumma valfritt kommando ur minnet.',hint_free_att:'Gult ! = {s} · Rött ! = {r}',free_unk:'Okänt kommando!',hint_free_fail:'Glömt? Pausa och se trumspråket.',hint_free_time:'Rätt kommando – men håll takten!',
   saga_intro:'Hör mig, trummis! Fenrir har slitit sina bojor. Når vargen Bifrost kommer Ragnarök. Vi marscherar från byn – över fjordar, berg och snö – ända till regnbågsbron. Din trumma leder vägen!',
   b_onward:'Framåt!',map_title:'Resan till Bifrost',ch_n:'Kapitel {n}',map_fog:'Insvept i dimma',map_fogst:'Ingen vet vad som väntar bortom dimman. Kämpa er fram för att se.',tab_saga:'Äventyret',tab_mini:'Minispel',b_play:'Spela',m_hard:'Svår',m_endless:'Endless',m_best:'Rekord ∞: {n}',m_nobest:'Inget endless-rekord än',
   m_lockmini:'Hittas på äventyret',m_skip:'Hoppa över',m_tempo:'TEMPO {n}!',m_over:'SLUT!',m_newrec:'Nytt rekord!',m_score:'{n} {u}',
@@ -804,6 +809,7 @@ const LEVELS=[
   {id:'myr',bpm:108,song:12,theme:'barrow',len:560,objs:[{t:'wisp',x:160},{t:'wisp',x:200},{t:'skel',x:260},{t:'chest',x:300},{t:'troll',x:360},{t:'wisp',x:420},{t:'skel',x:480}],cmds:ALL},
   {id:'tjarn',bpm:116,bpb:3,song:6,theme:'tarn',len:520,objs:[{t:'wisp',x:170},{t:'vatte',x:250},{t:'chest',x:290},{t:'wisp',x:322},{t:'nacken',x:432}],cmds:ALL},
   {id:'fors',bpm:112,song:13,theme:'bro',len:560,objs:[{t:'wolf',x:150},{t:'vatte',x:190},{t:'wolf',x:230},{t:'chest',x:280},{t:'troll',x:330},{t:'skel',x:390},{t:'wolf',x:440},{t:'troll',x:500}],cmds:ALL},
+  {id:'fri1',bpm:104,song:10,theme:'trollskog',len:560,free:true,objs:[{t:'vatte',x:140},{t:'wisp',x:200},{t:'skel',x:240},{t:'chest',x:280},{t:'troll',x:330},{t:'wisp',x:390},{t:'wolf',x:420},{t:'troll',x:480}],cmds:ALL},
   {id:'torn',bpm:116,song:3,theme:'torn',len:500,objs:[{t:'skel',x:150},{t:'wisp',x:230},{t:'chest',x:280},{t:'giant',x:400}],cmds:[...ALL,'STORMA'],storma:true},
   {id:'frost',bpm:114,song:4,theme:'frost',len:520,objs:[{t:'bat',x:160},{t:'troll',x:240},{t:'bat',x:330},{t:'bat',x:360},{t:'chest',x:400},{t:'troll',x:440}],cmds:[...ALL,'MAGI']},
   {id:'eldgrotta',bpm:116,song:3,theme:'grotta',len:560,objs:[{t:'skel',x:150},{t:'bat',x:210},{t:'troll',x:260},{t:'chest',x:300},{t:'wisp',x:350},{t:'bat',x:400},{t:'troll',x:460},{t:'skel',x:500}],cmds:[...ALL,'STORMA','MAGI'],storma:true},
@@ -1203,6 +1209,7 @@ function schedStep(n,t){
   if(E.mode==='menu'){music(M+1,s,t,2,PH[M%3]);return;}
   if(E.mode==='tutfree'){music(M+1,s,t,1,PH[M%3]);return;}
   if(E.mode==='mini'){miniStep(M,s,t);return;}
+  if(G.free){freeStep(M,s,t);return;}
   if(G.endM>=0&&M>G.endM)return;
   if(M===0){if(s%4===0)sTock(t,s===0);if(s===0)G.layerM[0]=0;music(0,s,t,0,'you');return;}
   const k=Math.floor((M-1)/3),ph=(M-1)%3;
@@ -1236,7 +1243,7 @@ const songTimeAt=perf=>audAt(perf)-E.t0-SET.lat/1000;
 /* ---------- spelets logik: hövding → du → truppen ---------- */
 function newGame(li,lvo){
   const lv=lvo||LEVELS[li],party=SAVE.party.filter(id=>SAVE.own[id]&&HSTAT[id]).slice(0,4),ps=partyStats(party);
-  return{on:false,li,lv,party,ps,gold:0,lastCmd:'',cycles:[],acts:[],evq:[],chants:[],
+  return{on:false,free:!!lv.free,li,lv,party,ps,gold:0,lastCmd:'',cycles:[],acts:[],evq:[],chants:[],
     chests:lv.objs.filter(o=>o.t==='chest').map(o=>({x:o.x,open:false,at:1e9,gold:10})),
     diff:SET.diff??1,
     foes:lv.objs.filter(o=>o.t!=='chest').map((o,i)=>{const hp=o.hp||Math.max(1,Math.round(FOES[o.t].hp*DIFF[SET.diff??1].hp));return{...FOES[o.t],hp,t:o.t,x:o.x,maxHp:hp,alive:true,dispHp:hp,deadAt:1e9,flashAt:-9,charge:null,cool:null,id:i,fly:!!FOES[o.t].fly,flyPrev:!!FOES[o.t].fly,flyAt:0,flyCnt:0,attN:0};}),
@@ -1258,6 +1265,65 @@ function resolveCycle(k,M,tc){
   if(c.klamp&&!G.over)klampBlast(M*E.bar,tc);
   if(G.over){G.endM=M+1;G.endAt=(M+2)*E.bar+.6;}
 }
+/* ---------- fritt spel: du väljer kommandot själv ----------
+   Cykel om två takter: DU trummar ett kommando ur minnet, sedan agerar TRUPPEN.
+   Fiender som tänker anfalla bestäms en takt i förväg och visar ett ! (gult = SKÖLD, rött = RETRÄTT). */
+const freeLen=()=>Math.max(...G.lv.cmds.map(c=>CMDS[c].pat.length));
+function freeStep(M,s,t){
+  if(G.endM>=0&&M>G.endM)return;
+  if(M===0){if(s%4===0)sTock(t,s===0);if(s===0){G.layerM[0]=0;freeThreat(0);}if(s===E.sb-4&&G.endM<0)beginFree(0,1);music(0,s,t,0,'you');return;}
+  const k=Math.floor((M-1)/2),ph=(M-1)%2;
+  if(s===0){
+    if(ph===1)resolveFree(k,M,t);
+    G.layerM[M]=(G.endM>=0&&M>=G.endM)?-1:layerFor();
+    if(G.layerM[M]>=0)A.mlp.frequency.setTargetAtTime(MLPF[G.layerM[M]],t,.25);
+  }
+  if(ph===1&&s===E.sb-4&&G.endM<0&&!G.over)beginFree(k+1,M+1);
+  const L=G.layerM[M];
+  if(L<0){if(s===0&&M===G.endM){if(G.over==='victory')fanfare(t);else defeatM(t);}return;}
+  music(M,s,t,L,ph===0?'you':'army');
+}
+function freeThreat(k){decide(k,2*k*E.bar);G.freeAtt=G._att||[];G._att=null;}
+function beginFree(k,M){if(G.cycles[k])return;const st0=M*E.bar,L=freeLen();
+  G.cycles[k]={k,free:true,cmd:'',callStart:st0,respStart:st0,respEnd:st0+E.bar,armyStart:st0+E.bar,extra:0,final:false,attackers:G.freeAtt||[],slots:[],box:[],tbox:Array(L).fill(null),taps:[],pat:''};G.freeAtt=null;}
+function freePress(d,st){
+  const L=freeLen(),sp=E.bar/L,dw=DF().win,wo=Math.min(WIN.o*dw,sp*.49);
+  const c=G.cycles.find(c=>c&&c.free&&!c.final&&st>=c.respStart-wo&&st<c.respEnd-sp+wo);
+  if(!c){NOTES.push({t:st,d,q:'x'});return;}
+  const j=Math.max(0,Math.min(L-1,Math.round((st-c.respStart)/sp))),err=st-(c.respStart+j*sp),a=Math.abs(err);
+  const q=a<=Math.min(WIN.p*dw,sp*.3)?'p':a<=Math.min(WIN.g*dw,sp*.4)?'g':a<=wo?'o':'x';
+  if(c.taps.some(x=>x.j===j)){c.extra++;timingFx(d,'x',err);NOTES.push({t:st,d,q:'x'});return;}
+  c.taps.push({j,d,q,err});c.tbox[j]={d,q};timingFx(d,q,err);
+  if(q!=='x'){G.errs.push(err);G.react={t:st+.26,d};NOTES.push({t:st,d,q});}else NOTES.push({t:st,d,q:'x'});
+}
+function resolveFree(k,M,tc){
+  const c=G.cycles[k];if(!c||c.final)return;const L=freeLen(),taps=c.taps.slice().sort((a,b)=>a.j-b.j);
+  const p=Array(L).fill('.');for(const x of taps)p[x.j]='BKLGTH'[x.d];const ps=p.join('');
+  const cmd=G.lv.cmds.find(nm=>CMDS[nm].pat===ps);
+  if(cmd){c.cmd=cmd;c.pat=CMDS[cmd].pat;c.slots=taps.map(x=>({d:x.d,pd:x.d,tq:x.q==='x'?'':x.q,res:x.q,pend:false,w:{o:1}}));}
+  else{const sup=G.spReady&&G.canSuper&&taps.length===4&&taps.every((x,i)=>x.d===superPat(4)[i]);c.cmd=sup?'HUGG':'MARSCH';c.unknown=!sup&&taps.length>0;c.pat=ps;
+    c.slots=taps.map(x=>({d:-1,pd:x.d,tq:x.q==='x'?'':x.q,res:'x',pend:false,w:{o:1}}));}
+  finalize(c);freeAttacks(c,tc);
+  const keep=c.attackers;c.attackers=[];applyAction(c,M*E.bar,tc);c.attackers=keep;
+  chant(c,M,tc);if(c.klamp&&!G.over)klampBlast(M*E.bar,tc);
+  if(!G.over)freeThreat(k+1);
+  if(G.over){G.endM=M+1;G.endAt=(M+2)*E.bar+.6;}
+}
+function freeAttacks(c,tc){
+  const ok=['P','G','O'].includes(c.result),B=E.beat;
+  for(const f of c.attackers){if(!f.alive||!f.charge)continue;const big=f.charge.big,hitT=f.charge.at,dm=big?DF().big+(f.enraged?1:0):f.dmg;
+    atkSnd(f,tc,B,big);
+    if(ok&&(c.cmd==='RETREAT'||(c.cmd==='SKÖLD'&&!big))){if(c.cmd==='RETREAT')ev(hitT,'dodge',{f});else{sBlock(tc+B);ev(hitT,'block',{f});}G.score+=c.cmd==='RETREAT'?80:50;}
+    else{G.hearts=Math.max(0,G.hearts-dm);sHurt(tc+B);ev(hitT,'hurt',{f,dm});}}
+}
+/* bara för testbottarna: det kommando hövdingen själv hade valt */
+function freeSuggest(){const front=G.ax+FRONT,has=c=>G.lv.cmds.includes(c),c=G.cycles[G.cycles.length-1],att=((c&&!c.final)?c.attackers:G.freeAtt)||[];
+  if(att.some(f=>f.alive&&f.charge&&f.charge.big))return 'RETREAT';
+  if(att.some(f=>f.alive&&f.charge))return 'SKÖLD';
+  if(G.foes.some(f=>f.alive&&!f.fly&&f.x-front<=30))return 'HUGG';
+  if(G.ps.ranged>0&&G.foes.some(f=>f.alive&&f.fly&&f.x-front<=RANGED))return 'HUGG';
+  if(has('VILA')&&G.hearts<G.maxHearts-1&&!G.foes.some(f=>f.alive&&f.rate&&f.x-front<=f.range+40))return 'VILA';
+  return 'MARSCH';}
 function decide(k,callStart){
   for(const f of G.foes)if(f.t==='fenrir'&&f.alive&&!f.enraged&&f.hp<=f.maxHp*.5){f.enraged=true;f.big=1;const to=Math.max(0,G.ax-30);G.acts.push({type:'RETREAT',res:'P',start:callStart,from:G.ax,to,cmd:'X'});G.ax=to;
     const hp=Math.max(1,Math.round(FOES.wolf.hp*DF().hp));for(const dx of[14,32]){G.foes.push({...FOES.wolf,hp,t:'wolf',x:f.x-dx,maxHp:hp,alive:true,dispHp:hp,deadAt:1e9,flashAt:-9,charge:null,cool:1,id:G.foes.length,fly:false,flyPrev:false,flyAt:0,flyCnt:0,attN:0,spawnAt:callStart});}
@@ -1390,7 +1456,7 @@ function press(d,perf){
   if(!G.on||G.paused||G.over)return;
   const st=songTimeAt(perf);G.lastPress={t:st,d,n:(G.lastPress?G.lastPress.n+1:0)};
   if(G.mini){miniPress(d,st);return;}
-  if(G.tutFree){G.react={t:st+.26,d};NOTES.push({t:st,d,q:'p'});if(TUT.wait==='drums'){TUT.taps++;if(TUT.taps===3){TUT.wait=null;TUT.ci=TUT.full.length;$('#tutTxt').textContent=TUT.full;setTimeout(tutNext,1500);}}return;}let best=null,be=1,bc=null;
+  if(G.tutFree){G.react={t:st+.26,d};NOTES.push({t:st,d,q:'p'});if(TUT.wait==='drums'){TUT.taps++;if(TUT.taps===3){TUT.wait=null;TUT.ci=TUT.full.length;$('#tutTxt').textContent=TUT.full;setTimeout(tutNext,1500);}}return;}if(G.free){freePress(d,st);return;}let best=null,be=1,bc=null;
   for(const c of[G.cycles[G.cycles.length-1],G.cycles[G.cycles.length-2]]){
     if(!c)continue;
     for(const s of c.slots){if(s.res&&!s.pend)continue;const e=st-s.t;if(Math.abs(e)<=s.w.o&&Math.abs(e)<Math.abs(be)){best=s;be=e;bc=c;}}
@@ -1663,6 +1729,8 @@ function drawWorld(st,dt,T,menu){
       if(f.t!=='barr'&&f.t!=='nacken'){px.globalAlpha=.3;const w=f.t==='dragon'?(fy?14:26):f.t==='giant'||f.t==='fenrir'||f.t==='trollking'?22:f.t==='troll'?12:f.t==='wolf'?14:fy?4:8;R(fx-w/2+(f.t==='dragon'?4:0),GY,w,1,'#000');px.globalAlpha=1;}
       drawFoe(f,fx,GY+fy+ly-hop,st,T,bi);
     }
+    if(G.free)for(const f of G.foes){if(!f.alive||!f.charge||st<f.charge.from||st>=f.charge.at||((st/B)%1)>.62)continue;
+      const x=Math.round(f.x-cx),y=Math.round(GY+flyY(f,st)-(FTOP[f.t]||16)-13),c=f.charge.big?'#ff4d5e':'#ffd84a';R(x-2,y-1,5,10,OUT);R(x-1,y,3,5,c);R(x-1,y+6,3,2,c);}
     for(const f of G.foes)if(f.charge&&!f.charge.big&&PROJ[f.t]&&st>=f.charge.at-B*.6&&st<f.charge.at){const q=(st-(f.charge.at-B*.6))/(B*.6),fx=lerp(f.x-8,ax+FRONT+4,q)-cx,fy=GY-12+Math.sin(q*Math.PI)*(f.t==='giant'?-22:-10);
       if(f.t==='wisp'){R(fx-2,fy-1,4,3,OUT);R(fx-1,fy-1,3,3,'#5ab8e8');R(fx,fy,1,1,'#fff');if(Math.random()<.6)PART.push({x:fx+cx+1,y:fy,vx:20,vy:-10,l:.25,c:'#8fe2ff',g:0});}
       else if(f.t==='giant'){R(fx-3,fy-3,6,5,OUT);R(fx-2,fy-2,4,3,'#8a93a6');R(fx-2,fy-2,2,1,'#b8c0cc');}
@@ -1697,7 +1765,7 @@ function drawWorld(st,dt,T,menu){
 }
 const HPOS=[];
 function drawArmy(st,ax,cx,bi,bf,T,menu){
-  const B=E.beat||.625,nb=E.bpb||4,M=Math.floor(st/(E.bar||2.5)),ph=M>=1?(M-1)%3:-1;
+  const B=E.beat||.625,nb=E.bpb||4,M=Math.floor(st/(E.bar||2.5)),ph=M>=1?(!menu&&G.free?((M-1)%2?2:1):(M-1)%3):-1;
   const a=menu?null:curAct(st),r=a?(st-a.start)/B:9,fever=!menu&&G.fever,actOn=a&&r<nb;
   const party=menu?SAVE.party:G.party,n=party.length,caster=party.indexOf('mage')>=0?party.indexOf('mage'):Math.min(2,n-1);
   let hit=false;
@@ -1705,7 +1773,7 @@ function drawArmy(st,ax,cx,bi,bf,T,menu){
   else if(M===0&&st>=0)hit=bf<.12;
   else{const c=G.cycles.find(c=>c&&st>=c.callStart&&st<c.respStart);if(c)hit=c.slots.some(s=>st>=s.ct&&st<s.ct+.12);}
   px.globalAlpha=.3;R(ax-22-cx-6,GY,14,1,'#000');px.globalAlpha=1;
-  const myHit=!menu&&G.lastPress&&st-G.lastPress.t>=0&&st-G.lastPress.t<.12,ph2=!menu&&M>=1&&!G.tutFree?(M-1)%3:-1;
+  const myHit=!menu&&G.lastPress&&st-G.lastPress.t>=0&&st-G.lastPress.t<.12,ph2=!menu&&M>=1&&!G.tutFree&&!G.free?(M-1)%3:-1;
   const spiritOn=!menu&&G.tutFree?0:!menu&&ph2===0?1:(!menu&&ph2===2?Math.max(0,1-((st/(E.bar||2.5))%1)*4):0);
   chief(ax-22-cx,GY,{hit:menu?hit&&bi%2===0:(ph2===0||M===0?false:myHit&&G.lastPress.n%2===0),hit2:menu?hit&&bi%2===1:(myHit&&G.lastPress.n%2===1),spirit:spiritOn,spiritHit:!menu&&ph2===0&&hit,lift:menuStill&&menu?0:Math.round(Math.sin(Math.PI*bf)*1.4),T:st,leg:'stand'});
   const react=!menu&&G.react&&st-G.react.t>=0&&st-G.react.t<.2?1-(st-G.react.t)/.2:0;
@@ -1821,15 +1889,22 @@ function uiUpdate(st,ax){
   const bar=E.bar,nb=E.bpb,M=Math.floor(st/bar),bInM=Math.floor(st/E.beat)-M*nb;
   if(G.tut&&!G.tutFree){const k_=Math.floor((M-1)/3),ph_=M>=1?['call','you','army'][(M-1)%3]:'pre';tutDirector(st,ph_,G.cycles[k_]);tutArrowPos(st,ax);}
   let phase='intro',cyc=null;
-  if(M>=1){cyc=G.cycles[Math.floor((M-1)/3)];phase=PH[(M-1)%3];}
+  if(M>=1){if(G.free){cyc=G.cycles[Math.floor((M-1)/2)];phase=(M-1)%2?'army':'you';}else{cyc=G.cycles[Math.floor((M-1)/3)];phase=PH[(M-1)%3];}}
   if(G.endM>=0&&M>=G.endM)phase='end';
   if(st<0)phase='pre';
     const key=phase+(cyc?cyc.k:'');
   if(key!==UI.key){
     UI.key=key;const who=$('#who');who.className='';
     $('#gCall').classList.toggle('act',phase==='call'||phase==='intro');$('#gResp').classList.toggle('act',phase==='you');
-    if(phase==='pre'||phase==='intro'){setTxt(who,T('who_count'));setTxt($('#cmdName'),Array.from({length:nb},(_,i)=>i+1).join(' · '));hintTxt(G.newDrum!==undefined?T('hint_newdrum',{d:T('d'+G.newDrum),k:DKEY[G.newDrum]}):nb===3?T('hint_polska'):nb===6?T('hint_halling'):G.li===0?T('hint_count1'):T('hint_count'));}
+    if(phase==='pre'||phase==='intro'){setTxt(who,T('who_count'));setTxt($('#cmdName'),Array.from({length:nb},(_,i)=>i+1).join(' · '));hintTxt(G.free?T('hint_free0'):G.newDrum!==undefined?T('hint_newdrum',{d:T('d'+G.newDrum),k:DKEY[G.newDrum]}):nb===3?T('hint_polska'):nb===6?T('hint_halling'):G.li===0?T('hint_count1'):T('hint_count'));}
     else if(phase==='end'){setTxt(who,G.over==='victory'?T('who_win'):T('who_lose'));setTxt($('#cmdName'),'');hintTxt('');}
+    else if(cyc&&G.free){
+      if(phase==='you'){setTxt(who,T('who_you'));who.className='you';setTxt($('#cmdName'),'');
+        if(cyc.attackers.some(f=>f.alive&&f.charge)&&(G.attHint||0)<3){G.attHint=(G.attHint||0)+1;hintTxt(T('hint_free_att',{s:CN('SKÖLD'),r:CN('RETREAT')}));}else hintTxt(cyc.k<3?T('hint_free'):'');}
+      else{setTxt(who,T('who_army'));const ok=['P','G','O'].includes(cyc.result);
+        setTxt($('#cmdName'),ok?'· '+CN(cyc.cmd):cyc.unknown?'· '+T('free_unk'):cyc.result==='fail'?'· '+CN(cyc.cmd):'');
+        hintTxt(ok?CHL()[cyc.cmd].map(w=>w[0]).join(' · '):cyc.unknown||cyc.result==='silent'?T('hint_free_fail'):cyc.result==='fail'?T('hint_free_time'):'');}
+    }
     else if(cyc){
       const nm=cyc.cmd,def=CMDS[nm];setTxt($('#cmdName'),'· '+CN(nm));
       if(phase==='call'){setTxt(who,T('who_call'));hintTxt(cyc.isNew&&G.li>0?T('hint_new',{n:CN(nm),d:T('e_'+nm)}):G.li===0&&cyc.k<2?T('hint_listen'):nm==='SKÖLD'?T('hint_shield'):nm==='RETREAT'?T('hint_big'):nm==='VILA'?T('hint_rest'):'');}
@@ -1837,14 +1912,15 @@ function uiUpdate(st,ax){
       else{setTxt(who,T('who_army'));const ok=['P','G','O'].includes(cyc.result);hintTxt(G.li===0&&cyc.k<2?T('hint_breathe'):ok?CHL()[nm].map(w=>w[0]).join(' · '):'');}
     }
   }
-  if(G.spReady&&G.canSuper&&cyc&&(phase==='you'||phase==='call'))hintTxt(T('sp_hint',{p:superPat(cyc.slots.length).map(d=>T('d'+d)).join(' ')}));
-  const Lb=(phase==='pre'||phase==='intro'||!cyc||phase==='end')?nb:cyc.pat.length,gk=Lb===8?'g8':Lb===6?'g6':Lb===3?'three':'';
+  if(G.spReady&&G.canSuper&&cyc&&(phase==='you'||phase==='call'))hintTxt(T('sp_hint',{p:superPat(G.free?4:cyc.slots.length).map(d=>T('d'+d)).join(' ')}));
+  const Lb=(phase==='pre'||phase==='intro'||!cyc||phase==='end')?nb:G.free?freeLen():cyc.pat.length,gk=Lb===8?'g8':Lb===6?'g6':Lb===3?'three':'';
   if(UI.grp!==gk){UI.grp=gk;for(const g of[$('#gCall'),$('#gResp')]){g.classList.remove('g8','g6','three');if(gk)g.classList.add(gk);}}
   const pos=Math.floor((st/bar-M)*Lb);
   for(let i=0;i<8;i++){
     if(i>=Lb){setSlot(callEls[i],'off',0,'');setSlot(respEls[i],'off',0,'');continue;}
-    if(phase==='pre'||phase==='intro'){setSlot(callEls[i],(phase==='intro'&&i<=bInM?'nlit':'')+(phase==='intro'&&i===bInM?' now':''),0,String(i+1));setSlot(respEls[i],'',0,'');continue;}
+    if(phase==='pre'||phase==='intro'){const ce=G.free?respEls:callEls,oe=G.free?callEls:respEls;setSlot(ce[i],(phase==='intro'&&i<=bInM?'nlit':'')+(phase==='intro'&&i===bInM?' now':''),0,String(i+1));setSlot(oe[i],'',0,'');continue;}
     if(phase==='end'||!cyc){setSlot(callEls[i],'',0,'');setSlot(respEls[i],'',0,'');continue;}
+    if(G.free){const tp=cyc.tbox[i],nw=phase==='you'&&i===pos?' now':'';setSlot(callEls[i],'',0,'');setSlot(respEls[i],tp?tp.q+nw:'rest'+nw,tp?tp.d:0,'');continue;}
     const s=cyc.box[i];
     if(!s){setSlot(callEls[i],'rest'+(phase==='call'&&i===pos?' now':''),0,'');setSlot(respEls[i],'rest'+(phase==='you'&&i===pos?' now':''),0,'');continue;}
     setSlot(callEls[i],(st>=s.ct?'lit':'pre')+(phase==='call'&&i===pos?' now':''),s.d,'');
@@ -2301,7 +2377,7 @@ function startMini(type,opt){
   G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
   const hearts=cfg.endless?3:mg.hearts?mg.hearts+(G.diff===0?1:0):0;if(hearts){G.hearts=G.maxHearts=G.dispHearts=hearts;}
   theme=lv.theme;PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.grp=null;camX=0;
-  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');
+  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm','free');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');
   $('#gName').textContent=(G.mini.node!=null?nodeName(G.mini.node):T('m_'+type)+(v===2?' II':''))+(cfg.endless?' ∞':'');heartsUI(false);
   const ds=new Set(mg.drumsFor?mg.drumsFor(cfg):mg.drums);$$('.drum').forEach((b,i)=>b.hidden=!ds.has(i));const dr=$('.drums');dr.classList.remove('four','n2','n3','n4','n5','n6');dr.classList.add('n'+ds.size);if(ds.size===4)dr.classList.add('four');
   $('#gGold').textContent='0';bubEl.hidden=true;for(const c of chEls)c.className='chant';
@@ -2578,7 +2654,7 @@ const drumsOf=lv=>{const st=new Set();for(const c of lv.cmds)for(const ch of CMD
 const DKEY=['A','S','D','F','G','H'];
 function startLevel(li,tut){
   audioInit();if(!ctx)return;$('#nodeCard').hidden=true;$('#sagaIntro').hidden=true;
-  if(!tut){SET.li=li;saveSet();}G=newGame(li,tut?TUT_LV:null);G.on=true;$('#game').classList.remove('mini','nohearts','hallm','tutm');if(tut){G.tut=true;G.tutFree=tut==='free';}theme=G.lv.theme;
+  if(!tut){SET.li=li;saveSet();}G=newGame(li,tut?TUT_LV:null);G.on=true;$('#game').classList.remove('mini','nohearts','hallm','tutm');$('#game').classList.toggle('free',!!G.free);if(tut){G.tut=true;G.tutFree=tut==='free';}theme=G.lv.theme;
   PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.chant=['','','',''];camX=-200;
   show(null);$('#game').hidden=false;$('#gName').textContent=(li+1)+'. '+LN(li);heartsUI(false);
   const ds=drumsOf(G.lv),prev=li>0?drumsOf(LEVELS[li-1]):new Set([0,1,2]);$$('.drum').forEach((b,i)=>b.hidden=!ds.has(i));const dr=$('.drums');dr.classList.remove('four','n2','n3','n4','n5','n6');dr.classList.add('n'+ds.size);if(ds.size===4)dr.classList.add('four');
@@ -2990,7 +3066,7 @@ function gallery(){
   }finally{px=keep;SAVE.own=keepOwn;}
   return {url:c.toDataURL(),labels:L};
 }
-window.__klamp={A,ctx:()=>ctx,TUT:()=>TUT,startMini,startNode,SAGA,nodeOpen,nodeDone,curNode,MINI,MVAR,REC:()=>REC,gallery,LEVELS,CMDS,SONGS,E,SET,SAVE,saveGame,partyStats,go,G:()=>G,press,songTimeAt,audAt,startLevel,
+window.__klamp={A,freeSuggest,ctx:()=>ctx,TUT:()=>TUT,startMini,startNode,SAGA,nodeOpen,nodeDone,curNode,MINI,MVAR,REC:()=>REC,gallery,LEVELS,CMDS,SONGS,E,SET,SAVE,saveGame,partyStats,go,G:()=>G,press,songTimeAt,audAt,startLevel,
   offline:async(sec,fn)=>{const keep=ctx,keepA={...A};ctx=new OfflineAudioContext(2,44100*sec,44100);buildGraph();A.fade.gain.value=1;fn({ctx,A,E,SET,sBoom,sKlapp,sKling,sGong,sSing,music,musicChip,musicOrk,drum});const buf=await ctx.startRendering();ctx=keep;Object.assign(A,keepA);return buf;}};
 }
 </script>
