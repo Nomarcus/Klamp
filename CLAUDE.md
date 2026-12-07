@@ -33,7 +33,7 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 | fritt spel | Banor med `free:true` i `LEVELS` (just nu `fri1`, "Den tysta trumman"). Där trummar hövdingen inte: cykeln är två takter, du och sedan truppen. Du väljer kommandot ur minnet. `freeStep`, `beginFree`, `freePress`, `resolveFree`, `freeAttacks`. Anfallen bestäms en takt i förväg med `decide()` och visas som ett **!** över fienden: gult betyder SKÖLD, rött betyder RETRÄTT. `freeSuggest()` är bara till för testbotten (`__fbot`) |
 | pixelvärlden | Sprites och ritning med `hero()` och mer |
 | minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning). Efter en vunnen omgång kan man fortsätta i endless med samma trummor: `startMini(typ, {v:'e', cont:1, from})` |
-| minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten. Mjödhallen har fyra låtar i `HALL_SONGS`, och valet sparas i `SET.hallSong` |
+| minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten. Mjödhallen har fyra låtar i `HALL_SONGS`, och valet sparas i `SET.hallSong`. Hallen visar PERFEKT/BRA/MISS för varje not och har en stämning i fem nivåer (`hyp`, `levelUp`, FEST! till EPISKT!). Den växer med träffar och med hur långt man kommit, och styr ljus, publik, gubbarnas glädje och musikens lager |
 | äventyrskartan v2 | `drawMap`, `mapFrame`: dimma, landmärken, truppen som går |
 | byn, inställningar, kalibrering, start | Resten av gränssnittet |
 
