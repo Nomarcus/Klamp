@@ -47,6 +47,8 @@ Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsn
 - **Rör du musiken:** spela in med `tests/record_audio.py` och mät med `tests/beat_analysis.py`. Pulsen (`ac_beat`) ska ligga på ungefär 0,6 eller mer.
 - **Titta på resultatet:** ta skärmdumpar i mobilformat (390×844). Marcus spelar mest på mobil.
 - Testkroken `window.__klamp` exponerar intern state för bottarna. Ta inte bort den.
+- **Inga externa resurser:** spelet ska fungera offline som app, så lägg inte till typsnitt, bilder eller skript från nätet. Bädda in dem i filen i stället.
+- **App-kopplingar:** `capPlug('Haptics' | 'Preferences')` används bara i appen (Capacitor), och all sparning går via `store`. Se `APP.md` och kör `python3 tests/app_check.py` efter ändringar i sparning, ljudstart eller vibration.
 
 ## Historik i korthet
 
@@ -59,3 +61,7 @@ v13–v27 byggdes i Claude-chatten och publicerades som claude.ai-artefakt. Det 
 - en egen groove för varje minispel
 
 Från och med nu är det här repot källan.
+
+## Publicering
+
+Spelet ligger live på **https://nomarcus.github.io/Klamp/** via GitHub Pages, som byggs från `main`. Allt som hamnar i `main` går alltså ut till spelarna direkt. Testa därför innan du mergar.
