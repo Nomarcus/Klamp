@@ -479,6 +479,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
     <p class="tip" id="rTip"></p>
     <button class="btn sm" id="rFix" hidden></button>
     <div class="acts"><button class="btn" id="rLevels" data-tx="b_levels">Levels</button><button class="btn pri" id="rAgain" data-tx="b_again">Again</button><button class="btn" id="rNext" data-tx="b_next">Next</button></div>
+    <button class="btn pri" id="rEndless" style="margin-top:10px;width:100%" hidden>∞ <span data-tx="m_cont">Keep playing</span></button>
     <button class="btn sm" id="rSkip" style="margin-top:10px;width:100%" data-tx="m_skip" hidden>Skip</button>
     <button class="btn sm" id="rVillage" style="margin-top:12px;width:100%"><svg width="20" height="20" viewBox="0 0 10 10" aria-hidden="true"><use href="#iHouse"/></svg><span data-tx="b_village">Village</span></button>
   </div>
@@ -658,7 +659,7 @@ Object.assign(TX.en,{m_run:'The Escape',m_run_s:'Jump, duck and slash in time',m
  m_ship_s:'Row in time · race the rival ship',m_smith_s:'Copy the smith\'s anvil melody',m_hall_s:'Note highway · dance all night',m_duel_s:'Battle the Troll King\'s drummer',m_eagle_s:'Fly through rings on the beat',
  m_ship_w:'ROW!',m_ship_h:'Row on every BOOM – keep the beat to build speed!',m_ship_h2:'A rock! Hit CLANG right as it reaches the bow to swerve.',m_ship_h3:'SPRINT! BOOM and CLAP – row with everything you\'ve got!',
  m_smith_w1:'THE SMITH',m_smith_w2:'YOUR TURN!',m_smith_h1:'Listen – every drum rings its own note on the anvil.',m_smith_h2:'Hammer the same melody back!',m_smith_n:'{n} strikes',m_smith_up:'The smith forged a better weapon: {h}!',
- m_hall_w:'DANCE!',m_song:'Song',hs0:'The Drinking Song',hs1:"Shieldmaiden's Reel",hs2:'Northern Lights',hs3:'Victory Anthem',m_hall_h:'Hit each note as it reaches the line.',
+ m_hall_w:'DANCE!',m_cont:'Keep playing',m_endrun:'End run',m_song:'Song',hs0:'The Drinking Song',hs1:"Shieldmaiden's Reel",hs2:'Northern Lights',hs3:'Victory Anthem',m_hall_h:'Hit each note as it reaches the line.',
  m_duel_w0:'TROLL DRUMMER',m_duel_w1:'COPY IT!',m_duel_w2:'YOUR BEAT!',m_duel_w3:'CAN HE COPY?',m_duel_h0:'Listen to his beat…',m_duel_h1:'Play it back exactly.',m_duel_h2:'Make up a beat! Off-beats and many drums trip him up.',m_duel_h3:'Every mistake he makes pushes the meter your way.',
  m_eagle_w:'FLY!',m_eagle_h:'BOOM = up · CLAP = glide · GONG = down. Fly through the rings!',
  m_dist:'Distance',m_rival:'Rival',m_crash:'Crashes',m_notes:'Strikes forged',m_acc:'Accuracy',m_meter:'Meter',m_rmiss:'Troll mistakes',m_rings:'Rings',m_round:'Round {n}/5',m_boring:'BORING!'});
@@ -667,7 +668,7 @@ Object.assign(TX.sv,{m_run:'Flykten',m_run_s:'Hoppa, ducka och hugg i takt',m_ru
  m_ship_s:'Ro i takt · kappro mot rivalen',m_smith_s:'Härma smedens melodi på städet',m_hall_s:'Notmotorväg · dansa hela natten',m_duel_s:'Mot Trollkungens trummis',m_eagle_s:'Flyg genom ringar i takt',
  m_ship_w:'RO!',m_ship_h:'Ro på varje BOOM – håll takten så ökar farten!',m_ship_h2:'Sten! Slå KLING precis när den når fören så svänger ni.',m_ship_h3:'SPURT! BOOM och KLAPP – ro för allt ni har!',
  m_smith_w1:'SMEDEN',m_smith_w2:'DIN TUR!',m_smith_h1:'Lyssna – varje trumma har sin egen klang på städet.',m_smith_h2:'Smid samma melodi tillbaka!',m_smith_n:'{n} slag',m_smith_up:'Smeden smidde ett bättre vapen: {h}!',
- m_hall_w:'DANSA!',m_song:'Låt',hs0:'Dryckesvisan',hs1:'Sköldmöns dans',hs2:'Norrsken',hs3:'Segerhymnen',m_hall_h:'Slå varje not när den når linjen.',
+ m_hall_w:'DANSA!',m_cont:'Fortsätt spela',m_endrun:'Avsluta omgången',m_song:'Låt',hs0:'Dryckesvisan',hs1:'Sköldmöns dans',hs2:'Norrsken',hs3:'Segerhymnen',m_hall_h:'Slå varje not när den når linjen.',
  m_duel_w0:'TROLLTRUMMISEN',m_duel_w1:'HÄRMA!',m_duel_w2:'DIN TAKT!',m_duel_w3:'KLARAR HAN DET?',m_duel_h0:'Lyssna på hans takt…',m_duel_h1:'Spela exakt samma sak.',m_duel_h2:'Hitta på en takt! Mellanslag och många trummor får honom att snubbla.',m_duel_h3:'Varje miss han gör flyttar mätaren mot dig.',
  m_eagle_w:'FLYG!',m_eagle_h:'BOOM = upp · KLAPP = glid · GONG = ner. Flyg genom ringarna!',
  m_dist:'Sträcka',m_rival:'Rivalen',m_crash:'Krockar',m_notes:'Smidda slag',m_acc:'Träffsäkerhet',m_meter:'Mätare',m_rmiss:'Trollets missar',m_rings:'Ringar',m_round:'Rond {n}/5',m_boring:'TRÅKIGT!'});
@@ -1916,7 +1917,7 @@ function miniEnd(win,st){const m=G.mini;if(G.over)return;G.over=win?'victory':'d
 function miniStep(M,s,t){
   const m=G.mini;if(!m)return;
   if(G.over||m.stageReq)return;const mg=MINI[m.type],st=(M*E.sb+s)*E.step;
-  if(M<0){if(s===0&&m.node==null)m.fx.push({t:st,fn:()=>banner(T('m_ready'),'cP')});if(mg.music)mg.music(M,s,t,0);else music(0,s,t,0,'you');return;}
+  if(M<0){if(s===0&&(m.node==null||m.opt.cont))m.fx.push({t:st,fn:()=>banner(T('m_ready'),'cP')});if(mg.music)mg.music(M,s,t,0);else music(0,s,t,0,'you');return;}
   if(M===0){if(s===0){if(mg.pre)mg.pre(t);if(mg.peek)mg.peek(1);}
     if(s%4===0){sTock(t,s===0);const b=s/4,lb=b===0?(m.stage>1?'':T('m_rdy')):String(E.bpb-b);m.fx.push({t:st,fn:()=>{if(b===0)lvIntro(null);if(lb)banner(lb,'cP');}});}
     if(mg.music)mg.music(M,s,t,0);else music(0,s,t,0,'you');return;}
@@ -2293,6 +2294,8 @@ Object.assign(MINI.eagle,{
 
 function startMini(type,opt){
   opt=opt||{v:1};audioInit();if(!ctx)return;const v=opt.v||1,cfg=mcfg(type,v),mg=MINI[type];
+  /* fortsättning i endless efter en vunnen omgång: behåll samma trummor som i omgången */
+  if(opt.cont&&opt.from&&MVAR[type][opt.from])for(const k of['lanes','drums'])if(MVAR[type][opt.from][k]!==undefined)cfg[k]=MVAR[type][opt.from][k];
   const id=cfg.endless?'me_'+type:opt.node!=null?SAGA[opt.node].id:'mf_'+type+v;
   const lv={id,bpm:cfg.bpm,song:MSONG[type],theme:MTHEME[type],len:9e9,objs:[],cmds:[]};
   G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
@@ -2304,7 +2307,7 @@ function startMini(type,opt){
   $('#gGold').textContent='0';bubEl.hidden=true;for(const c of chEls)c.className='chant';
   layout();clockOff=null;engStart(G.lv,'mini',1);wake();
   for(const g of[$('#gCall'),$('#gResp')])g.style.visibility=mg.noBoxes?'hidden':'';
-  $('#tut').hidden=true;$('#tutArrow').hidden=true;if(document.activeElement)document.activeElement.blur();lvIntro(G.mini.node);
+  $('#tut').hidden=true;$('#tutArrow').hidden=true;if(document.activeElement)document.activeElement.blur();lvIntro(opt.cont?null:G.mini.node);
 }
 function miniStage(){const m=G.mini;m.stage++;m.stageReq=0;m.cfg.bpm=Math.min(150,m.cfg.bpm+(m.cfg.step||5));G.lv=Object.assign({},G.lv,{bpm:m.cfg.bpm});m.slots=[];m.fx=[];m.cur=m.nxt=null;
   const mg=MINI[m.type];if(mg.stageReset)mg.stageReset(m);banner(T('m_tempo',{n:m.cfg.bpm}),'cP');if(ctx){sChipCrash(ctx.currentTime,.2);sHorn2(ctx.currentTime,.6,A.sfx);}clockOff=null;engStart(G.lv,'mini');}
@@ -2327,10 +2330,10 @@ function showMiniRes(){
   $('#rGold').innerHTML='<svg viewBox="0 0 8 8"><use href="#iC"/></svg>'+T('r_gold',{n:gold});
   {const cu=cheapestUp(),ru=$('#rUp');ru.hidden=false;ru.textContent=SAVE.gold>=cu?T('tip_up',{g:SAVE.gold}):T('tip_save',{c:cu,n:cu-SAVE.gold});}
   const nx=$('#rNext'),rs=$('#rSkip');
-  if(m.node!=null){const n=m.node,ok=nodeDone(n);nx.hidden=!ok;nx.disabled=!ok;nx.textContent=n>=SAGA.length-1?T('b_epilogue'):T('b_next');if(ok&&n<SAGA.length-1)extra=(extra?extra+' ':'')+T('m_next',{n:nodeName(n+1)});rs.hidden=ok||(REC[id].fails||0)<2;}
+  if(m.node!=null){const n=m.node,ok=nodeDone(n);nx.hidden=!ok;nx.disabled=!ok;nx.textContent=n>=SAGA.length-1?T('b_epilogue'):T('b_next');if(ok&&n<SAGA.length-1)extra=(extra?extra+' · ':'')+T('m_next',{n:nodeName(n+1)});rs.hidden=ok||(REC[id].fails||0)<2;}
   else{nx.hidden=true;rs.hidden=true;}
-  $('#rTip').textContent=extra;$('#rFix').hidden=true;goldUI();
-  show('sRes');$('#rAgain').focus();setTimeout(()=>menuMusic(),700);
+  $('#rTip').textContent=extra;$('#rFix').hidden=true;goldUI();$('#rEndless').hidden=!(win&&!c.endless);
+  show('sRes');(win&&!c.endless?$('#rEndless'):$('#rAgain')).focus();setTimeout(()=>menuMusic(),700);
 }
 
 /* ---------- tre nya minispel: Flykten, Sköldmuren, Isfisket ---------- */
@@ -2586,7 +2589,7 @@ function startLevel(li,tut){
 function pauseGame(){
   if(!G.on||G.paused||G.over)return;
   G.paused=true;G.cd=0;G.pst=songTimeAt(performance.now());if(ctx)ctx.suspend().catch(()=>{});
-  $('#pName').textContent=G.mini?T('m_'+G.mini.type):(G.li+1)+'. '+LN(G.li);renderLang($('#lang2'),G.lv.cmds,true);show('sPause');$('#bResume').focus();
+  $('#pName').textContent=G.mini?T('m_'+G.mini.type):(G.li+1)+'. '+LN(G.li);$('#bQuit').textContent=G.mini&&G.mini.cfg.endless?T('m_endrun'):T('b_quit');renderLang($('#lang2'),G.lv.cmds,true);show('sPause');$('#bResume').focus();
 }
 function resumeGame(){
   if(!G.paused||G.cd)return;show(null);G.cd=performance.now();banner('3','cP');
@@ -2665,12 +2668,13 @@ function showRes(){
   $('#rGold').innerHTML='<svg viewBox="0 0 8 8"><use href="#iC"/></svg>'+T('r_gold',{n:gold});
   {const cu=cheapestUp(),ru=$('#rUp');ru.hidden=false;ru.textContent=SAVE.gold>=cu?T('tip_up',{g:SAVE.gold}):!vic?T('tip_def'):T('tip_save',{c:cu,n:cu-SAVE.gold});goldUI();}
   $('#rNext').hidden=false;$('#rSkip').hidden=true;$('#rNext').disabled=(G.li>=LEVELS.length-1&&!vic)||(nextN>=0&&!nodeOpen(nextN));$('#rNext').textContent=G.li>=LEVELS.length-1?T('b_epilogue'):T('b_next');
-  show('sRes');$('#rAgain').focus();
+  $('#rEndless').hidden=true;show('sRes');$('#rAgain').focus();
   setTimeout(()=>menuMusic(),700);
 }
 $('#rFix').addEventListener('click',e=>{SET.lat=+e.currentTarget.dataset.v;saveSet();e.currentTarget.textContent=T('fixed');e.currentTarget.disabled=true;});
 $('#rAgain').addEventListener('click',()=>G.mini?startMini(G.mini.type,G.mini.opt):startLevel(G.li));
 $('#rLevels').addEventListener('click',()=>go('sLevels'));
+$('#rEndless').addEventListener('click',()=>{const m=G.mini;if(!m)return;sBlip();startMini(m.type,{v:'e',node:m.node,cont:1,from:m.v});});
 $('#rVillage').addEventListener('click',()=>{sBlip();go('sVillage');});
 $('#rNext').addEventListener('click',()=>{const n=G.mini?G.mini.node:nodeOfLevel(G.li);if(n==null||n<0)return;if(n>=SAGA.length-1){sBlip();go('sEnd');return;}startNode(n+1);});
 $('#rSkip').addEventListener('click',()=>{const m=G.mini;if(!m||m.node==null)return;const id=SAGA[m.node].id;REC[id]=Object.assign(REC[id]||{},{skip:true});store.set('klamp3.rec',REC);sBlip();if(m.node>=SAGA.length-1){go('sEnd');return;}startNode(m.node+1);});
@@ -2680,8 +2684,8 @@ $('#ncPlay').addEventListener('click',()=>{if(NODE<0||!nodeOpen(NODE))return;con
 $('#siGo').addEventListener('click',()=>{SET.sagaSeen=true;saveSet();sBlip();$('#sagaIntro').hidden=true;});
 $('#bPause').addEventListener('click',()=>pauseGame());
 $('#bResume').addEventListener('click',()=>resumeGame());
-$('#bRestart').addEventListener('click',()=>{if(ctx)ctx.resume().catch(()=>{});startLevel(G.li);});
-$('#bQuit').addEventListener('click',()=>{leaveGame();engStop(true);go('sLevels');});
+$('#bRestart').addEventListener('click',()=>{if(ctx)ctx.resume().catch(()=>{});if(G.mini)startMini(G.mini.type,G.mini.opt);else startLevel(G.li);});
+$('#bQuit').addEventListener('click',()=>{if(G.mini&&G.mini.cfg.endless&&!G.over){if(ctx)ctx.resume().catch(()=>{});G.paused=false;G.over='defeat';showMiniRes();return;}leaveGame();engStop(true);go('sLevels');});
 
 /* ---------- input ---------- */
 const KEYMAP={KeyA:0,KeyJ:0,ArrowLeft:0,KeyS:1,KeyK:1,ArrowDown:1,KeyD:2,KeyL:2,ArrowRight:2,KeyF:3,Semicolon:3,ArrowUp:3,KeyG:4,KeyH:5,Digit1:0,Digit2:1,Digit3:2,Digit4:3,Digit5:4,Digit6:5};

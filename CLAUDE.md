@@ -31,7 +31,7 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 | klocka | Motorn `E`: `t0`, `step`, `beat`, `bar`, `sb` (steg per takt), `bpb`; `engStart`, `schedStep` |
 | spelets logik | Hövding → du → truppen, `press()`, cykler och slots, kombo, berserk, KLAMP-blast, superkraft |
 | pixelvärlden | Sprites och ritning med `hero()` och mer |
-| minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning) |
+| minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning). Efter en vunnen omgång kan man fortsätta i endless med samma trummor: `startMini(typ, {v:'e', cont:1, from})` |
 | minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten. Mjödhallen har fyra låtar i `HALL_SONGS`, och valet sparas i `SET.hallSong` |
 | äventyrskartan v2 | `drawMap`, `mapFrame`: dimma, landmärken, truppen som går |
 | byn, inställningar, kalibrering, start | Resten av gränssnittet |
