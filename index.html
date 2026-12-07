@@ -222,6 +222,9 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .nct b{display:block;font-size:20px;line-height:1.1}
 .nct span{display:block;font-size:13px;color:#6a5a4a;font-weight:500}
 .ncard p{margin:10px 0 8px;font-size:15px;font-weight:500;line-height:1.35}
+.hsongs{grid-column:1/-1;display:grid;gap:6px;margin-top:2px}.hsongs small{font:700 13px/1 "Pixelify Sans",monospace;letter-spacing:.06em;opacity:.8}
+.hsongs .seg2 button{min-height:40px;font-size:15px;padding:0 6px;line-height:1.1}
+.ncard .hsongs{margin:0 0 10px}.ncard .hsongs .seg2 button{background:#e8dcc4;color:#1b1024;border-color:#1b1024}.ncard .hsongs .seg2 button[aria-pressed=true]{background:#ffcc4d}
 .ncb{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ncb span{font-size:13px;color:#6a5a4a}
 .ncard .btn.ic.sm{width:40px;min-height:40px;background:#e8dcc4;color:#1b1024;border-color:#1b1024}
@@ -462,7 +465,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
     <div class="lang" id="lang2"></div>
   </div>
 </section>
-<div id="nodeCard" class="ncard" hidden><div class="nci"><canvas id="ncFace" width="16" height="16"></canvas><div class="nct"><small id="ncCh"></small><b id="ncName"></b><span id="ncSub"></span></div><button class="btn ic sm" id="ncX" aria-label="Close">✕</button></div><p id="ncStory"></p><div class="ncb"><span id="ncRec"></span><button class="btn pri" id="ncPlay">Play</button></div></div>
+<div id="nodeCard" class="ncard" hidden><div class="nci"><canvas id="ncFace" width="16" height="16"></canvas><div class="nct"><small id="ncCh"></small><b id="ncName"></b><span id="ncSub"></span></div><button class="btn ic sm" id="ncX" aria-label="Close">✕</button></div><p id="ncStory"></p><div id="ncSongs"></div><div class="ncb"><span id="ncRec"></span><button class="btn pri" id="ncPlay">Play</button></div></div>
 <div id="sagaIntro" class="ncard intro" hidden><div class="nci"><canvas id="siFace" width="16" height="16"></canvas><div class="nct"><small data-tx="chief_name"></small><b data-tx="ch_0">Midgard</b></div></div><p data-tx="saga_intro"></p><div class="ncb"><span></span><button class="btn pri" id="siGo" data-tx="b_onward">Onward!</button></div></div>
 <section id="sRes" class="scr dim" hidden>
   <div class="panel res">
@@ -650,28 +653,28 @@ Object.assign(TX.sv,{chief_name:'Hövding Ragnvald',
  p8:'Ingen fara – följ rutorna och slå när de blinkar.',p9:'En vätte! Hugg den: KLING KLING KLAPP BOOM!',p10:'Ha! Vilket hugg!',p11:'STRIDSYRA! Håll takten så blir de ännu starkare!',
  p12:'Du är född till trummis. Nu börjar sagan!',b_tut:'Prolog',tut_name:'Prolog'});
 Object.assign(TX.en,{bn_enrage:'FENRIR RAGES!'});Object.assign(TX.sv,{bn_enrage:'FENRIR RASAR!'});
-Object.assign(TX.en,{m_run:'The Escape',m_run_s:'Jump, duck and slash in time',m_run_w:'RUN!',m_run_h:'BOOM = jump logs · CLAP = duck birds · CLANG = slash bushes',m_run_he:'Every crash costs a life. How far can you run?',m_shield:'The Shield Wall',m_shield_s:'Hear the volley – block in the same rhythm',m_shield_w1:'VOLLEY!',m_shield_w2:'SHIELDS!',m_shield_h1:'Listen: arrows = CLAP, spears = BOOM',m_shield_h1f:'Listen: arrows = CLAP, spears = BOOM, fire arrows = CLANG',m_shield_h2:'Block in the same rhythm!',m_shield_he:'Every arrow that hits costs a life.',m_fish:'Ice Fishing',m_fish_s:'Nibble, nibble – STRIKE on the third',m_fish_w:'FISH!',m_fish_h:'Two nibbles in time – strike that hole on the third beat!',m_fish_he:'Every fish that escapes costs a life.',m_ok:'Cleared',m_blk:'Blocked',m_fishc:'Fish',u_run:'obstacles',u_shield:'blocks',u_fish:'fish',nm_n_run1:'Escape through Troll Forest',nms_n_run1:'The trolls are after you – run in time',st_n_run1:'The trolls woke up! Run – jump, duck and slash your way through in time!',nm_n_shield1:"The Giant's Archers",nms_n_shield1:'A shield wall against the arrow rain',st_n_shield1:"The giant's archers fire volleys. Listen to the rhythm and keep your shields up!",nm_n_fish1:'Ice Fishing on Frost Lake',nms_n_fish1:'The troop needs food',st_n_fish1:'The troop is hungry. Nibble, nibble – strike on the third beat!',nm_n_shield2:'The Dwarf Gate',nms_n_shield2:'Arrows, spears and fire arrows',st_n_shield2:"The Mountain King's warriors storm the gate. Now fire arrows come too – block them with CLANG!",nm_n_run2:'Escape the Volcano',nms_n_run2:'Lava everywhere – run!',st_n_run2:'The lindworm fell, but the volcano wakes! Run for your lives!',nm_n_fish2:"Mimir's Well",nms_n_fish2:'Fish wisdom from the well',st_n_fish2:"Wisdom can be fished from Mimir's well. Three holes, quick beats – stay sharp!",tm_p:'PERFECT',tm_e:'EARLY',tm_l:'LATE',tm_x:'WRONG',who_soon:'NEXT: YOU!',m_ready:'GET READY!',m_rdy:'READY',m_go:'GO!',sp_ready:'KLAMP READY!',sp_banner:'SUPER POWER READY!',sp_hint:'⚡ SUPER POWER: play {p} instead!',how10h:'9. Super power',how10p:'In Berserk the meter charges your super power. When it says KLAMP READY, play BOOM CLANG BOOM CLANG on your turn instead of copying the chief. The troop unleashes the KLAMP blast: every ordinary enemy on screen falls, bosses take a heavy hit, you get a heart back and extra gold.',bn_klamp:'KLAMP!!!',kl_meter:'KLAMP BLAST',r_klamp:'KLAMP blasts ×{n}! ',s_crt:'TV lines',m_new:'New mini-game unlocked: {n}!',m_mini:'Mini-game',m_lock:'Beat level {n} to unlock',
+Object.assign(TX.en,{m_run:'The Escape',m_run_s:'Jump, duck and slash in time',m_run_w:'RUN!',m_run_h:'BOOM = jump logs · CLAP = duck birds · CLANG = slash bushes',m_run_he:'Every crash costs a life. How far can you run?',m_shield:'The Shield Wall',m_shield_s:'Hear the volley – block in the same rhythm',m_shield_w1:'VOLLEY!',m_shield_w2:'SHIELDS!',m_shield_h1:'Listen: arrows = CLAP, spears = BOOM',m_shield_h1f:'Listen: arrows = CLAP, spears = BOOM, fire arrows = CLANG',m_shield_h2:'Block in the same rhythm!',m_shield_he:'Every arrow that hits costs a life.',m_fish:'Ice Fishing',m_fish_s:'Watch the fish nibble – then strike the same beat',m_fish_w:'STRIKE!',m_fish_w1:'NIBBLES…',m_fish_h:'Strike the same holes, in the same beat!',m_fish_h1:'Watch – left hole = BOOM, middle = CLAP, right = CLANG.',m_fish_he:'Every fish that escapes costs a life.',m_ok:'Cleared',m_blk:'Blocked',m_fishc:'Fish',u_run:'obstacles',u_shield:'blocks',u_fish:'fish',nm_n_run1:'Escape through Troll Forest',nms_n_run1:'The trolls are after you – run in time',st_n_run1:'The trolls have caught our scent, and we are too few to fight them here. Run! Jump, duck and slash in time – one missed beat and they catch up.',nm_n_shield1:"The Giant's Archers",nms_n_shield1:'A shield wall against the arrow rain',st_n_shield1:'The giant\'s archers fire volley after volley from the walls. Listen to how the arrows sing – raise the shields in the same beat and every warrior walks out alive.',nm_n_fish1:'Ice Fishing on Frost Lake',nms_n_fish1:'The troop needs food',st_n_fish1:'Winter is long and the food is gone. A hungry troop won\'t march far. Watch where the fish nibble, then strike the same holes in the same beat!',nm_n_shield2:'The Dwarf Gate',nms_n_shield2:'Arrows, spears and fire arrows',st_n_shield2:'The Mountain King\'s warriors storm the dwarf gate. If it falls, the dwarves fall with it. Arrows, spears – and now fire arrows. Block those with CLANG!',nm_n_run2:'Escape the Volcano',nms_n_run2:'Lava everywhere – run!',st_n_run2:'The lindworm has fallen, but its death woke the volcano. Lava everywhere! Keep the beat and the troop keeps its feet – run!',nm_n_fish2:"Mimir's Well",nms_n_fish2:'Fish wisdom from the well',st_n_fish2:'From Mimir\'s well you can fish up wisdom – how Fenrir can be bound again. Without it we cannot win at Ragnarök. Quick beats, three holes – stay sharp!',tm_p:'PERFECT',tm_e:'EARLY',tm_l:'LATE',tm_x:'WRONG',who_soon:'NEXT: YOU!',m_ready:'GET READY!',m_rdy:'READY',m_go:'GO!',sp_ready:'KLAMP READY!',sp_banner:'SUPER POWER READY!',sp_hint:'⚡ SUPER POWER: play {p} instead!',how10h:'9. Super power',how10p:'In Berserk the meter charges your super power. When it says KLAMP READY, play BOOM CLANG BOOM CLANG on your turn instead of copying the chief. The troop unleashes the KLAMP blast: every ordinary enemy on screen falls, bosses take a heavy hit, you get a heart back and extra gold.',bn_klamp:'KLAMP!!!',kl_meter:'KLAMP BLAST',r_klamp:'KLAMP blasts ×{n}! ',s_crt:'TV lines',m_new:'New mini-game unlocked: {n}!',m_mini:'Mini-game',m_lock:'Beat level {n} to unlock',
  m_ship:'The Longship',m_smith:'The Forge',m_hall:'Mead Hall Feast',m_duel:'Drum Duel',m_eagle:'Eagle Flight',
  m_ship_s:'Row in time · race the rival ship',m_smith_s:'Copy the smith\'s anvil melody',m_hall_s:'Note highway · dance all night',m_duel_s:'Battle the Troll King\'s drummer',m_eagle_s:'Fly through rings on the beat',
  m_ship_w:'ROW!',m_ship_h:'Row on every BOOM – keep the beat to build speed!',m_ship_h2:'A rock! Hit CLANG right as it reaches the bow to swerve.',m_ship_h3:'SPRINT! BOOM and CLAP – row with everything you\'ve got!',
  m_smith_w1:'THE SMITH',m_smith_w2:'YOUR TURN!',m_smith_h1:'Listen – every drum rings its own note on the anvil.',m_smith_h2:'Hammer the same melody back!',m_smith_n:'{n} strikes',m_smith_up:'The smith forged a better weapon: {h}!',
- m_hall_w:'DANCE!',m_hall_h:'Hit each note as it reaches the line.',
+ m_hall_w:'DANCE!',m_song:'Song',hs0:'The Drinking Song',hs1:"Shieldmaiden's Reel",hs2:'Northern Lights',hs3:'Victory Anthem',m_hall_h:'Hit each note as it reaches the line.',
  m_duel_w0:'TROLL DRUMMER',m_duel_w1:'COPY IT!',m_duel_w2:'YOUR BEAT!',m_duel_w3:'CAN HE COPY?',m_duel_h0:'Listen to his beat…',m_duel_h1:'Play it back exactly.',m_duel_h2:'Make up a beat! Off-beats and many drums trip him up.',m_duel_h3:'Every mistake he makes pushes the meter your way.',
  m_eagle_w:'FLY!',m_eagle_h:'BOOM = up · CLAP = glide · GONG = down. Fly through the rings!',
  m_dist:'Distance',m_rival:'Rival',m_crash:'Crashes',m_notes:'Strikes forged',m_acc:'Accuracy',m_meter:'Meter',m_rmiss:'Troll mistakes',m_rings:'Rings',m_round:'Round {n}/5',m_boring:'BORING!'});
-Object.assign(TX.sv,{m_run:'Flykten',m_run_s:'Hoppa, ducka och hugg i takt',m_run_w:'SPRING!',m_run_h:'BOOM = hoppa över stockar · KLAPP = ducka för fåglar · KLING = hugg buskar',m_run_he:'Varje krock kostar ett liv. Hur långt kan du springa?',m_shield:'Sköldmuren',m_shield_s:'Lyssna på salvan – blockera i samma takt',m_shield_w1:'SALVA!',m_shield_w2:'SKÖLDAR!',m_shield_h1:'Lyssna: pilar = KLAPP, spjut = BOOM',m_shield_h1f:'Lyssna: pilar = KLAPP, spjut = BOOM, eldpilar = KLING',m_shield_h2:'Blockera i samma takt!',m_shield_he:'Varje pil som träffar kostar ett liv.',m_fish:'Isfisket',m_fish_s:'Napp, napp – HUGG på tredje slaget',m_fish_w:'FISKA!',m_fish_h:'Två napp i takt – slå hålets trumma på tredje slaget!',m_fish_he:'Varje fisk som smiter kostar ett liv.',m_ok:'Klarade',m_blk:'Blockerade',m_fishc:'Fiskar',u_run:'hinder',u_shield:'block',u_fish:'fiskar',nm_n_run1:'Flykten genom Trollskogen',nms_n_run1:'Trollen jagar er – spring i takt',st_n_run1:'Trollen vaknade! Spring – hoppa, ducka och hugg er fram i takt!',nm_n_shield1:'Jättens bågskyttar',nms_n_shield1:'Sköldmur mot pilregn',st_n_shield1:'Jättens bågskyttar skjuter salvor. Lyssna på takten och håll sköldarna uppe!',nm_n_fish1:'Isfiske på Frostsjön',nms_n_fish1:'Truppen behöver mat',st_n_fish1:'Truppen är hungrig. Napp, napp – hugg på tredje slaget!',nm_n_shield2:'Dvärgporten',nms_n_shield2:'Pilar, spjut och eldpilar',st_n_shield2:'Bergakungens krigare stormar porten. Nu kommer eldpilar också – blockera dem med KLING!',nm_n_run2:'Flykten från vulkanen',nms_n_run2:'Lava överallt – spring!',st_n_run2:'Lindormen föll, men vulkanen vaknar! Spring för livet!',nm_n_fish2:'Mimers brunn',nms_n_fish2:'Fiska visdom ur brunnen',st_n_fish2:'Ur Mimers brunn kan man fiska visdom. Tre hål, snabba slag – var vaken!',tm_p:'PERFEKT',tm_e:'TIDIG',tm_l:'SEN',tm_x:'FEL TRUMMA',who_soon:'NÄSTA: DU!',m_ready:'GÖR DIG REDO!',m_rdy:'REDO',m_go:'KÖR!',sp_ready:'KLAMP REDO!',sp_banner:'SUPERKRAFT REDO!',sp_hint:'⚡ SUPERKRAFT: spela {p} i stället!',how10h:'9. Superkraft',how10p:'I stridsyra laddas din superkraft. När det står KLAMP REDO spelar du BOOM KLING BOOM KLING i din tur i stället för att härma hövdingen. Truppen släpper loss KLAMP-smällen: alla vanliga fiender på skärmen faller, bossar tar en hård smäll, du får ett hjärta tillbaka och extra guld.',bn_klamp:'KLAMP!!!',kl_meter:'KLAMP-SMÄLL',r_klamp:'KLAMP-smällar ×{n}! ',s_crt:'TV-linjer',m_new:'Nytt minispel upplåst: {n}!',m_mini:'Minispel',m_lock:'Klara bana {n} för att låsa upp',
+Object.assign(TX.sv,{m_run:'Flykten',m_run_s:'Hoppa, ducka och hugg i takt',m_run_w:'SPRING!',m_run_h:'BOOM = hoppa över stockar · KLAPP = ducka för fåglar · KLING = hugg buskar',m_run_he:'Varje krock kostar ett liv. Hur långt kan du springa?',m_shield:'Sköldmuren',m_shield_s:'Lyssna på salvan – blockera i samma takt',m_shield_w1:'SALVA!',m_shield_w2:'SKÖLDAR!',m_shield_h1:'Lyssna: pilar = KLAPP, spjut = BOOM',m_shield_h1f:'Lyssna: pilar = KLAPP, spjut = BOOM, eldpilar = KLING',m_shield_h2:'Blockera i samma takt!',m_shield_he:'Varje pil som träffar kostar ett liv.',m_fish:'Isfisket',m_fish_s:'Se fiskarna nappa – hugg sedan i samma takt',m_fish_w:'HUGG!',m_fish_w1:'NAPPAR…',m_fish_h:'Hugg i samma hål, i samma takt!',m_fish_h1:'Titta – vänster hål = BOOM, mitten = KLAPP, höger = KLING.',m_fish_he:'Varje fisk som smiter kostar ett liv.',m_ok:'Klarade',m_blk:'Blockerade',m_fishc:'Fiskar',u_run:'hinder',u_shield:'block',u_fish:'fiskar',nm_n_run1:'Flykten genom Trollskogen',nms_n_run1:'Trollen jagar er – spring i takt',st_n_run1:'Trollen har fått vittring på oss, och vi är för få för att slåss här. Spring! Hoppa, ducka och hugg i takt – ett missat slag och de hinner ikapp.',nm_n_shield1:'Jättens bågskyttar',nms_n_shield1:'Sköldmur mot pilregn',st_n_shield1:'Jättens bågskyttar skjuter salva på salva från murarna. Lyssna på hur pilarna viner – lyft sköldarna i samma takt, så kommer varenda krigare ut levande.',nm_n_fish1:'Isfiske på Frostsjön',nms_n_fish1:'Truppen behöver mat',st_n_fish1:'Vintern är lång och maten är slut, och en hungrig trupp marscherar inte långt. Se var fiskarna nappar – hugg sedan i samma hål, i samma takt!',nm_n_shield2:'Dvärgporten',nms_n_shield2:'Pilar, spjut och eldpilar',st_n_shield2:'Bergakungens krigare stormar dvärgporten. Faller den, faller dvärgarna med den. Pilar, spjut – och nu eldpilar. Dem blockerar du med KLING!',nm_n_run2:'Flykten från vulkanen',nms_n_run2:'Lava överallt – spring!',st_n_run2:'Lindormen är fälld, men dess död väckte vulkanen. Lava överallt! Håller du takten håller truppen fotfästet – spring!',nm_n_fish2:'Mimers brunn',nms_n_fish2:'Fiska visdom ur brunnen',st_n_fish2:'Ur Mimers brunn kan man fiska upp visdom – hur Fenrir kan bindas igen. Utan den kan vi inte vinna vid Ragnarök. Snabba slag, tre hål – var vaken!',tm_p:'PERFEKT',tm_e:'TIDIG',tm_l:'SEN',tm_x:'FEL TRUMMA',who_soon:'NÄSTA: DU!',m_ready:'GÖR DIG REDO!',m_rdy:'REDO',m_go:'KÖR!',sp_ready:'KLAMP REDO!',sp_banner:'SUPERKRAFT REDO!',sp_hint:'⚡ SUPERKRAFT: spela {p} i stället!',how10h:'9. Superkraft',how10p:'I stridsyra laddas din superkraft. När det står KLAMP REDO spelar du BOOM KLING BOOM KLING i din tur i stället för att härma hövdingen. Truppen släpper loss KLAMP-smällen: alla vanliga fiender på skärmen faller, bossar tar en hård smäll, du får ett hjärta tillbaka och extra guld.',bn_klamp:'KLAMP!!!',kl_meter:'KLAMP-SMÄLL',r_klamp:'KLAMP-smällar ×{n}! ',s_crt:'TV-linjer',m_new:'Nytt minispel upplåst: {n}!',m_mini:'Minispel',m_lock:'Klara bana {n} för att låsa upp',
  m_ship:'Långskeppet',m_smith:'Smedjan',m_hall:'Mjödhallens fest',m_duel:'Trumduellen',m_eagle:'Örnflykten',
  m_ship_s:'Ro i takt · kappro mot rivalen',m_smith_s:'Härma smedens melodi på städet',m_hall_s:'Notmotorväg · dansa hela natten',m_duel_s:'Mot Trollkungens trummis',m_eagle_s:'Flyg genom ringar i takt',
  m_ship_w:'RO!',m_ship_h:'Ro på varje BOOM – håll takten så ökar farten!',m_ship_h2:'Sten! Slå KLING precis när den når fören så svänger ni.',m_ship_h3:'SPURT! BOOM och KLAPP – ro för allt ni har!',
  m_smith_w1:'SMEDEN',m_smith_w2:'DIN TUR!',m_smith_h1:'Lyssna – varje trumma har sin egen klang på städet.',m_smith_h2:'Smid samma melodi tillbaka!',m_smith_n:'{n} slag',m_smith_up:'Smeden smidde ett bättre vapen: {h}!',
- m_hall_w:'DANSA!',m_hall_h:'Slå varje not när den når linjen.',
+ m_hall_w:'DANSA!',m_song:'Låt',hs0:'Dryckesvisan',hs1:'Sköldmöns dans',hs2:'Norrsken',hs3:'Segerhymnen',m_hall_h:'Slå varje not när den når linjen.',
  m_duel_w0:'TROLLTRUMMISEN',m_duel_w1:'HÄRMA!',m_duel_w2:'DIN TAKT!',m_duel_w3:'KLARAR HAN DET?',m_duel_h0:'Lyssna på hans takt…',m_duel_h1:'Spela exakt samma sak.',m_duel_h2:'Hitta på en takt! Mellanslag och många trummor får honom att snubbla.',m_duel_h3:'Varje miss han gör flyttar mätaren mot dig.',
  m_eagle_w:'FLYG!',m_eagle_h:'BOOM = upp · KLAPP = glid · GONG = ner. Flyg genom ringarna!',
  m_dist:'Sträcka',m_rival:'Rivalen',m_crash:'Krockar',m_notes:'Smidda slag',m_acc:'Träffsäkerhet',m_meter:'Mätare',m_rmiss:'Trollets missar',m_rings:'Ringar',m_round:'Rond {n}/5',m_boring:'TRÅKIGT!'});
 /* ---------- sagan: banor + minispel i en lång kedja ---------- */
 const SAGA=[
- {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_smith1',type:'smith',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'L',id:'grotta',ch:0},
- {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_hall1',type:'hall',v:1,ch:1},
+ {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_hall1',type:'hall',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'L',id:'grotta',ch:0},
+ {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
  {k:'L',id:'tjarn',ch:2},{k:'L',id:'fors',ch:2},{k:'M',id:'n_shield1',type:'shield',v:1,ch:2},{k:'L',id:'torn',ch:2},{k:'M',id:'n_duel1',type:'duel',v:1,ch:2},
  {k:'L',id:'frost',ch:3},{k:'M',id:'n_fish1',type:'fish',v:1,ch:3},{k:'L',id:'eldgrotta',ch:3},{k:'M',id:'n_smith2',type:'smith',v:2,ch:3},{k:'L',id:'fjall',ch:3},{k:'M',id:'n_eagle1',type:'eagle',v:1,ch:3},
  {k:'L',id:'hall',ch:4},{k:'L',id:'gruva',ch:4},{k:'M',id:'n_shield2',type:'shield',v:2,ch:4},{k:'M',id:'n_duel2',type:'duel',v:2,ch:4},{k:'M',id:'n_ship2',type:'ship',v:2,ch:4},
@@ -697,24 +700,24 @@ const SAGA_TX={
   lv_fjall:'The Fell Ridge',lvs_fjall:'Wolf packs in the snow',lv_hall:"Mountain King's Hall",lvs_hall:'A halling in 6/8 · new drum TOCK',lv_gruva:'Dwarf Mine',lvs_gruva:'Trolls in the tunnels',
   lv_drake:"The Lindworm's Lair",lvs_drake:'New: SMASH – eight boxes',lv_vargskog:'Wolfwood',lvs_vargskog:"Fenrir's cubs hunt you",lv_bifrostport:'Bifrost Gate',lvs_bifrostport:'New drum: HORN',
   lv_ragnarok:'Ragnarök',lvs_ragnarok:'Fenrir awaits – the final battle',
-  nm_n_smith1:'The Village Forge',nms_n_smith1:'Forge in rhythm – earn a sharper weapon',nm_n_ship1:'Across the Fjord',nms_n_ship1:'Row in time – race the rivals',
-  nm_n_hall1:"The Jarl's Feast",nms_n_hall1:'Dance all night',nm_n_duel1:"The Giant's Drummer",nms_n_duel1:'A drum duel',nm_n_smith2:'The Dwarven Forge',nms_n_smith2:'Four tones, longer melodies',
+  nm_n_smith1:'The Fjord Forge',nms_n_smith1:'Forge in rhythm – earn a sharper weapon',nm_n_ship1:'Across the Fjord',nms_n_ship1:'Row in time – race the rivals',
+  nm_n_hall1:"The Jarl's Feast",nms_n_hall1:'A farewell feast – dance all night',nm_n_duel1:"The Giant's Drummer",nms_n_duel1:'A drum duel',nm_n_smith2:'The Dwarven Forge',nms_n_smith2:'Four tones, longer melodies',
   nm_n_eagle1:"Eagle's Wings",nms_n_eagle1:'Fly over the mountains',nm_n_duel2:"The Mountain King's Drummer",nms_n_duel2:'Four drums – a harder duel',nm_n_ship2:'The Storm',nms_n_ship2:'Row through the storm',
   nm_n_hall2:'Victory Feast',nms_n_hall2:'Faster dance, four drums',nm_n_eagle2:'Up to Asgard',nms_n_eagle2:'The last flight',
   st_skog:'Our journey begins here. Teach the troop to march in time.',st_bro:'Goblins block the bridge. Show them what a drum can do.',
-  st_n_smith1:'The village smith only forges in rhythm. Help him and he sharpens a weapon for you.',st_gard:'Goblins are raiding the farms. Drive them out!',
-  st_grotta:'The barrow stirs. Shields up – and rest when you must.',st_n_ship1:'The fjord lies ahead. To the oars – row in time!',
+  st_n_smith1:'Our blades are dull after the long road. The old fjord smith only forges in rhythm. Copy his anvil melody and he forges steel that bites through troll hide.',st_gard:'Goblins are raiding the farms. Drive them out!',
+  st_grotta:'The barrow stirs. Shields up – and rest when you must.',st_n_ship1:'The fjord is the only way north, and a rival crew wants the last passage through the ice. If the oars pull out of time, the ship stands still. Row together and we win the race!',
   st_strand:'Draugs rise from the mist on the shore.',st_trollskog:'Trolls are too strong to face head-on. Learn to retreat.',
-  st_myr:'Wisps lure you into the bog. Follow the beat, not the lights.',st_n_hall1:'The jarl throws a feast! Show that the troop can dance.',
+  st_myr:'Wisps lure you into the bog. Follow the beat, not the lights.',st_n_hall1:'Before we march, the jarl throws a farewell feast. He only lends his warriors to a troop that keeps the beat – so dance, and show him we move as one!',
   st_tjarn:'The Nix plays a polska in the tarn. Follow his beat – three counts.',st_fors:"Wolves wait by the rapids. Don't run – drum!",
-  st_torn:'The mountain giant guards his keep. Charge when he staggers.',st_n_duel1:"The giant's drummer challenges you. Copy him – then trick him.",
+  st_torn:'The mountain giant guards his keep. Charge when he staggers.',st_n_duel1:'The giant only lets past those who beat his drummer. Copy his beat, then play one he cannot follow. Win, and we don\'t have to fight the whole keep.',
   st_frost:'Frost Pass. Here you gain the GONG – lightning against flyers.',st_eldgrotta:'The fire cave glows. Bats everywhere!',
-  st_n_smith2:'The dwarves of Nidavellir forge with four tones. Listen closely.',st_fjall:'Wolf packs hunt along the ridge.',
-  st_n_eagle1:'An eagle offers to carry us over the peaks. Fly in time!',st_hall:"The Mountain King's hall. Dance the halling – in six-eight.",
-  st_gruva:'The dwarven mine is full of trolls.',st_n_duel2:'The Mountain King has his own drummer. He is fast.',
-  st_n_ship2:'Dragon Isle lies beyond the storm. Row for your lives!',st_drake:'The lindworm wakes. Smash it with eight beats!',
-  st_n_hall2:"The lindworm has fallen – let's feast!",st_vargskog:"Fenrir's cubs hunt us through the Wolfwood.",
-  st_bifrostport:'At the gate of Bifrost you gain the HORN – six drums now.',st_n_eagle2:'The eagle lifts us toward Asgard. The final flight.',
+  st_n_smith2:'The dwarves of Nidavellir forge the finest weapons in the world – but only for those who can play their four tones. Ordinary steel won\'t stop Fenrir. Listen closely.',st_fjall:'Wolf packs hunt along the ridge.',
+  st_n_eagle1:'The pass is snowed in, and on foot it would take all winter. A great eagle offers to carry us over the peaks – if you steer in time. Fly through the rings!',st_hall:"The Mountain King's hall. Dance the halling – in six-eight.",
+  st_gruva:'The dwarven mine is full of trolls.',st_n_duel2:'The Mountain King has a drummer of his own, and he is fast. Beat him and the road to Dragon Isle is open. Copy him first – then trick him with four drums.',
+  st_n_ship2:'Dragon Isle lies beyond the storm, and the draug ship is hunting us through the waves. Lose the beat and the sea swallows us. Row for your lives!',st_drake:'The lindworm wakes. Smash it with eight beats!',
+  st_n_hall2:'We beat the lindworm! Before the last march we feast – a troop that has danced together will fight together. Faster now, with four drums.',st_vargskog:"Fenrir's cubs hunt us through the Wolfwood.",
+  st_bifrostport:'At the gate of Bifrost you gain the HORN – six drums now.',st_n_eagle2:'Bifrost is burning and the wolf is heading for Asgard. The eagle carries us one last time. Fly in time – the whole world is counting on us now!',
   st_ragnarok:'Fenrir is loose. This is Ragnarök. Drum like never before!',
   saga_intro:'Hear me, drummer! Fenrir has broken his chains. If the wolf reaches Bifrost, Ragnarök comes. We march from the village – over fjords, mountains and snow – all the way to the rainbow bridge. Your drum leads the way!',
   b_onward:'Onward!',map_title:'The Road to Bifrost',ch_n:'Chapter {n}',map_fog:'Shrouded in mist',map_fogst:'No one knows what waits beyond the mist. Fight your way there to see.',tab_saga:'Adventure',tab_mini:'Mini-games',b_play:'Play',m_hard:'Hard',m_endless:'Endless',m_best:'Best ∞: {n}',m_nobest:'No endless record yet',
@@ -730,24 +733,24 @@ const SAGA_TX={
   lv_fjall:'Fjällkammen',lvs_fjall:'Vargflockar i snön',lv_hall:'Bergakungens sal',lvs_hall:'En halling i 6/8 · ny trumma TOCK',lv_gruva:'Dvärggruvan',lvs_gruva:'Troll i gångarna',
   lv_drake:'Lindormens näste',lvs_drake:'Nytt: KROSSA – åtta rutor',lv_vargskog:'Vargskogen',lvs_vargskog:'Fenrirs ungar jagar er',lv_bifrostport:'Bifrosts port',lvs_bifrostport:'Ny trumma: LUR',
   lv_ragnarok:'Ragnarök',lvs_ragnarok:'Fenrir väntar – sista striden',
-  nm_n_smith1:'Byns smedja',nms_n_smith1:'Smid i takt – få ett vassare vapen',nm_n_ship1:'Över fjorden',nms_n_ship1:'Ro i takt – kappro mot rivalerna',
-  nm_n_hall1:'Jarlens gästabud',nms_n_hall1:'Dansa hela natten',nm_n_duel1:'Jättens trummis',nms_n_duel1:'En trumduell',nm_n_smith2:'Dvärgarnas ässja',nms_n_smith2:'Fyra toner, längre melodier',
+  nm_n_smith1:'Fjordsmedjan',nms_n_smith1:'Smid i takt – få ett vassare vapen',nm_n_ship1:'Över fjorden',nms_n_ship1:'Ro i takt – kappro mot rivalerna',
+  nm_n_hall1:'Jarlens gästabud',nms_n_hall1:'Avskedsfest – dansa hela natten',nm_n_duel1:'Jättens trummis',nms_n_duel1:'En trumduell',nm_n_smith2:'Dvärgarnas ässja',nms_n_smith2:'Fyra toner, längre melodier',
   nm_n_eagle1:'Örnens vingar',nms_n_eagle1:'Flyg över bergen',nm_n_duel2:'Bergakungens trummis',nms_n_duel2:'Fyra trummor – svårare duell',nm_n_ship2:'Stormen',nms_n_ship2:'Ro genom stormen',
   nm_n_hall2:'Segerfesten',nms_n_hall2:'Snabbare dans, fyra trummor',nm_n_eagle2:'Upp mot Asgård',nms_n_eagle2:'Sista flygningen',
   st_skog:'Vår resa börjar här. Lär truppen att gå i takt.',st_bro:'Vättar spärrar bron. Visa dem vad en trumma kan.',
-  st_n_smith1:'Byns smed smider bara i takt. Hjälp honom, så vässar han ett vapen åt dig.',st_gard:'Vättarna plundrar gårdarna. Driv ut dem!',
-  st_grotta:'Gravhögen vaknar. Sköldarna upp – och vila när ni behöver.',st_n_ship1:'Fjorden ligger framför oss. Till årorna – ro i takt!',
+  st_n_smith1:'Våra klingor är slöa efter den långa vägen. Den gamle fjordsmeden smider bara i takt. Härma hans melodi på städet, så smider han stål som biter genom trollhud.',st_gard:'Vättarna plundrar gårdarna. Driv ut dem!',
+  st_grotta:'Gravhögen vaknar. Sköldarna upp – och vila när ni behöver.',st_n_ship1:'Fjorden är enda vägen norrut, och en rivaliserande besättning vill ta sista leden genom isen. Drar årorna i otakt står skeppet still. Ro tillsammans, så vinner vi kapplöpningen!',
   st_strand:'Draugar stiger ur dimman på stranden.',st_trollskog:'Trollen är för starka att möta rakt. Lär er att retirera.',
-  st_myr:'Irrblossen lockar ut i myren. Följ takten, inte ljusen.',st_n_hall1:'Jarlen bjuder på fest! Visa att truppen kan dansa.',
+  st_myr:'Irrblossen lockar ut i myren. Följ takten, inte ljusen.',st_n_hall1:'Innan vi marscherar bjuder jarlen på avskedsfest. Han lånar bara ut sina krigare till en trupp som håller takten – så dansa, och visa att vi rör oss som en enda kropp!',
   st_tjarn:'Näcken spelar polska i tjärnen. Följ hans takt – tre slag.',st_fors:'Vargar väntar vid forsen. Spring inte – trumma!',
-  st_torn:'Bergsjätten vaktar sin borg. Storma när han vacklar.',st_n_duel1:'Jättens trummis utmanar dig. Härma honom – och lura honom.',
+  st_torn:'Bergsjätten vaktar sin borg. Storma när han vacklar.',st_n_duel1:'Jätten släpper bara förbi den som besegrar hans trummis. Härma hans takt, och spela sedan en som han inte klarar. Vinner vi slipper vi slåss mot hela borgen.',
   st_frost:'Frostpasset. Här får du GONGEN – blixtar mot det som flyger.',st_eldgrotta:'Eldgrottan glöder. Fladdermöss överallt!',
-  st_n_smith2:'Dvärgarna i Nidavellir smider med fyra toner. Lyssna noga.',st_fjall:'Vargflockar jagar längs fjällkammen.',
-  st_n_eagle1:'En örn erbjuder sig att bära oss över bergen. Flyg i takt!',st_hall:'Bergakungens sal. Dansa hallingen – i sex åttondelar.',
-  st_gruva:'Dvärgarnas gruva är full av troll.',st_n_duel2:'Bergakungen har en egen trummis. Han är snabb.',
-  st_n_ship2:'Drakön ligger bortom stormen. Ro för livet!',st_drake:'Lindormen vaknar. Krossa den med åtta slag!',
-  st_n_hall2:'Lindormen är fälld – nu blir det fest!',st_vargskog:'Fenrirs ungar jagar oss genom Vargskogen.',
-  st_bifrostport:'Vid Bifrosts port får du LUREN – sex trummor nu.',st_n_eagle2:'Örnen bär oss upp mot Asgård. Sista flygningen.',
+  st_n_smith2:'Dvärgarna i Nidavellir smider världens bästa vapen – men bara åt den som klarar deras fyra toner. Vanligt stål stoppar inte Fenrir. Lyssna noga.',st_fjall:'Vargflockar jagar längs fjällkammen.',
+  st_n_eagle1:'Passet är igensnöat, och till fots skulle det ta hela vintern. En stor örn erbjuder sig att bära oss över topparna – om du styr i takt. Flyg genom ringarna!',st_hall:'Bergakungens sal. Dansa hallingen – i sex åttondelar.',
+  st_gruva:'Dvärgarnas gruva är full av troll.',st_n_duel2:'Bergakungen har en egen trummis, och han är snabb. Slår vi honom ligger vägen till Drakön öppen. Härma honom först – lura honom sedan med fyra trummor.',
+  st_n_ship2:'Drakön ligger bortom stormen, och draugskeppet jagar oss genom vågorna. Tappar vi takten slukar havet oss. Ro för livet!',st_drake:'Lindormen vaknar. Krossa den med åtta slag!',
+  st_n_hall2:'Vi besegrade lindormen! Innan sista marschen festar vi – en trupp som har dansat tillsammans slåss också tillsammans. Snabbare nu, med fyra trummor.',st_vargskog:'Fenrirs ungar jagar oss genom Vargskogen.',
+  st_bifrostport:'Vid Bifrosts port får du LUREN – sex trummor nu.',st_n_eagle2:'Bifrost brinner och vargen är på väg mot Asgård. Örnen bär oss en sista gång. Flyg i takt – hela världen räknar med oss nu!',
   st_ragnarok:'Fenrir är lös. Detta är Ragnarök. Trumma som aldrig förr!',
   saga_intro:'Hör mig, trummis! Fenrir har slitit sina bojor. Når vargen Bifrost kommer Ragnarök. Vi marscherar från byn – över fjordar, berg och snö – ända till regnbågsbron. Din trumma leder vägen!',
   b_onward:'Framåt!',map_title:'Resan till Bifrost',ch_n:'Kapitel {n}',map_fog:'Insvept i dimma',map_fogst:'Ingen vet vad som väntar bortom dimman. Kämpa er fram för att se.',tab_saga:'Äventyret',tab_mini:'Minispel',b_play:'Spela',m_hard:'Svår',m_endless:'Endless',m_best:'Rekord ∞: {n}',m_nobest:'Inget endless-rekord än',
@@ -1059,6 +1062,7 @@ function sBlock(t){sKling(t,.5,A.sfx,.72);const o=osc('sine',95,t),g=gn(0);env(g
 function sHurt(t){const o=osc('square',220,t),g=gn(0),lp=bq('lowpass',900);o.frequency.exponentialRampToValueAtTime(70,t+.28);env(g,t,.005,.18,.26);o.connect(lp);lp.connect(g);g.connect(A.sfx);o.start(t);o.stop(t+.32);sHit(t);}
 function sFire(t,d){const n=nsrc(t,d+.1),lp=bq('lowpass',400,1.5),g=gn(0);lp.frequency.setValueAtTime(400,t);lp.frequency.exponentialRampToValueAtTime(2600,t+d*.6);lp.frequency.exponentialRampToValueAtTime(500,t+d);env(g,t,d*.4,.3,d*.6);n.connect(lp);lp.connect(g);g.connect(A.sfx);send(g,.3);}
 function sPoof(t){const n=nsrc(t,.4),b=bq('bandpass',2200,1),g=gn(0);b.frequency.setValueAtTime(2200,t);b.frequency.exponentialRampToValueAtTime(300,t+.3);env(g,t,.005,.3,.3);n.connect(b);b.connect(g);g.connect(A.sfx);const o=osc('square',660,t),og=gn(0),lp=bq('lowpass',2000);o.frequency.exponentialRampToValueAtTime(110,t+.25);env(og,t,.003,.08,.24);o.connect(lp);lp.connect(og);og.connect(A.sfx);o.start(t);o.stop(t+.3);}
+function sBlopp(t,h){const f=[196,330,523][h]||330,o=osc('sine',f*1.7,t),g=gn(0);o.frequency.exponentialRampToValueAtTime(f,t+.07);env(g,t,.004,.3,.14);o.connect(g);g.connect(A.sfx);o.start(t);o.stop(t+.3);}
 function sCoin(t){for(const [d,f] of[[0,988],[.07,1319]]){const o=osc('square',f,t+d),g=gn(0),lp=bq('lowpass',4000);env(g,t+d,.002,.07,d?.22:.06);o.connect(lp);lp.connect(g);g.connect(A.sfx);o.start(t+d);o.stop(t+d+.3);}}
 function sStumble(t){const o=osc('triangle',330,t),g=gn(0);o.frequency.exponentialRampToValueAtTime(105,t+.32);env(g,t,.005,.22,.32);o.connect(g);g.connect(A.sfx);o.start(t);o.stop(t+.4);sStep(t+.05);}
 function sZap(t){const n=nsrc(t,.35),b=bq('bandpass',5000,1.5),g=gn(0);b.frequency.setValueAtTime(5000,t);b.frequency.exponentialRampToValueAtTime(600,t+.3);env(g,t,.002,.32,.3);n.connect(b);b.connect(g);g.connect(A.sfx);send(g,.4);
@@ -2291,7 +2295,7 @@ function startMini(type,opt){
   opt=opt||{v:1};audioInit();if(!ctx)return;const v=opt.v||1,cfg=mcfg(type,v),mg=MINI[type];
   const id=cfg.endless?'me_'+type:opt.node!=null?SAGA[opt.node].id:'mf_'+type+v;
   const lv={id,bpm:cfg.bpm,song:MSONG[type],theme:MTHEME[type],len:9e9,objs:[],cmds:[]};
-  G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
+  G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
   const hearts=cfg.endless?3:mg.hearts?mg.hearts+(G.diff===0?1:0):0;if(hearts){G.hearts=G.maxHearts=G.dispHearts=hearts;}
   theme=lv.theme;PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.grp=null;camX=0;
   show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');
@@ -2333,11 +2337,11 @@ function showMiniRes(){
 Object.assign(MVAR,{
  run:{1:{bpm:96,bars:24},2:{bpm:108,bars:28,hard:1},e:{bpm:96,step:5,stageBars:12}},
  shield:{1:{bpm:92,rounds:12},2:{bpm:100,rounds:14,fire:1,hard:1},e:{bpm:92,fire:1,step:5}},
- fish:{1:{bpm:88,bars:20},2:{bpm:96,bars:24,hard:1},e:{bpm:88,step:4,stageBars:12}}
+ fish:{1:{bpm:88,rounds:10},2:{bpm:96,rounds:12,hard:1},e:{bpm:88,step:4}}
 });
 Object.assign(MSONG,{run:7,shield:3,fish:4});Object.assign(MTHEME,{run:'trollskog',shield:'torn',fish:'frost'});
 Object.assign(MICON,{run:'🏃',shield:'🛡️',fish:'🎣'});
-const MTYPES=['ship','smith','hall','duel','eagle','run','shield','fish'];
+const MTYPES=['hall','ship','run','smith','shield','duel','fish','eagle'];
 function lvOf(M,c,stage){if(c.endless)return Math.min(3,Math.floor((M-1)/4)+stage-1);const q=(M-1)/(c.bars||24);return c.hard?(q<.15?1:q<.55?2:3):(q<.25?0:q<.55?1:q<.8?2:3);}
 
 MINI.run={drums:[0,1,2],gold:65,
@@ -2419,24 +2423,29 @@ MINI.shield={drums:[0,1,2],gold:70,listen1:1,
    if(!a.sl||!a.sl.res){if(a.t1-st<E.beat)R(x-1,y-6,3,2,DCOL[a.d]);}}
   drawFx(dt);}};
 
-MINI.fish={drums:[0,1,2],gold:60,
+MINI.fish={drums:[0,1,2],gold:60,listen1:1,
  drumsFor:()=>[0,1,2],
- init(c){return{bites:[],nib:[],caught:0,tot:0,pull:[-9,-9,-9],scare:[-9,-9,-9],fly:[]};},
- gen(M){const m=G.mini,lv=lvOf(M,m.cfg,m.stage),r=Math.random,n=lv===0?1:lv===1?(r()<.5?1:2):lv===2?2:3,used=new Set(),out=[];
-  for(let k=0;k<n;k++){let h=(r()*3)|0;if(used.has(h))h=[0,1,2].find(x=>!used.has(x));used.add(h);const iv=lv>=2&&r()<.45?1:2,s0=Math.min(7,Math.floor(k*8/n)+(lv>=3&&r()<.5?1:0));out.push({h,iv,s0});}return out;},
+ /* visa först, spela sen: udda takt nappar fiskarna (hål 0 = BOOM, 1 = KLAPP, 2 = KLING), jämn takt hugger du samma mönster */
+ init(c){return{phase:'',pat:[],bites:[],nib:[],caught:0,tot:0,round:0,rounds:0,hold:0,pull:[-9,-9,-9],scare:[-9,-9,-9],fly:[]};},
+ gen(){const m=G.mini,c=m.cfg,r=Math.random,lv=c.endless?Math.min(4,Math.floor(m.rounds/3)+m.stage-1):Math.min(4,(c.hard?1:0)+Math.floor(m.round*4/Math.max(1,c.rounds)));
+  const n=[2,3,3,4,5][lv],pos=[0];
+  while(pos.length<n){const off=lv>=2&&r()<(lv>=4?.45:.3),pool=(off?[1,3,5,7]:[2,4,6]).filter(x=>!pos.includes(x)),all=[0,1,2,3,4,5,6,7].filter(x=>!pos.includes(x));if(!all.length)break;const pl=pool.length?pool:all;pos.push(pl[(r()*pl.length)|0]);}
+  return pos.sort((a,b)=>a-b).map(j=>({j,h:lv<2?(j%2?2:j%4===0?0:1):mdrum(j,[0,1,2])}));},
  bar(M,t){const m=G.mini,c=m.cfg,sp=E.bar/8;
-  if(c.endless){if(M>c.stageBars+1){m.stageReq=M*E.bar;return;}}else if(M>c.bars+1){miniEnd(m.caught/Math.max(1,m.tot)>=.6,M*E.bar);return;}
-  m.L=1+lvOf(M,c,m.stage);m.kind='call';const last=c.endless?M>c.stageBars:M>c.bars;
-  const cells=Array(8).fill(null);for(const b of m.bites){const j=Math.round((b.t-M*E.bar)/sp);if(j>=0&&j<8)cells[j]=b;}m.cur=cells;m.nxt=null;if(last)return;
-  for(const f of this.gen(M)){const tn1=M*E.bar+f.s0*sp,tn2=tn1+f.iv*sp,tb=tn2+f.iv*sp;
-   for(const tn of[tn1,tn2]){m.nib.push({h:f.h,t:tn});if(ctx)sKling(t+(tn-M*E.bar),.14,A.sfx,[.75,.89,1][f.h]);}
-   const s=mkSlot(f.h,tb,sp*f.iv);s.h=f.h;m.slots.push(s);m.bites.push(s);m.tot++;const j=Math.round((tb-M*E.bar)/sp);if(j<8)cells[j]=s;}
+  if(M%2===1){
+   if(c.endless&&m.rounds>0&&m.rounds%6===0&&!m.hold){m.hold=1;m.stageReq=M*E.bar;return;}m.hold=0;
+   if(!c.endless&&m.round>=c.rounds){miniEnd(m.caught/Math.max(1,m.tot)>=.6,M*E.bar);return;}
+   m.phase='call';m.kind='call';m.pat=this.gen();m.L=Math.min(3,1+(m.round>>2));
+   const p=Array(8).fill('.');for(const f of m.pat)p[f.j]='BKL'[f.h];m.cur=cellsOf(p.join(''),M,false);m.nxt=null;
+   for(const f of m.pat){const tt=t+f.j*sp;m.nib.push({h:f.h,t:M*E.bar+f.j*sp});if(ctx){drum(f.h,tt,.45,A.sfx);sBlopp(tt,f.h);}}
+  }else{m.phase='you';m.kind='you';const p=Array(8).fill('.');for(const f of m.pat)p[f.j]='BKL'[f.h];m.nxt=cellsOf(p.join(''),M,true);
+   for(const s of m.nxt)if(s){s.h=s.d;s.show=G.diff!==2;m.bites.push(s);}m.tot+=m.pat.length;m.round++;m.rounds++;}
   if(m.nib.length>40)m.nib=m.nib.filter(n=>n.t>M*E.bar-2);if(m.bites.length>30)m.bites=m.bites.filter(b=>b.t>M*E.bar-2);},
  hit(s,st){const m=G.mini;if(!okRes(s.res)){this.miss(s,st);return;}m.caught++;m.pull[s.h]=st;m.fly.push({h:s.h,t:st});if(ctx){sWhoosh(ctx.currentTime);sCoin(ctx.currentTime+.12);}if(m.cfg.endless)G.score=m.caught;},
  miss(s,st){const m=G.mini;m.scare[s.h]=st;if(ctx)sPoof(ctx.currentTime);if(m.cfg.endless)miniHurt(st);},
- stageReset(m){m.bites=[];m.nib=[];m.pull=[-9,-9,-9];m.scare=[-9,-9,-9];m.fly=[];},
- ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),T('m_fish_w'));setTxt($('#cmdName'),m.caught+(c.endless?' '+T('u_fish'):' / '+m.tot));
-  hintTxt(c.endless&&M<3&&m.stage===1?T('m_fish_he'):M<5?T('m_fish_h'):'');$('#gProg').style.width=(c.endless?((M-1)%c.stageBars)/c.stageBars*100:Math.min(100,(M-1)/c.bars*100))+'%';},
+ stageReset(m){m.bites=[];m.nib=[];m.pat=[];m.pull=[-9,-9,-9];m.scare=[-9,-9,-9];m.fly=[];},
+ ui(st,M){const m=G.mini,c=m.cfg,call=m.phase==='call';setTxt($('#who'),call?T('m_fish_w1'):T('m_fish_w'));setTxt($('#cmdName'),m.caught+(c.endless?' '+T('u_fish'):' / '+m.tot));
+  hintTxt(c.endless&&M<3&&m.stage===1?T('m_fish_he'):m.round<3||call&&m.round<5?(call?T('m_fish_h1'):T('m_fish_h')):'');$('#gProg').style.width=(c.endless?(m.rounds%6)/6*100:Math.min(100,m.round/c.rounds*100))+'%';},
  stats(m){const a=m.caught/Math.max(1,m.tot);if(m.cfg.endless)return{rows:[[T('u_fish'),m.caught],[T('st_P'),G.stats.P]],grade:0};return{rows:[[T('m_fishc'),m.caught+' / '+m.tot],[T('st_P'),G.stats.P]],grade:a>=.95?3:a>=.8?2:1};},
  escore:m=>m.caught,
  draw(st,dt,T){const m=G.mini,S=mapSprites(),iy=GY-14;
@@ -2449,9 +2458,9 @@ MINI.fish={drums:[0,1,2],gold:60,
    const dip=pull?-6:bite?2+Math.round(Math.sin(st*40)):nib&&m.nib.some(n=>n.h===h&&st>=n.t&&st<n.t+.13)?2:0,by=hy-3+dip+Math.round(Math.sin(st*2+h)*0.5);
    R(hx-1,by,3,3,OUT);R(hx,by,1,1,'#ff4d5e');R(hx,by+1,1,1,'#ffffff');
    const fx=hx-12,fy=hy-4;hero(fx,fy+4,(G.party||['dwarf'])[h%Math.max(1,(G.party||[]).length)]||'dwarf',{leg:'crouch',ang:pull?'-90':'-45',T:st,shield:'back'});line(fx+9,fy-14-(pull?4:0),hx,by,'#e6ecf4');
-   if(m.nib.some(n=>n.h===h&&st>=n.t&&st<n.t+.3)){const q=(m.nib.find(n=>n.h===h&&st>=n.t&&st<n.t+.3).t);const r_=Math.round((st-q)*20);R(hx-3-r_,hy,1,1,'#ffffff');R(hx+3+r_,hy,1,1,'#ffffff');}
+   {const nb=m.nib.find(n=>n.h===h&&st>=n.t&&st<n.t+.35);if(nb){const q=(st-nb.t)/.35,r_=Math.round(q*7),c=DCOL[h];px.globalAlpha=1-q*.6;R(hx-4-r_,hy-1,2,1,c);R(hx+3+r_,hy-1,2,1,c);R(hx-3-r_,hy+2,1,1,'#ffffff');R(hx+3+r_,hy+2,1,1,'#ffffff');const up=Math.round(Math.sin(q*Math.PI)*7);R(hx-3,hy-3-up,1,2,c);R(hx+3,hy-4-up,1,2,c);R(hx,hy-6-up,1,2,'#ffffff');px.globalAlpha=1;}}
    if(scare){R(hx-2,hy-5,1,2,'#9fd0ff');R(hx+2,hy-6,1,2,'#9fd0ff');}
-   R(hx-1,hy+6,3,2,DCOL[h]);}
+   R(hx-5,hy+5,11,4,OUT);R(hx-4,hy+6,9,2,DCOL[h]);R(hx-4,hy+6,9,1,'#ffffff');px.globalAlpha=.35;R(hx-4,hy+6,9,1,DCOL[h]);px.globalAlpha=1;}
   for(const f of m.fly){const q=(st-f.t)/.7;if(q<0||q>1)continue;const hx=Math.round(VW*(.28+f.h*.22)),x=hx-q*14,y=iy+6-Math.sin(q*Math.PI)*28;R(x-3,y-1,6,3,OUT);R(x-2,y,4,1,'#c8d8ea');R(x+2,y-1,2,3,'#9fb4cc');}
   m.fly=m.fly.filter(f=>st-f.t<.8);
   drawFx(dt);}};
@@ -2530,11 +2539,31 @@ const SONGS_MINI={
   mel:[[[0,0,4],[4,3,4],[8,7,6],[14,5,2]],[[0,3,4],[4,2,2],[6,0,2],[8,0,8]],[[0,8,4],[4,3,4],[8,0,6],[14,5,2]],[[0,10,4],[4,14,4],[8,12,4],[12,10,4]],
    [[0,12,4],[4,10,4],[8,15,6],[14,12,2]],[[0,7,4],[4,3,2],[6,0,2],[8,7,8]],[[0,8,4],[4,10,4],[8,12,4],[12,15,4]],[[0,14,4],[4,11,4],[8,7,4],[12,2,4]]]},
  // Isfisket: lugn vintervisa i C-dur, nappen hörs tydligt
- fish:{lead:72,ork:60,oi:'str',dv:.7,mv:.8,duty:.125,bass:'1...1...5...5...',noPump:1,prog:[[0,'maj'],[9,'min'],[5,'maj'],[7,'maj'],[0,'maj'],[9,'min'],[2,'min'],[7,'maj']],
+ fish:{lead:72,ork:60,oi:'str',callBare:1,dv:.7,mv:.8,duty:.125,bass:'1...1...5...5...',noPump:1,prog:[[0,'maj'],[9,'min'],[5,'maj'],[7,'maj'],[0,'maj'],[9,'min'],[2,'min'],[7,'maj']],
   mel:[[[0,7,4],[4,4,2],[6,7,2],[8,12,8]],[[0,9,4],[4,7,2],[6,4,2],[8,0,8]],[[0,5,4],[4,9,2],[6,12,2],[8,9,4],[12,5,4]],[[0,7,4],[4,11,2],[6,14,2],[8,11,8]],
    [[0,12,4],[4,11,2],[6,12,2],[8,16,8]],[[0,16,4],[4,14,2],[6,12,2],[8,9,8]],[[0,14,4],[4,12,2],[6,9,2],[8,5,4],[12,9,4]],[[0,11,4],[4,14,4],[8,7,8]]]}
 };
 for(const k in SONGS_MINI)MINI[k].music=(M,s,t,L)=>groove(SONGS_MINI[k],M,s,t,L,G.mini?G.mini.kind:'');
+// Mjödhallen: fler låtar att välja på. Bastrumma på slagen, klapp på 2 & 4, hihat på "och" i alla, så noterna följer musiken.
+const HALL_SONGS=[SONGS_MINI.hall,
+ // Sköldmöns dans: snabb reel i E-moll med studsande bas
+ {lead:76,ork:64,bass:'1.5.1.5.1.5.1.5.',longBass:1,prog:[[4,'min'],[2,'maj'],[0,'maj'],[2,'maj'],[4,'min'],[2,'maj'],[0,'maj'],[11,'maj']],
+  mel:[[[0,0,2],[2,3,2],[4,7,2],[6,3,2],[8,12,2],[10,7,2],[12,3,2],[14,7,2]],[[0,-2,2],[2,2,2],[4,5,2],[6,2,2],[8,10,2],[10,5,2],[12,2,2],[14,5,2]],
+   [[0,8,2],[2,12,2],[4,15,2],[6,12,2],[8,8,2],[10,7,2],[12,3,2],[14,0,2]],[[0,2,2],[2,5,2],[4,10,2],[6,5,2],[8,2,4],[12,-2,4]],
+   [[0,12,2],[2,10,2],[4,7,2],[6,10,2],[8,12,2],[10,15,2],[12,14,2],[14,12,2]],[[0,10,2],[2,7,2],[4,5,2],[6,7,2],[8,10,2],[10,14,2],[12,10,2],[14,5,2]],
+   [[0,8,2],[2,7,2],[4,3,2],[6,7,2],[8,12,2],[10,8,2],[12,7,2],[14,3,2]],[[0,7,2],[2,11,2],[4,14,2],[6,11,2],[8,7,4],[12,11,2],[14,7,2]]]},
+ // Norrsken: drömsk A-moll med långa toner
+ {lead:69,ork:57,oi:'str',duty:.125,dv:1.2,mv:.85,bass:'1...1...5...5...',prog:[[9,'min'],[5,'maj'],[0,'maj'],[7,'maj'],[9,'min'],[5,'maj'],[0,'maj'],[4,'maj']],
+  mel:[[[0,12,4],[4,7,4],[8,15,6],[14,12,2]],[[0,15,4],[4,12,4],[8,8,6],[14,12,2]],[[0,7,4],[4,10,2],[6,12,2],[8,15,8]],[[0,14,4],[4,10,4],[8,5,4],[12,10,4]],
+   [[0,12,2],[2,15,2],[4,19,4],[8,17,4],[12,15,4]],[[0,20,4],[4,19,4],[8,15,4],[12,12,4]],[[0,19,4],[4,15,4],[8,12,2],[10,10,2],[12,7,4]],[[0,11,4],[4,14,4],[8,7,4],[12,11,4]]]},
+ // Segerhymnen: stolt marsch i G-dur med horn
+ {lead:67,ork:55,bass:'1...1...5...1...',prog:[[7,'maj'],[0,'maj'],[2,'maj'],[7,'maj'],[4,'min'],[0,'maj'],[2,'maj'],[2,'maj']],
+  mel:[[[0,7,2],[2,7,2],[4,12,4],[8,16,4],[12,12,4]],[[0,9,2],[2,12,2],[4,17,4],[8,16,2],[10,12,2],[12,9,4]],[[0,7,2],[2,11,2],[4,14,4],[8,11,4],[12,7,4]],[[0,12,4],[4,7,2],[6,4,2],[8,0,8]],
+   [[0,4,2],[2,7,2],[4,9,4],[8,12,2],[10,16,2],[12,14,4]],[[0,12,4],[4,9,4],[8,5,4],[12,9,4]],[[0,14,2],[2,12,2],[4,11,2],[6,9,2],[8,7,4],[12,11,4]],[[0,14,4],[4,11,2],[6,7,2],[8,2,4],[12,7,4]]]}];
+MINI.hall.music=(M,s,t,L)=>groove(HALL_SONGS[(G.mini&&G.mini.song)||0]||SONGS_MINI.hall,M,s,t,L,G.mini?G.mini.kind:'');
+const hallSong=()=>Math.max(0,Math.min(HALL_SONGS.length-1,SET.hallSong|0));
+function songPickHTML(){return '<div class="hsongs"><small>♪ '+T('m_song')+'</small><div class="seg2">'+HALL_SONGS.map((_,i)=>'<button data-hs="'+i+'" aria-pressed="'+(i===hallSong())+'">'+T('hs'+i)+'</button>').join('')+'</div></div>';}
+function songPickWire(box){box.querySelectorAll('[data-hs]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();SET.hallSong=+b.dataset.hs;saveSet();sBlip();for(const x of document.querySelectorAll('[data-hs]'))x.setAttribute('aria-pressed',String(+x.dataset.hs===SET.hallSong));}));}
 // trumma som passar takten: BOOM på 1 & 3, KLAPP på 2 & 4, KLING på "och" (oftast)
 function mdrum(j,ds){const pr=j%2?2:j%4===0?0:1;return ds.includes(pr)&&Math.random()<.65?pr:ds[(Math.random()*ds.length)|0];}
 function drawMini(st,dt,T){MINI[G.mini.type].draw(st,dt,T);miniTick(st,dt);return{ax:0};}
@@ -2837,7 +2866,7 @@ function mapHTML(){
 function miniHTML(){
   return '<div class="mlist">'+MTYPES.map(t=>{const ns=SAGA.map((N,i)=>[N,i]).filter(([N])=>N.k==='M'&&N.type===t),ul=SET.allOpen||ns.some(([,i])=>nodeOpen(i)),ul2=SET.allOpen||ns.some(([N,i])=>N.v===2&&nodeOpen(i)),best=(REC['me_'+t]||{}).best;
     return '<div class="mcard'+(ul?'':' lk')+'"><span class="no">'+MICON[t]+'</span><div class="mtx"><b>'+T('m_'+t)+'</b><span class="ls">'+(ul?T('m_'+t+'_s'):T('m_lockmini'))+'</span>'+(ul?'<span class="mrec">'+(best?T('m_best',{n:best+' '+T('u_'+t)}):T('m_nobest'))+'</span>':'')+'</div>'+
-      (ul?'<div class="mbtns"><button class="btn sm" data-mp="'+t+'" data-v="1">'+T('b_play')+'</button>'+(ul2?'<button class="btn sm" data-mp="'+t+'" data-v="2">'+T('m_hard')+'</button>':'')+'<button class="btn sm pri" data-mp="'+t+'" data-v="e">∞ '+T('m_endless')+'</button></div>':'')+'</div>';}).join('')+'</div>';
+      (ul?'<div class="mbtns"><button class="btn sm" data-mp="'+t+'" data-v="1">'+T('b_play')+'</button>'+(ul2?'<button class="btn sm" data-mp="'+t+'" data-v="2">'+T('m_hard')+'</button>':'')+'<button class="btn sm pri" data-mp="'+t+'" data-v="e">∞ '+T('m_endless')+'</button></div>'+(t==='hall'?songPickHTML():''):'')+'</div>';}).join('')+'</div>';
 }
 function faceTo(cnv){const c=cnv.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,16,16);if(IMG.elder)c.drawImage(IMG.elder,-1,-1);}
 function renderLevels(scroll){diffUI();
@@ -2850,7 +2879,7 @@ function renderLevels(scroll){diffUI();
     if(!MAPRAF)MAPRAF=requestAnimationFrame(mapFrame);
     if(scroll!==false)requestAnimationFrame(()=>{const el=$('.mnode.cur')||$$('.mnode.done').pop()||$('.mnode');if(el)el.scrollIntoView({block:'center'});});
     if(!SET.sagaSeen){$('#sagaIntro').hidden=false;faceTo($('#siFace'));}}
-  else{$$('#lvlList [data-mp]').forEach(b=>b.addEventListener('click',()=>{sBlip();const v=b.dataset.v;startMini(b.dataset.mp,{v:v==='e'?'e':+v});}));}
+  else{$$('#lvlList [data-mp]').forEach(b=>b.addEventListener('click',()=>{sBlip();const v=b.dataset.v;startMini(b.dataset.mp,{v:v==='e'?'e':+v});}));songPickWire(box);}
   renderLang($('#lang'),Object.keys(CMDS));
 }
 let NODE=-1;
@@ -2859,6 +2888,7 @@ function openNode(n){NODE=n;const N=SAGA[n],op=nodeOpen(n),r=REC[N.id],fog=N.ch>
   $('#ncStory').textContent=fog?T('map_fogst'):'“'+T('st_'+N.id)+'”';
   let rec='';if(N.k==='L'){const L=LEVELS[lvIdx(N.id)];rec=L.bpm+' BPM'+(L.bpb===3?' · 3/4':L.bpb===6?' · 6/8':'')+(r?' · '+'★'.repeat(r.stars||0)+'☆'.repeat(3-(r.stars||0)):'');}else rec=MICON[N.type]+' '+T('m_'+N.type)+(N.v===2?' II':'')+(r&&r.won?' · ✔':'');
   $('#ncRec').textContent=fog?'':rec;const pb=$('#ncPlay');pb.disabled=!op;pb.textContent=op?T('b_play'):T('locked');
+  const sb=$('#ncSongs');sb.innerHTML=!fog&&op&&N.k==='M'&&N.type==='hall'?songPickHTML():'';songPickWire(sb);
   faceTo($('#ncFace'));$('#nodeCard').hidden=false;pb.focus();}
 function closeNode(){$('#nodeCard').hidden=true;NODE=-1;}
 

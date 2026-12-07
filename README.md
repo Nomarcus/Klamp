@@ -24,9 +24,10 @@ You can also tap the drum buttons on mobile.
 ## What's in the game
 
 - **Saga:** a long adventure map with 35 stops across 6 chapters. It mixes 19 marching levels with 16 mini-games, and has fog, landmarks and a troop that walks between the stops.
-- **Mini-games (8):** Longship, Smithy, Jarl's Feast, Duel, Eagle Flight, The Escape, Shield Wall and Ice Fishing.
+- **Mini-games (8):** Jarl's Feast, Longship, The Escape, Smithy, Shield Wall, Duel, Ice Fishing and Eagle Flight.
   - Each has a normal mode, a hard mode and an endless mode.
-  - Each has its own song, and the notes follow the beat.
+  - Each has its own song, and the notes follow the beat. The Jarl's Feast has four songs to choose from.
+  - Before each one in the saga, the chief tells you why it matters.
 - **Village:** spend gold on upgrades and new classes.
 - **Combos:**
   - **Berserk:** the music builds as your combo grows.
