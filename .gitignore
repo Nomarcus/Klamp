@@ -2,3 +2,12 @@ tests/out/
 __pycache__/
 *.npz
 .DS_Store
+
+# Local iOS builds
+node_modules/
+www/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/CapApp-SPM/.build/

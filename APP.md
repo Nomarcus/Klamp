@@ -51,3 +51,8 @@ Kör `cp` och `npx cap sync ios` igen varje gång spelet har uppdaterats.
 2. Slå på ljudlöst-knappen. Musiken ska fortfarande höras.
 3. Tryck på trummorna. Det ska vibrera lätt (Inställningar → Vibration).
 4. Spela en bana, stäng appen helt och öppna den igen. Guld och framsteg ska finnas kvar.
+
+## Första interna TestFlight-bygget
+iOS-projektet finns i `ios/App/App.xcodeproj` med Bundle ID `com.nomarcus.klamp`.
+Använd en Mac med Xcode för att köra och signera. För lokal uppdatering: `npm ci`, `npm run build:ios`, `npx cap sync ios`, `npx cap open ios`.
+I Codemagic: välj arbetsflödet **Klamp - Internal TestFlight** på releasegrenen. Apple-integrationen behöver rätt team och en distributionsprofil för Klamp. Arbetsflödet laddar upp en intern testbuild, utan att skicka till beta- eller App Store-granskning. Lägg till den behandlade builden i **Klamp Internal** om den inte tilldelas automatiskt.
