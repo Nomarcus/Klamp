@@ -1364,9 +1364,13 @@ function decide(k,callStart){
   for(const f of G.foes)if(f.alive&&f.dragon&&f.x-front<=150){f.flyCnt++;if(f.flyCnt%3===0){f.flyPrev=f.fly;f.fly=!f.fly;f.flyAt=callStart;}}
   const att=G.foes.filter(f=>f.alive&&f.rate&&f.x-front<=f.range);
   for(const f of att)if(f.cool===null)f.cool=1;
-  const ready=att.filter(f=>f.cool<=0);
+  let ready=att.filter(f=>f.cool<=0);
   for(const f of att)if(f.cool>0)f.cool--;
   const has=c=>G.lv.cmds.includes(c);
+  // efter anfall två cykler i rad hämtar fienderna andan en cykel (de som var redo anfaller i nästa i stället, tillsammans).
+  // Annars kan två fiender i otakt hålla truppen i SKÖLD för alltid, som irrblossen på Irrblossmyren.
+  if(ready.length&&(G.attRun||0)>=2)ready=[];
+  G.attRun=ready.length?(G.attRun||0)+1:0;
   if(ready.length){let big=false;for(const f of ready){f.cool=f.rate-1;f.attN++;const b=has('RETREAT')&&!!f.big&&(f.attN-1)%f.big===0;f.charge={from:callStart,at:callStart+2*E.bar+E.beat,big:b};if(b)big=true;}G._att=ready;return big?'RETREAT':'SKÖLD';}
   if(has('HORN')&&G.lastCmd!=='HORN'&&k%3===1&&G.foes.some(f=>f.alive&&f.boss&&f.x-front<=150))return 'HORN';
   const near=G.foes.filter(f=>f.alive&&!f.fly&&f.x-front<=30);
