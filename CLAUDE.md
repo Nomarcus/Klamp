@@ -52,6 +52,14 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 - **Inga externa resurser:** spelet ska fungera offline som app, så lägg inte till typsnitt, bilder eller skript från nätet. Bädda in dem i filen i stället.
 - **App-kopplingar:** `capPlug('Haptics' | 'Preferences')` används bara i appen (Capacitor), och all sparning går via `store`. Se `APP.md` och kör `python3 tests/app_check.py` efter ändringar i sparning, ljudstart eller vibration.
 
+### Publicera alltid direkt
+
+Marcus vill kunna spela det nya direkt, och har gett klartecken till att Claude mergar till `main` själv. När en ändring är klar och testad:
+
+1. Committa och pusha arbetsgrenen.
+2. Skapa en PR mot `main` och merga den direkt (`gh api … /pulls/{n}/merge`).
+3. GitHub Pages bygger från `main`. Kontrollera att bygget gick igenom och ge Marcus länken: https://nomarcus.github.io/Klamp/
+
 ## Historik i korthet
 
 v13–v27 byggdes i Claude-chatten och publicerades som claude.ai-artefakt. Det handlade om:
