@@ -90,6 +90,16 @@ Spelet är gratis att ladda ner. Övningen och **kapitel 1, Midgard** (`SAGA` me
   - Återbetalt köp: sagan låses igen.
   - I alla dessa fall går gratisdelen att spela som vanligt.
 
+### Testknapparna finns inte i appen
+
+`npm run build:ios` (`scripts/stage_ios.py`) bygger `www/index.html` från `index.html`. Det gäller både TestFlight och App Store. I appens kopia tas tre saker bort:
+
+- **Öppna alla banor (testläge)**
+- **Testguld +500** och dess klickfunktion
+- all läsning av `SET.allOpen`. En gammal `allOpen=true` i sparfilen kan därför inte längre låsa upp banor. Framsteg, stjärnor, guld och köp ligger kvar.
+
+Webbversionen (`index.html`) behåller testknapparna. Skriptet avbryter bygget om något av det inte hittas, så att ingen testknapp kan följa med av misstag. Codemagic kontrollerar dessutom att knapparna saknas i `ios/App/App/public/index.html`. Testa bygget med `python3 tests/ios_build_check.py`.
+
 ### Testa lokalt i Xcode (ingen App Store Connect behövs)
 
 Schemat **App** pekar redan på `ios/App/App/KlampStore.storekit` (Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration). Testfilen använder butiken Sverige, så priset visas som 39,00 kr.

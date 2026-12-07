@@ -1,8 +1,10 @@
 """Spelar hela kapitel 1 utan köp, via kartan och Nästa-knappen, med testbutiken (tests/iap_mock.js).
 Efter sista gratisbanan ska Nästa visa köpkortet i stället för att starta kapitel 2. Ett godkänt köp öppnar sedan kapitel 2.
 Tar några minuter (bottarna spelar i realtid).
-Exempel:  python3 tests/iap_chapter.py"""
-import asyncio, pathlib, json
+Exempel:  python3 tests/iap_chapter.py            (webbens index.html)
+          KLAMP_URL=file:///…/ios/App/App/public/index.html python3 tests/iap_chapter.py allopen
+          (appens bygge, med en gammal allOpen=true i sparfilen)"""
+import asyncio, pathlib, json, sys
 from playwright.async_api import async_playwright
 from common import URL, OUT, PHONE, BOTS, launch_kw, watch_errors
 
@@ -22,8 +24,12 @@ async def main():
         errs = watch_errors(pg)
         await pg.add_init_script(path=MOCK)
         await pg.goto(URL)
-        await pg.evaluate("()=>{localStorage.clear();localStorage.setItem('klamp3.set',JSON.stringify({lang:'sv',v5:true,v6:true,tutDone:true,sagaSeen:true}));localStorage.setItem('klamp.iapmock',JSON.stringify({next:'ok'}))}")
+        ao = 'allopen' in sys.argv[1:]
+        await pg.evaluate("ao=>{localStorage.clear();localStorage.setItem('klamp3.set',JSON.stringify({lang:'sv',v5:true,v6:true,tutDone:true,sagaSeen:true,allOpen:ao}));localStorage.setItem('klamp.iapmock',JSON.stringify({next:'ok'}))}", ao)
         await pg.reload(); await pg.wait_for_timeout(500)
+        if ao:
+            o = await pg.evaluate("()=>[...Array(36).keys()].filter(n=>window.__klamp.nodeOpen(n))")
+            print('allOpen=true, öppna noder vid start:', o)
         await pg.evaluate(BOTS)
         await pg.evaluate("()=>window.__klamp.go('sLevels')"); await pg.wait_for_timeout(800)
         await pg.click('.mnode.cur', force=True); await pg.wait_for_timeout(400)

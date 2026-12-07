@@ -52,6 +52,7 @@ Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är i
 - **Titta på resultatet:** ta skärmdumpar i mobilformat (390×844). Marcus spelar mest på mobil.
 - Testkroken `window.__klamp` exponerar intern state för bottarna. Ta inte bort den.
 - **Inga externa resurser:** spelet ska fungera offline som app, så lägg inte till typsnitt, bilder eller skript från nätet. Bädda in dem i filen i stället.
+- **Testknappar bara på webben:** `scripts/stage_ios.py` tar bort "Öppna alla banor", "Testguld" och all läsning av `SET.allOpen` ur iOS-bygget. Byter du namn på något av det måste skriptet följa med (det avbryter bygget annars). Kör `npm run build:ios && npx cap copy ios && python3 tests/ios_build_check.py`.
 - **Gratisdelen:** lägg inte nytt betalinnehåll i kapitel 1, och starta aldrig en bana eller ett minispel förbi `startNode`, `startLevel` eller `startMini`, eftersom spärren sitter där. Kör `python3 tests/iap_flow.py` efter ändringar i sagan, kartan, minispelsmenyn eller resultatskärmen.
 - **App-kopplingar:** `capPlug('Haptics' | 'Preferences')` används bara i appen (Capacitor), och all sparning går via `store`. Se `APP.md` och kör `python3 tests/app_check.py` efter ändringar i sparning, ljudstart eller vibration.
 

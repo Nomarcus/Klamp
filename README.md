@@ -67,6 +67,7 @@ python3 tests/beat_analysis.py tests/out/audio_hall_chip.npz   # … and measure
 python3 tests/app_check.py                          # app readiness: offline, haptics, saves that survive
 python3 tests/iap_flow.py                           # free part and purchase gate with the test store
 python3 tests/iap_chapter.py                        # play all of chapter 1 for free, then buy (takes a few minutes)
+python3 tests/ios_build_check.py                    # the iOS build: no test buttons, normal progression, purchase (run npm run build:ios && npx cap copy ios first)
 ```
 
 Screenshots and recordings end up in `tests/out/`.

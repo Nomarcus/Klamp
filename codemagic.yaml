@@ -19,7 +19,9 @@ workflows:
           npm test
           npm run build:ios
           npx cap sync ios
-          cmp index.html ios/App/App/public/index.html
+          python3 tests/syntax_check.py www/index.html
+          cmp www/index.html ios/App/App/public/index.html
+          if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
           plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
       - name: Sign and build the internal beta
         script: |
@@ -53,7 +55,9 @@ workflows:
           npm test
           npm run build:ios
           npx cap sync ios
-          cmp index.html ios/App/App/public/index.html
+          python3 tests/syntax_check.py www/index.html
+          cmp www/index.html ios/App/App/public/index.html
+          if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
           python3 -c "import json;json.load(open('ios/App/App/KlampStore.storekit'))"
       - name: Build the app for the simulator (no signing, nothing is uploaded)
         script: |
