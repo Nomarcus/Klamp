@@ -12,10 +12,12 @@ Marcus äger spelet. Skriv till honom på **svenska**, kort och gärna visuellt 
 4. **Ljuden och basen ska vara riktigt bra.** Det finns tre musikstilar, 8-bit (`chip`), `ork` (orkester) och `techno`, och alla tre ska låta bra.
 5. **Spelets text är på engelska**, med svenska som eget språkval. All synlig text går genom `T('nyckel')`, med både `en` och `sv` i `TX`.
 6. **Minispelen startar med uppvärmning och inräkning** (REDO, 3, 2, 1, KÖR!) så att man hinner bli redo. Markera aldrig rutan eller trumman innan spelarens tur: den förvarningen togs bort på Marcus begäran.
+7. **Visa först, spela sen.** I minispelen ska man först se eller höra mönstret och sedan spela det. Isfisket byggdes om efter det.
+8. **Varje minispel i sagan har en kort berättelse** (`st_n_*` i `SAGA_TX`). Där förklarar hövdingen varför uppdraget behövs och vad som står på spel.
 
 ## Kodens upplägg
 
-Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsnitt. Behåll det så: spelet publiceras som en enda fil. Hitta rätt sektion genom att söka på kommentarerna `/* ---------- … ---------- */`.
+Allt ligger i **en fil, `index.html`**, utan externa beroenden (typsnittet är inbäddat). Behåll det så: spelet publiceras som en enda fil. Hitta rätt sektion genom att söka på kommentarerna `/* ---------- … ---------- */`.
 
 | Sektion | Innehåll |
 |---|---|
@@ -29,8 +31,8 @@ Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsn
 | klocka | Motorn `E`: `t0`, `step`, `beat`, `bar`, `sb` (steg per takt), `bpb`; `engStart`, `schedStep` |
 | spelets logik | Hövding → du → truppen, `press()`, cykler och slots, kombo, berserk, KLAMP-blast, superkraft |
 | pixelvärlden | Sprites och ritning med `hero()` och mer |
-| minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning) |
-| minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten |
+| minispel / v2 / tre nya | `MINI[typ]` med `init`, `bar`, `hit`, `miss`, `tick`, `draw`, `ui`, `stats`, `peek`, `stageReset`; `MVAR` (varianter 1/2/e); `miniStep` (uppvärmning och inräkning). Efter en vunnen omgång kan man fortsätta i endless med samma trummor: `startMini(typ, {v:'e', cont:1, from})` |
+| minispelens egna grooves | `groove(P, …)` och `SONGS_MINI`: en låt per minispel; `mdrum(j, ds)` väljer trumma efter läget i takten. Mjödhallen har fyra låtar i `HALL_SONGS`, och valet sparas i `SET.hallSong` |
 | äventyrskartan v2 | `drawMap`, `mapFrame`: dimma, landmärken, truppen som går |
 | byn, inställningar, kalibrering, start | Resten av gränssnittet |
 
@@ -49,6 +51,14 @@ Allt ligger i **en fil, `index.html`**, utan beroenden förutom ett Google-typsn
 - Testkroken `window.__klamp` exponerar intern state för bottarna. Ta inte bort den.
 - **Inga externa resurser:** spelet ska fungera offline som app, så lägg inte till typsnitt, bilder eller skript från nätet. Bädda in dem i filen i stället.
 - **App-kopplingar:** `capPlug('Haptics' | 'Preferences')` används bara i appen (Capacitor), och all sparning går via `store`. Se `APP.md` och kör `python3 tests/app_check.py` efter ändringar i sparning, ljudstart eller vibration.
+
+### Publicera alltid direkt
+
+Marcus vill kunna spela det nya direkt, och har gett klartecken till att Claude mergar till `main` själv. När en ändring är klar och testad:
+
+1. Committa och pusha arbetsgrenen.
+2. Skapa en PR mot `main` och merga den direkt (`gh api … /pulls/{n}/merge`).
+3. GitHub Pages bygger från `main`. Kontrollera att bygget gick igenom och ge Marcus länken: https://nomarcus.github.io/Klamp/
 
 ## Historik i korthet
 

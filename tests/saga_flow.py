@@ -16,7 +16,7 @@ async def main():
         print('open:', await pg.evaluate("()=>{const K=window.__klamp;return [K.curNode(),K.nodeOpen(2),K.nodeOpen(3)]}"))
         for k in range(2):
             await pg.evaluate("()=>window.__klamp.startNode(2)")
-            await wait_end(pg, 60)
+            await wait_end(pg, 120)
             print('try', k, await pg.evaluate("()=>[document.querySelector('#rTitle').textContent,document.querySelector('#rSkip').hidden]"))
         await pg.click('#rSkip'); await pg.wait_for_timeout(1500)
         await pg.evaluate("()=>window.__bot('perfect')")
