@@ -47,7 +47,7 @@ async def stop(pg):
     await pg.wait_for_timeout(300)
 
 async def opened(pg):
-    return await pg.evaluate("()=>[...Array(36).keys()].filter(n=>window.__klamp.nodeOpen(n))")
+    return await pg.evaluate("()=>[...Array(window.__klamp.SAGA.length).keys()].filter(n=>window.__klamp.nodeOpen(n))")
 
 async def card(pg):
     return await pg.evaluate("()=>({vis:!document.querySelector('#buyCard').hidden,go:document.querySelector('#buyGo').textContent,st:document.querySelector('#buySt').textContent})")
@@ -99,14 +99,14 @@ async def main():
         # gammal sparfil med hela sagan, köpt, allOpen=true: allt finns kvar
         allids = ['skog', 'bro', 'n_hall1', 'gard', 'grotta', 'n_ship1', 'strand', 'trollskog']
         pg, errs = await open_app(b, rec=rec_for(allids), gold=777, mockst={'server': True, 'local': True})
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,stars:K.REC().strand.stars,open:[...Array(36).keys()].filter(n=>K.nodeOpen(n))}}")
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,stars:K.REC().strand.stars,open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
         check('köpt + allOpen=true: köpet, guldet och stjärnorna finns kvar', s['owned'] and s['gold'] == 777 and s['stars'] == 2, s)
         check('köpt + allOpen=true: öppet så långt man kommit, inte längre', s['open'] == list(range(9)), s['open'])
         allerr += errs; await pg.close()
 
         # inte köpt, framsteg långt in: progress kvar men låst
         pg, errs = await open_app(b, rec=rec_for(allids), gold=777)
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,done7:K.nodeDone(7),open:[...Array(36).keys()].filter(n=>K.nodeOpen(n))}}")
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,done7:K.nodeDone(7),open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
         check('inte köpt: framsteg kvar, kapitel 2 låst', not s['owned'] and s['done7'] and s['gold'] == 777 and s['open'] == [0, 1, 2, 3, 4], s)
         allerr += errs; await pg.close()
 

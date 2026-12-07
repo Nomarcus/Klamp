@@ -60,7 +60,7 @@ async def main():
 
         # --- appen, ny spelare: gratisdelen går att spela, resten är låst
         pg, errs = await open_page(b, allopen=True)
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {on:K.IAP.on,owned:K.IAP.owned,ready:K.IAP.ready,open:[...Array(36).keys()].map(K.nodeOpen)}}")
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {on:K.IAP.on,owned:K.IAP.owned,ready:K.IAP.ready,open:[...Array(K.SAGA.length).keys()].map(K.nodeOpen)}}")
         check('app: spärren är på, inte köpt', s['on'] and not s['owned'] and s['ready'], s['ready'])
         check('app: "Öppna alla" öppnar bara kapitel 1', all(s['open'][:5]) and not any(s['open'][5:]))
         await pg.evaluate("()=>window.__klamp.startLevel(0,'free')"); await pg.wait_for_timeout(400)
@@ -71,7 +71,8 @@ async def main():
         await pg.evaluate("()=>{const K=window.__klamp;K.SET.tab='mini';K.go('sLevels')}"); await pg.wait_for_timeout(500)
         mm = await pg.evaluate("()=>({open:[...document.querySelectorAll('.mcard:not(.lk) [data-mp]')].map(b=>b.dataset.mp+b.dataset.v),locked:[...document.querySelectorAll('.mcard.lk .ls')].map(e=>e.textContent)})")
         check('minispelsmenyn: bara Jarlens fest (normal + endless)', sorted(mm['open']) == ['hall1', 'halle'], mm['open'])
-        check('minispelsmenyn: låsta visar "Ingår i hela sagan"', len(mm['locked']) == 7 and all('hela sagan' in t for t in mm['locked']))
+        nmt = await pg.evaluate("()=>Object.keys(window.__klamp.MVAR).length")
+        check('minispelsmenyn: låsta visar "Ingår i hela sagan"', len(mm['locked']) == nmt - 1 and all('hela sagan' in t for t in mm['locked']), (len(mm['locked']), nmt - 1))
         await pg.screenshot(path=str(OUT / 'iap_minimenu.png'))
         for t, v in [('ship', '1'), ('hall', '2'), ('eagle', "'e'")]:
             await pg.evaluate(f"()=>window.__klamp.startMini('{t}',{{v:{v}}})"); await pg.wait_for_timeout(300)
@@ -86,7 +87,7 @@ async def main():
 
         # --- gammal sparfil med hela sagan klar: progress finns kvar men är låst
         pg, errs = await open_page(b, rec=rec_for(all_ids), gold=999)
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {open:[...Array(36).keys()].map(K.nodeOpen),done10:K.nodeDone(10),gold:K.SAVE.gold}}")
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {open:[...Array(K.SAGA.length).keys()].map(K.nodeOpen),done10:K.nodeDone(10),gold:K.SAVE.gold}}")
         check('gammal sparfil: kapitel 2–7 låsta', all(s['open'][:5]) and not any(s['open'][5:]))
         check('gammal sparfil: framstegen finns kvar', s['done10'] and s['gold'] == 999)
         await pg.evaluate("()=>window.__klamp.startNode(10)"); await pg.wait_for_timeout(300)
@@ -96,7 +97,8 @@ async def main():
         check('gammal sparfil: startLevel(torn) startar inte', await started(pg) is None)
         await pg.evaluate("()=>{document.querySelector('#buyCard').hidden=true;window.__klamp.go('sLevels')}"); await pg.wait_for_timeout(600)
         lk = await pg.evaluate("()=>document.querySelectorAll('.mnode.lk').length")
-        check('kartan: 31 noder låsta', lk == 31, lk)
+        nl = await pg.evaluate("()=>window.__klamp.SAGA.length")
+        check(f'kartan: alla utom de 5 gratisnoderna låsta ({nl - 5})', lk == nl - 5, lk)
         allerr += errs; await pg.close()
 
         # --- köpflöden efter kapitel 1

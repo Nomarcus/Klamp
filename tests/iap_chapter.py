@@ -28,7 +28,7 @@ async def main():
         await pg.evaluate("ao=>{localStorage.clear();localStorage.setItem('klamp3.set',JSON.stringify({lang:'sv',v5:true,v6:true,tutDone:true,sagaSeen:true,allOpen:ao}));localStorage.setItem('klamp.iapmock',JSON.stringify({next:'ok'}))}", ao)
         await pg.reload(); await pg.wait_for_timeout(500)
         if ao:
-            o = await pg.evaluate("()=>[...Array(36).keys()].filter(n=>window.__klamp.nodeOpen(n))")
+            o = await pg.evaluate("()=>[...Array(window.__klamp.SAGA.length).keys()].filter(n=>window.__klamp.nodeOpen(n))")
             print('allOpen=true, öppna noder vid start:', o)
         await pg.evaluate(BOTS)
         await pg.evaluate("()=>window.__klamp.go('sLevels')"); await pg.wait_for_timeout(800)
