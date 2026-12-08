@@ -65,3 +65,44 @@ workflows:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
+
+  klamp-appstore:
+    name: Klamp - App Store candidate
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nomarcus.klamp
+      xcode: latest
+      node: 24
+    scripts:
+      - name: Install, check and package the game
+        script: |
+          set -e
+          npm ci
+          npm test
+          npm run build:ios
+          npx cap sync ios
+          python3 tests/syntax_check.py www/index.html
+          cmp www/index.html ios/App/App/public/index.html
+          if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
+          plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
+      - name: Sign and export for App Store
+        script: |
+          set -e
+          xcode-project use-profiles
+          (
+            cd ios/App
+            agvtool new-version -all "$((PROJECT_BUILD_NUMBER + 5))"
+          )
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
