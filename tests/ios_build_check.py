@@ -13,7 +13,8 @@ URL = FILE.resolve().as_uri()
 MOCK = str(pathlib.Path(__file__).with_name('iap_mock.js'))
 NATIVE = """window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:n=>n==='KlampStore',Plugins:{KlampStore:window.__klampStoreMock}};
 window.__store=window.__klampStoreMock;delete window.__klampStoreMock;"""
-FREE = ['skog', 'bro', 'n_hall1', 'gard', 'grotta']
+FREE = ['skog', 'bro', 'n_hall1', 'gard', 'n_raft1', 'grotta']  # Midgard: gratisdelen
+NF = len(FREE)
 RES = []
 
 def check(name, ok, info=''):
@@ -84,30 +85,30 @@ async def main():
         for k, nid in enumerate(FREE[:-1]):
             await pg.evaluate(f"()=>{{{R}['{nid}']={json.dumps(rec_for([nid])[nid])};}}")
             prog.append(await opened(pg))
-        check('vanlig progression nod för nod', prog == [[0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4]], prog)
+        check('vanlig progression nod för nod', prog == [list(range(k + 2)) for k in range(NF - 1)], prog)
         await pg.evaluate("()=>{const K=window.__klamp;K.SET.tab='mini';K.go('sLevels')}"); await pg.wait_for_timeout(500)
         mm = await pg.evaluate("()=>[...document.querySelectorAll('.mcard:not(.lk) [data-mp]')].map(b=>b.dataset.mp+b.dataset.v)")
-        check('minispelsmenyn: bara Jarlens fest', sorted(mm) == ['hall1', 'halle'], mm)
+        check('minispelsmenyn: bara Jarlens fest och Flottfärden', sorted(mm) == ['hall1', 'halle', 'raft1', 'rafte'], mm)
         await pg.evaluate("()=>{const K=window.__klamp;K.SET.tab='saga';K.go('sLevels')}")
-        for n, want in [(0, 'skog'), (1, 'bro'), (2, 'hall'), (3, 'gard'), (4, 'grotta')]:
+        for n, want in [(0, 'skog'), (1, 'bro'), (2, 'hall'), (3, 'gard'), (4, 'raft'), (5, 'grotta')]:
             await pg.evaluate(f"()=>window.__klamp.startNode({n})"); await pg.wait_for_timeout(400)
             check(f'Midgard gratis: nod {n} startar', await started(pg) == want); await stop(pg)
-        await pg.evaluate("()=>window.__klamp.startNode(5)"); await pg.wait_for_timeout(300)
+        await pg.evaluate("()=>window.__klamp.startNode(6)"); await pg.wait_for_timeout(300)
         check('kapitel 2 utan köp: köpkortet i stället', await started(pg) is None and (await card(pg))['vis'])
         allerr += errs; await pg.close()
 
         # gammal sparfil med hela sagan, köpt, allOpen=true: allt finns kvar
-        allids = ['skog', 'bro', 'n_hall1', 'gard', 'grotta', 'n_ship1', 'strand', 'trollskog']
+        allids = ['skog', 'bro', 'n_hall1', 'gard', 'n_raft1', 'grotta', 'n_ship1', 'strand', 'trollskog']
         pg, errs = await open_app(b, rec=rec_for(allids), gold=777, mockst={'server': True, 'local': True})
         s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,stars:K.REC().strand.stars,open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
         check('köpt + allOpen=true: köpet, guldet och stjärnorna finns kvar', s['owned'] and s['gold'] == 777 and s['stars'] == 2, s)
-        check('köpt + allOpen=true: öppet så långt man kommit, inte längre', s['open'] == list(range(9)), s['open'])
+        check('köpt + allOpen=true: öppet så långt man kommit, inte längre', s['open'] == list(range(len(allids) + 1)), s['open'])
         allerr += errs; await pg.close()
 
         # inte köpt, framsteg långt in: progress kvar men låst
         pg, errs = await open_app(b, rec=rec_for(allids), gold=777)
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,done7:K.nodeDone(7),open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
-        check('inte köpt: framsteg kvar, kapitel 2 låst', not s['owned'] and s['done7'] and s['gold'] == 777 and s['open'] == [0, 1, 2, 3, 4], s)
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,done7:K.nodeDone(8),open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
+        check('inte köpt: framsteg kvar, kapitel 2 låst', not s['owned'] and s['done7'] and s['gold'] == 777 and s['open'] == list(range(NF)), s)
         allerr += errs; await pg.close()
 
         # köpkortet och Återställ köp som förut
@@ -122,7 +123,7 @@ async def main():
         await setmock(pg, next='pending'); await pg.click('#buyGo'); await pg.wait_for_timeout(500)
         check('köpkortet: väntande köp', 'väntar på godkännande' in (await card(pg))['st'])
         await pg.evaluate("()=>window.__store.approve()"); await pg.wait_for_timeout(300)
-        check('köpkortet: godkänt köp låser upp', await pg.evaluate("()=>window.__klamp.IAP.owned&&window.__klamp.nodeOpen(5)"))
+        check('köpkortet: godkänt köp låser upp', await pg.evaluate("()=>window.__klamp.IAP.owned&&window.__klamp.nodeOpen(6)"))
         await pg.click('#buyGo'); await pg.wait_for_timeout(400); await pg.click('#ncPlay'); await pg.wait_for_timeout(500)
         check('köpkortet: kapitel 2 startar efter köp', await started(pg) == 'ship'); await stop(pg)
         allerr += errs; await pg.close()
@@ -133,7 +134,7 @@ async def main():
         check('Återställ köp i inställningarna', r['owned'] and 'Upplåst' in r['v'], r)
         allerr += errs; await pg.close()
         pg, errs = await open_app(b, rec=rec_for(FREE), mockst={'server': False, 'local': False})
-        await pg.evaluate("()=>window.__klamp.showBuy(5)"); await pg.wait_for_timeout(400)
+        await pg.evaluate("()=>window.__klamp.showBuy(6)"); await pg.wait_for_timeout(400)
         await pg.click('#buyRest'); await pg.wait_for_timeout(500)
         check('Återställ köp utan tidigare köp: meddelande', 'Inget tidigare köp' in (await card(pg))['st'])
         allerr += errs; await pg.close()

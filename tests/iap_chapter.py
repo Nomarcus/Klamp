@@ -35,7 +35,7 @@ async def main():
         await pg.click('.mnode.cur', force=True); await pg.wait_for_timeout(400)
         await pg.click('#ncPlay'); await pg.wait_for_timeout(600)
         played = []
-        for step in range(5):
+        for step in range(6):
             g = await pg.evaluate("()=>{const G=window.__klamp.G();return {on:G.on,id:G.mini?G.mini.node:G.lv.id,mini:!!G.mini}}")
             if not g['on']:
                 print('stannade', g); break
@@ -43,13 +43,13 @@ async def main():
             await wait_end(pg)
             r = await pg.evaluate("()=>({t:document.querySelector('#rTitle').textContent,next:!document.querySelector('#rNext').hidden&&!document.querySelector('#rNext').disabled,id:window.__klamp.G().mini?window.__klamp.SAGA[window.__klamp.G().mini.node].id:window.__klamp.G().lv.id})")
             played.append(r); print('spelade', r)
-            if step == 4:
+            if step == 5:
                 await pg.screenshot(path=str(OUT / 'iap_chapter_res.png'))
             await pg.click('#rNext'); await pg.wait_for_timeout(900)
-        s = await pg.evaluate("()=>{const K=window.__klamp;return {buy:!document.querySelector('#buyCard').hidden,on:K.G().on,done:[0,1,2,3,4].map(K.nodeDone),open5:K.nodeOpen(5)}}")
+        s = await pg.evaluate("()=>{const K=window.__klamp;return {buy:!document.querySelector('#buyCard').hidden,on:K.G().on,done:[0,1,2,3,4,5].map(K.nodeDone),open5:K.nodeOpen(6)}}")
         print('efter kapitel 1', s)
         await pg.screenshot(path=str(OUT / 'iap_chapter_buy.png'))
-        ok1 = [r['id'] for r in played] == ['skog', 'bro', 'n_hall1', 'gard', 'grotta'] and all(r['t'] == 'SEGER!' and r['next'] for r in played)
+        ok1 = [r['id'] for r in played] == ['skog', 'bro', 'n_hall1', 'gard', 'n_raft1', 'grotta'] and all(r['t'] == 'SEGER!' and r['next'] for r in played)
         ok2 = s['buy'] and not s['on'] and all(s['done']) and not s['open5']
         await pg.wait_for_function("()=>/39,00/.test(document.querySelector('#buyGo').textContent)", timeout=5000)
         await pg.click('#buyGo'); await pg.wait_for_timeout(600)
