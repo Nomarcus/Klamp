@@ -1,7 +1,7 @@
 # KLAMP – grenen är redo för iPhone-bygge
 
 **Gren:** `claude/klamp-fullgame-iap`
-**Skriven:** natten mot 8 december 2026, efter att alla tester nedan gått igenom.
+**Skriven:** 8 december 2026, efter att alla tester nedan gått igenom.
 
 Den här filen ligger i grenens sista commit. Allt i commitarna före den är testat enligt listan nedan.
 
@@ -12,68 +12,70 @@ Codemagic-flödet **Klamp - Purchase check (simulator build, no upload)** (`klam
 Det här är inte gjort, med flit:
 
 - Codemagic är inte startat.
-- Inget är mergat till `main` eller `klamp/internal-testflight`.
+- Inget är mergat till `klamp/internal-testflight`.
 - Inget är uppladdat till TestFlight eller App Store.
+
+## Marcus ändringar för iOS 27 är med
+
+Commitarna `843979d` (scenstöd i `AppDelegate.swift`) och `89d862e` (scenmanifestet i `Info.plist`) ligger kvar oförändrade. Allt nytt är sammanslaget ovanpå dem.
 
 ## Byggfelet är åtgärdat (SwiftPM)
 
 - **Låst version:** `@capacitor/core`, `@capacitor/ios` och `@capacitor/cli` är låsta till exakt **8.3.7** i `package.json` och `package-lock.json`. Taggen 8.3.8, som Xcode letade efter, finns inte i `capacitor-swift-pm`.
 - **Package.swift:** `ios/App/CapApp-SPM/Package.swift` pekar på `capacitor-swift-pm` med `exact: "8.3.7"`.
-- **Taggen 8.3.7 är kontrollerad:**
-  - den har produkterna Capacitor och Cordova
-  - båda xcframework-zipparna går att ladda ner
-  - deras sha256 stämmer med checksummorna i taggens `Package.swift`
 - **Plugins:** Haptics och Preferences 8.0.1 kräver `from: "8.0.0"` och passar ihop med 8.3.7.
-- **Inga gamla versioner kvar:**
-  - ingen `Package.resolved` är incheckad
-  - ingen fil i grenen nämner 8.3.8
-  - `npx cap sync ios` ändrar ingen incheckad fil
+- **Inga gamla versioner kvar:** ingen `Package.resolved` är incheckad, ingen fil i grenen nämner 8.3.8, och `npx cap sync ios` ändrar ingen incheckad fil.
 
 ## Köp och gratisdel
 
-- **Gratis:** Midgard, alltså kapitel 1 med nod 0–4: Skogen, Bron, Jarlens fest, Gården och Grottan.
-- **Betalt:** de övriga 33 av 38 noderna kräver helspelet `com.nomarcus.klamp.fullgame`.
+- **Gratis:** Midgard, alltså kapitel 1 med nod 0–5: Skogsstigen, Vättebron, Jarlens gästabud, Gårdsräden, **Flottfärden** och Gravhögen. Det betyder två gratis minispel: Mjödhallen och Flotthoppet.
+- **Betalt:** de övriga 32 av 38 noderna kräver helspelet `com.nomarcus.klamp.fullgame`.
+- **Mardröm (☠)** följer den svåra varianten II och kräver alltså köpet. Utan köp finns ingen knapp, och variant n går inte att starta.
 - **Testbutiken:** avbrutet, väntande och godkänt köp fungerar, liksom "Återställ köp".
 - **Inga testknappar:** "Öppna alla banor" och "Testguld +500" finns inte i appen. `scripts/stage_ios.py` tar bort dem, och bygget avbryts om något blir kvar.
 - **Gammal sparfil:** en sparfil med `allOpen=true` låser inte upp betalda banor. Framsteg, stjärnor, guld och köp finns kvar.
 
 ## Nytt i grenen sedan förra bygget
 
-- **Sex nya hjältar**, 13 totalt: plundraren, sköldmön, skalden, Ulf, smeden och valkyrian. Var och en har en egen förmåga och låses upp av en nod i sagan.
-- **Flotthoppet**, ett nytt styrspel utan trummor:
-  - Gubben syns bakifrån och hoppar själv i takt.
-  - Man drar i sidled för att landa på flottarna.
-  - Spelet har två noder i sagan, i kapitel 2 och 6 (båda betalda), och ett endless-läge.
-- **Buggfix:** Irrblossmyren (kapitel 2) gick inte att vinna. Två irrbloss i otakt höll truppen i SKÖLD för alltid, och felet finns även i webbversionen på `main`. Efter två anfallscykler i rad hämtar fienderna nu andan en cykel.
+- **Flotthoppet är gratis:** Flottfärden ligger nu i Midgard (nod 4), före Gravhögen.
+- **Variation i marschen:**
+  - Varannan marsch i rad smyckar hövdingen ut med KLING på "och", och du härmar honom.
+  - **Språngmarsch** är frivillig. Lägg KLING på alla tre "och" i MARSCH, så springer truppen 1,7 gånger så långt och får bonus.
+- **Mardröm (☠)** är en supersvår nivå i alla nio minispel, och den låses upp när man vunnit II:
+  - snävare tajming, högre tempo och de svåraste mönstren från start
+  - dolda svar och få hjärtan, där varje miss kostar ett
+- **Buggfix:** Örnflykten kunde krascha i ritningen när ett tryck tidsstämplades en aning framåt.
 
 ## Tester som gick igenom
 
-Testerna kördes på grenens slutliga kod i Linux med Chromium och Playwright.
+Testerna kördes i Linux med Chromium och Playwright, på grenens kod och på samma spelkod i webbgrenen.
 
 | Test | Resultat |
 |---|---|
-| Ren `npm ci` och alla steg i Purchase check utom `xcodebuild` | OK |
-| `ios_build_check.py`: appens paketerade sida med gratisdel, allOpen, köp, återställning och inga testknappar | 24/24 |
-| `iap_flow.py`: köpflöden i webb- och appläge | 39/39 |
-| `iap_chapter.py` mot appbygget med `allOpen=true`: kapitel 1 utan köp, köpkortet och kapitel 2 efter köp | 3/3 |
+| `npm test`, `build:ios`, `cap sync ios`, `cmp`, testknappar och StoreKit-JSON (stegen i Purchase check utom `xcodebuild`) | OK |
+| `ios_build_check.py`: appens paketerade sida med gratisdel, allOpen, köp, återställning, Mardröm och inga testknappar | 28/28 |
+| `iap_flow.py`: köpflöden i webb- och appläge | 40/40 |
+| `iap_chapter.py` mot appbygget med `allOpen=true`: Midgard (sex noder) utan köp, köpkortet efter Gravhögen och kapitel 2 efter köp | 3/3 |
 | `iap_chapter.py` mot webben | 3/3 |
 | `app_check.py`: inga nätanrop, typsnitt, vibration och sparning via Preferences | OK |
 | `syntax_check.py`, `saga_flow.py`, `free_saga.py` | OK |
 | Alla 20 banor med perfect-botten | 20/20 SEGER ★★★ |
-| Alla 9 minispel, normal och svår, med perfect-botten* | 18/18 vunna |
-| Endless i alla 9 minispel utan tryck* | 9/9 tar slut |
-| Flotthoppet på slutkoden: perfect på normal och svår | vunna, 97/97 och 141/141 landningar |
-| Flotthoppet på slutkoden: slarvig bot på normal | vunnen ★★☆ |
-| Flotthoppet på slutkoden: endless utan styrning | tar slut |
+| Språngmarsch-botten på bana 0, 2, 6, 10, 16 och 19 | 6/6 vunna |
+| Slarvig bot på bana 2, 8 och 12 | vunna, ★★☆ |
+| Alla 9 minispel på normal, svår och Mardröm med perfect-botten | 27/27 SEGER ★★★ |
+| Slarvig bot på Mardröm (8 minispel) | förlorar alla, som det ska vara |
+| Endless i alla 9 minispel utan tryck | 9/9 tar slut |
 
-\* Minispelen kördes på koden från strax före de två sista ändringarna: Flotthoppets mål och layout, och fiendernas andningspaus. Minispelen använder inte fiendernas anfallsregel, och Flotthoppet kördes om på den slutliga koden.
+Banorna och minispelen kördes på webbgrenens kod (`cb48ee6`). Det är samma spelkod som här; köpgrenen lägger bara till köpspärren och appbitarna, och dem täcker köptesterna ovan.
 
 ## Inte testat på riktig iPhone
 
 - **Bygget:** själva Xcode-bygget och SwiftPM-upplösningen. Det finns ingen Mac här, och det är just det som Purchase check gör.
 - **Riktiga köp:** StoreKit, varken i sandbox eller med `KlampStore.storekit` i simulatorn. Testerna ovan kör mot en låtsasbutik (`tests/iap_mock.js`).
+- **iOS 27-starten:** Marcus scenändringar är inte körda här, eftersom de bara syns i en riktig iOS-app.
 - **Spelkänslan på telefonen:**
-  - hur touchstyrningen i Flotthoppet känns, hur snabbt den svarar och att sidan inte scrollar
+  - Mardröm med touch: om de snäva fönstren känns rättvisa med telefonens ljudfördröjning (kalibreringen räknas med)
+  - styrningen i Flotthoppet
   - vibration och ljudfördröjning
 - **Sparningen:** att sparfilen återställs från Preferences i en riktig WKWebView efter att appen rensats eller startats om.
 - **Prestanda:** hur spelet flyter och hur varm telefonen blir på äldre iPhones.
