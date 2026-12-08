@@ -1,7 +1,7 @@
 """Testar appens byggda webbdel (ios/App/App/public/index.html, eller www/index.html) som om den körs i iPhone-appen:
 låtsas-Capacitor med testbutiken som Capacitor.Plugins.KlampStore.
 Kollar att "Öppna alla banor" och "Testguld" saknas, att en gammal allOpen=true inte låser upp något,
-att Midgard är gratis och går framåt som vanligt, att framsteg, guld och köp finns kvar, och att köpkortet och Återställ köp fungerar.
+att Midgard är gratis och går framåt som vanligt, att framsteg, guld och köp finns kvar, att Mardröm kräver köpet, och att köpkortet och Återställ köp fungerar.
 Kör först:  npm run build:ios && npx cap copy ios
 Exempel:    python3 tests/ios_build_check.py [sökväg till index.html]"""
 import asyncio, json, pathlib, sys
@@ -109,6 +109,25 @@ async def main():
         pg, errs = await open_app(b, rec=rec_for(allids), gold=777)
         s = await pg.evaluate("()=>{const K=window.__klamp;return {owned:K.IAP.owned,gold:K.SAVE.gold,done7:K.nodeDone(8),open:[...Array(K.SAGA.length).keys()].filter(n=>K.nodeOpen(n))}}")
         check('inte köpt: framsteg kvar, kapitel 2 låst', not s['owned'] and s['done7'] and s['gold'] == 777 and s['open'] == list(range(NF)), s)
+        allerr += errs; await pg.close()
+
+        # Mardröm (☠): följer II, så den kräver köpet i appen och öppnas av en vunnen II
+        ALLWON = """()=>{const K=window.__klamp,R=K.REC();for(const N of K.SAGA)R[N.id]=N.k==='M'?{won:true,best:10}:{stars:2,score:900};
+          const s2=K.SAGA.find(N=>N.type==='ship'&&N.v===2);delete R[s2.id];R['mf_hall2']={won:true};K.SET.tab='mini';K.go('sLevels')}"""
+        NMB = "()=>[...document.querySelectorAll('[data-v=\"n\"]')].map(b=>b.dataset.mp+b.dataset.v+(b.disabled?'-lås':''))"
+        pg, errs = await open_app(b, rec=rec_for(FREE))
+        await pg.evaluate(ALLWON); await pg.wait_for_timeout(500)
+        nb = await pg.evaluate(NMB)
+        await pg.evaluate("()=>window.__klamp.startMini('hall',{v:'n'})"); await pg.wait_for_timeout(400)
+        check('Mardröm utan köp: ingen knapp, och den startar inte', nb == [] and await started(pg) is None, nb)
+        allerr += errs; await pg.close()
+        pg, errs = await open_app(b, rec=rec_for(FREE), mockst={'server': True, 'local': True})
+        await pg.evaluate(ALLWON); await pg.wait_for_timeout(500)
+        nb = await pg.evaluate(NMB)
+        check('Mardröm efter köp: öppen där II är vunnen, låst där den inte är det', len(nb) == 9 and 'halln' in nb and 'shipn-lås' in nb, nb)
+        await pg.evaluate("()=>document.querySelector('[data-mp=\"hall\"][data-v=\"n\"]').click()"); await pg.wait_for_timeout(400)
+        nm = await pg.evaluate("()=>{const G=window.__klamp.G();return !!(G.on&&G.mini&&G.mini.cfg.nm&&G.mini.type==='hall')}")
+        check('Mardröm efter köp: knappen startar Mjödhallen ☠', nm)
         allerr += errs; await pg.close()
 
         # köpkortet och Återställ köp som förut
