@@ -26,7 +26,8 @@ You can also tap the drum buttons on mobile.
 - **Saga:** a long adventure map with 36 stops across 6 chapters. It mixes 20 marching levels with 16 mini-games, and has fog, landmarks and a troop that walks between the stops.
 - **Free play:** in The Silent Drum (chapter 3) the chief stays silent. You drum the commands from memory and choose them yourself: march, attack, shield, retreat or rest. A yellow **!** over an enemy means an attack is coming (SHIELD). A red **!** means a huge one (RETREAT).
 - **Mini-games (8):** Jarl's Feast, Longship, The Escape, Smithy, Shield Wall, Duel, Ice Fishing and Eagle Flight.
-  - Each has a normal mode, a hard mode and an endless mode.
+  - Each has a normal mode, a hard mode, a **Nightmare** mode and an endless mode.
+  - Nightmare (☠) unlocks once you beat the hard mode. It has tighter timing, a faster beat, the hardest patterns from the start, hidden answers and a few hearts where every miss costs one.
   - Each has its own song, and the notes follow the beat. The Jarl's Feast has four songs to choose from.
   - Before each one in the saga, the chief tells you why it matters.
 - **Village:** spend gold on upgrades and new classes.
@@ -53,7 +54,7 @@ Then run:
 
 ```bash
 python3 tests/syntax_check.py                       # syntax check of all JavaScript
-python3 tests/mini_bot.py perfect ship:1,hall:2     # play mini-games (1 = normal, 2 = hard, e = endless)
+python3 tests/mini_bot.py perfect ship:1,hall:2     # play mini-games (1 = normal, 2 = hard, n = nightmare, e = endless)
 python3 tests/level_bot.py 0 sloppy                 # play a level with a sloppy bot
 python3 tests/level_bot.py 2 sprint                 # perfect, plus a CLANG on every 'and' in MARCH (sprint march)
 python3 tests/saga_flow.py                          # saga map: fail, skip, move on

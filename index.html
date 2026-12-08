@@ -243,6 +243,8 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .mtx b{display:block;font-size:20px}.mtx .ls{display:block;font-size:14px;color:var(--dim)}.mrec{display:block;font-size:13px;color:#ffd34d;margin-top:3px}
 .mbtns{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
 .mbtns .btn.sm{min-height:44px;font-size:16px;padding:0 8px}
+.mbtns .nmb{grid-column:1/-1;background:#3a0c18;color:#ff8a94;border-color:#07040a}.mbtns .nmb:disabled{opacity:.55;font-size:14px}
+.mrec.nmw{color:#ff6a7a}#game.nm #gName{color:#ff6a7a}
 
 .smap{border:5px solid #5c3920;border-radius:14px;box-shadow:0 0 0 3px #07040a,0 8px 0 #07040a,inset 0 0 0 2px #8a5a30;background:#2a1a10}
 .smap::before,.smap::after{content:"";position:absolute;z-index:4;width:10px;height:10px;border-radius:50%;background:#c8ccd8;border:2px solid #3a2410;top:6px;left:6px;box-shadow:0 0 0 1px #07040a}
@@ -761,7 +763,7 @@ const SAGA_TX={
   lv_fri1:'The Silent Drum',lvs_fri1:'Free play – drum the commands from memory',st_fri1:"The spirit drum has fallen silent in the giant's shadow. Now you lead the troop – drum the commands from memory! A yellow ! means an attack is coming: SHIELD. A red ! means a huge one: RETREAT.",
   hint_free0:'Free play! No spirit drum – you choose the commands.',hint_free:'Your turn – drum any command from memory.',hint_free_att:'Yellow ! = {s} · Red ! = {r}',free_unk:'Unknown command!',hint_free_fail:'Forgot? Pause to see the drum language.',hint_free_time:'Right command – but keep the beat!',
   saga_intro:'Hear me, drummer! Fenrir has broken his chains. If the wolf reaches Bifrost, Ragnarök comes. We march from the village – over fjords, mountains and snow – all the way to the rainbow bridge. Your drum leads the way!',
-  b_onward:'Onward!',map_title:'The Road to Bifrost',ch_n:'Chapter {n}',map_fog:'Shrouded in mist',map_fogst:'No one knows what waits beyond the mist. Fight your way there to see.',tab_saga:'Adventure',tab_mini:'Mini-games',b_play:'Play',m_hard:'Hard',m_endless:'Endless',m_best:'Best ∞: {n}',m_nobest:'No endless record yet',
+  b_onward:'Onward!',map_title:'The Road to Bifrost',ch_n:'Chapter {n}',map_fog:'Shrouded in mist',map_fogst:'No one knows what waits beyond the mist. Fight your way there to see.',tab_saga:'Adventure',tab_mini:'Mini-games',b_play:'Play',m_hard:'Hard',m_nm:'NIGHTMARE',m_nm_lock:'beat Hard first',m_nm_won:'Nightmare beaten',m_nm_done:'☠ You beat the Nightmare! The skalds will sing of this.',m_nm_h:'☠ NIGHTMARE: tighter timing, faster beat – {n} hearts, every miss costs one!',m_nm_h0:'☠ NIGHTMARE: tighter timing, faster beat, a stronger rival. No mercy!',m_nm_hr:'☠ NIGHTMARE: tighter timing, faster beat. Every miss drains the crowd – keep the hall roaring!',m_endless:'Endless',m_best:'Best ∞: {n}',m_nobest:'No endless record yet',
   m_lockmini:'Found on the adventure',m_skip:'Skip',m_tempo:'TEMPO {n}!',m_over:'GAME OVER',m_newrec:'New record!',m_score:'{n} {u}',
   u_ship:'m',u_smith:'rounds',u_hall:'points',u_duel:'rounds',u_eagle:'rings',map_here:'You are here',m_next:'Next: {n}',m_ko:'KO!',
   m_lives:'Lives',m_rock:'Crowd',m_chase:'The draug ship is gaining!',m_ship_he:'Row! Rocks: CLANG. The draug ship is chasing you.',m_smith_he:'Copy longer and longer melodies. 3 mistakes and it is over.',
@@ -796,7 +798,7 @@ const SAGA_TX={
   lv_fri1:'Den tysta trumman',lvs_fri1:'Fritt spel – trumma kommandona ur minnet',st_fri1:'Andetrumman har tystnat i jättens skugga. Nu leder du truppen – trumma kommandona ur minnet! Ett gult ! betyder att ett anfall kommer: SKÖLD. Ett rött ! betyder ett stort anfall: RETRÄTT.',
   hint_free0:'Fritt spel! Ingen andetrumma – du väljer kommandona.',hint_free:'Din tur – trumma valfritt kommando ur minnet.',hint_free_att:'Gult ! = {s} · Rött ! = {r}',free_unk:'Okänt kommando!',hint_free_fail:'Glömt? Pausa och se trumspråket.',hint_free_time:'Rätt kommando – men håll takten!',
   saga_intro:'Hör mig, trummis! Fenrir har slitit sina bojor. Når vargen Bifrost kommer Ragnarök. Vi marscherar från byn – över fjordar, berg och snö – ända till regnbågsbron. Din trumma leder vägen!',
-  b_onward:'Framåt!',map_title:'Resan till Bifrost',ch_n:'Kapitel {n}',map_fog:'Insvept i dimma',map_fogst:'Ingen vet vad som väntar bortom dimman. Kämpa er fram för att se.',tab_saga:'Äventyret',tab_mini:'Minispel',b_play:'Spela',m_hard:'Svår',m_endless:'Endless',m_best:'Rekord ∞: {n}',m_nobest:'Inget endless-rekord än',
+  b_onward:'Framåt!',map_title:'Resan till Bifrost',ch_n:'Kapitel {n}',map_fog:'Insvept i dimma',map_fogst:'Ingen vet vad som väntar bortom dimman. Kämpa er fram för att se.',tab_saga:'Äventyret',tab_mini:'Minispel',b_play:'Spela',m_hard:'Svår',m_nm:'MARDRÖM',m_nm_lock:'vinn Svår först',m_nm_won:'Mardröm besegrad',m_nm_done:'☠ Du besegrade Mardrömmen! Skalderna kommer sjunga om det här.',m_nm_h:'☠ MARDRÖM: snävare takt, högre tempo – {n} hjärtan, varje miss kostar ett!',m_nm_h0:'☠ MARDRÖM: snävare takt, högre tempo och en svårare motståndare. Ingen nåd!',m_nm_hr:'☠ MARDRÖM: snävare takt, högre tempo. Varje miss tömmer stämningen – håll hallen igång!',m_endless:'Endless',m_best:'Rekord ∞: {n}',m_nobest:'Inget endless-rekord än',
   m_lockmini:'Hittas på äventyret',m_skip:'Hoppa över',m_tempo:'TEMPO {n}!',m_over:'SLUT!',m_newrec:'Nytt rekord!',m_score:'{n} {u}',
   u_ship:'m',u_smith:'rundor',u_hall:'poäng',u_duel:'rundor',u_eagle:'ringar',map_here:'Du är här',m_next:'Nästa: {n}',m_ko:'KO!',
   m_lives:'Liv',m_rock:'Publiken',m_chase:'Draugskeppet hinner ikapp!',m_ship_he:'Ro! Stenar: KLING. Draugskeppet jagar dig.',m_smith_he:'Härma allt längre melodier. 3 fel och det är slut.',
@@ -2081,7 +2083,8 @@ function frame(now){
 /* ---------- minispel ---------- */
 let MTOP=10;
 const DCOL=['#ff6a4a','#4cc9ff','#ffd84a','#c49aff','#e8a868','#5ae0c0'];
-const winFor=sp=>{const dw=DF().win*((G.mini&&MINI[G.mini.type].wm)||1);return{p:Math.min(WIN.p*dw,sp*.3),g:Math.min(WIN.g*dw,sp*.4),o:Math.min(WIN.o*dw,sp*.49)};};
+const winFor=sp=>{const dw=(G.mini&&G.mini.cfg&&G.mini.cfg.nm?NM_WIN:DF().win)*((G.mini&&MINI[G.mini.type].wm)||1);return{p:Math.min(WIN.p*dw,sp*.3),g:Math.min(WIN.g*dw,sp*.4),o:Math.min(WIN.o*dw,sp*.49)};};
+const NM_WIN=.6;
 const mkSlot=(d,t,sp)=>({d,t,w:winFor(sp),res:''});
 const okRes=r=>r==='p'||r==='g'||r==='o';
 function cellsOf(p,M,mk){const sp=E.bar/p.length,out=[],L=p.length,idx=[];for(let j=0;j<L;j++)if(p[j]!=='.')idx.push(j);for(let j=0;j<L;j++){const ch=p[j];if(ch==='.'){out.push(null);continue;}const k=idx.indexOf(j),pv=k>0?idx[k-1]:idx[idx.length-1]-L,nx=k<idx.length-1?idx[k+1]:L+idx[0],gap=Math.max(1,Math.min(j-pv,nx-j,2));const sl=mkSlot(DI[ch],M*E.bar+j*sp,sp*gap);if(mk)G.mini.slots.push(sl);out.push(sl);}return out;}
@@ -2126,7 +2129,7 @@ function gridFor(el,L){const k=L===8?'g8':L===6?'g6':L===3?'three':'';if(el.data
 function uiMini(st){
   const m=G.mini,mg=MINI[m.type];if(!m)return;
   const M=Math.floor(st/E.bar);
-  if(M<1){setTxt($('#who'),M<0?T('m_ready'):T('who_count'));setTxt($('#cmdName'),'1 · 2 · 3 · 4');hintTxt(T(m.cfg.endless&&m.stage===1?'m_'+m.type+'_he':{smith:'m_smith_h1',duel:'m_duel_h0',shield:m.cfg.fire?'m_shield_h1f':'m_shield_h1'}[m.type]||'m_'+m.type+'_h'));}
+  if(M<1){setTxt($('#who'),M<0?T('m_ready'):T('who_count'));setTxt($('#cmdName'),'1 · 2 · 3 · 4');hintTxt(m.cfg.nm?T(m.cfg.rock?'m_nm_hr':m.cfg.lives?'m_nm_h':'m_nm_h0',{n:m.cfg.lives}):T(m.cfg.endless&&m.stage===1?'m_'+m.type+'_he':{smith:'m_smith_h1',duel:'m_duel_h0',shield:m.cfg.fire?'m_shield_h1f':'m_shield_h1'}[m.type]||'m_'+m.type+'_h'));}
   else mg.ui(st,M);
   if(m.cur){gridFor($('#gCall'),m.cur.length);boxes(callEls,m.cur,st,true);}else if(M<1&&!m.nxt){gridFor($('#gCall'),8);boxes(callEls,Array(8).fill(null),st);}else boxes(callEls,null,st);
   if(m.nxt){gridFor($('#gResp'),m.nxt.length);boxes(respEls,m.nxt,st,true);}else boxes(respEls,null,st);
@@ -2211,7 +2214,7 @@ const MINI={
   miss(s){const m=G.mini;if(m.ans)m.ans.bad++;},
   free(d,st){if(ctx)sKling(ctx.currentTime,.2,A.sfx,[1,1.26,1.5,2][d]);G.mini.ham=st;},
   ui(st,M){const m=G.mini;setTxt($('#who'),m.phase==='call'?T('m_smith_w1'):T('m_smith_w2'));setTxt($('#cmdName'),T('m_smith_n',{n:m.seq.length}));hintTxt(m.phase==='call'?T('m_smith_h1'):T('m_smith_h2'));$('#gProg').style.width=Math.min(100,(m.seq.length-1)/7*100)+'%';},
-  stats(m){return{rows:[[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P],[T('st_hearts'),G.hearts]],grade:G.hearts>=3?3:G.hearts===2?2:1};},
+  stats(m){return{rows:[[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P],[T('st_hearts'),G.hearts]],grade:G.hearts>=Math.min(3,G.maxHearts)?3:G.hearts>=Math.min(3,G.maxHearts)-1&&G.hearts>=1?2:1};},
   draw(st,dt,T){const m=G.mini;R(0,0,VW,VH,'#1a1210');for(let y=0;y<GY;y+=8)for(let x=(y/8%2)*8;x<VW;x+=16)R(x,y,15,7,'#241812');
     const fx=Math.round(VW*.12),fl=Math.sin(T*12);R(fx-12,GY-26,26,26,'#3a2a20');R(fx-9,GY-20,20,14,'#120806');for(let i=0;i<6;i++){const h=6+Math.round((Math.sin(T*10+i*1.3)+1)*4);R(fx-8+i*3,GY-6-h,3,h,i%2?'#ff8a2a':'#ffd84a');}px.globalAlpha=.12+.04*fl;R(fx-30,GY-50,70,50,'#ff8a2a');px.globalAlpha=1;
     R(0,GY,VW,VH-GY,'#2a1a12');R(0,GY,VW,1,'#5a4030');
@@ -2302,7 +2305,7 @@ const MINI={
   arrow(x,y,d){const c=DCOL[d];if(d===0){R(x-3,y+1,7,2,OUT);R(x-2,y,5,1,OUT);R(x-1,y-1,3,1,OUT);R(x-2,y+1,5,1,c);R(x-1,y,3,1,c);R(x,y-1,1,1,c);}
     else if(d===3){R(x-3,y-1,7,2,OUT);R(x-2,y+1,5,1,OUT);R(x-1,y+2,3,1,OUT);R(x-2,y-1,5,1,c);R(x-1,y,3,1,c);R(x,y+1,1,1,c);}
     else{R(x-3,y-1,7,3,OUT);R(x-2,y,5,1,c);R(x+2,y-1,2,3,OUT);R(x+2,y,1,1,c);}},
-  bird(ex,ey,st,m){const ft=st-m.flap,ph=ft<.3?Math.floor(ft*13)%3:(Math.floor(st*2.5)%2?3:4);
+  bird(ex,ey,st,m){const ft=Math.max(0,st-m.flap),ph=ft<.3?Math.floor(ft*13)%3:(Math.floor(st*2.5)%2?3:4);
     const P=(x,y,w,h,c)=>R(ex+x,ey+y,w,h,c);
     /* vinge från axeln (rx,ry) till spetsen (tx,ty): framkant ljus, spetsfjädrar mörka, bakkant åt stjärten */
     const wing=(rx,ry,tx,ty,w0,far)=>{const dx=tx-rx,dy=ty-ry,n=Math.max(Math.abs(dx),Math.abs(dy),1),vert=Math.abs(dy)>=Math.abs(dx);
@@ -2343,13 +2346,13 @@ const MINI={
 /* ---------- minispel v2: varianter, längre spel, endless ---------- */
 const MSONG={ship:9,smith:3,hall:1,duel:5,eagle:4},MTHEME={ship:'skog',smith:'hall',hall:'hall',duel:'hall',eagle:'frost'};
 const MVAR={
- ship:{1:{bpm:92,len:900,rival:9},2:{bpm:100,len:1150,rival:9.3,storm:1},e:{bpm:92,step:5,stageBars:12}},
- smith:{1:{bpm:92,drums:[0,1,2],max:7,hard:3},2:{bpm:100,drums:[0,1,2,3],max:8,hard:4},e:{bpm:92,drums:[0,1,2,3],max:8,step:5}},
- hall:{1:{bpm:96,lanes:3,bars:28},2:{bpm:108,lanes:4,bars:32},e:{bpm:96,lanes:4,step:6,stageBars:16}},
- duel:{1:{bpm:100,drums:3,rounds:5,skill:0},2:{bpm:108,drums:4,rounds:6,skill:2},e:{bpm:100,drums:4,step:5,stageRounds:3}},
- eagle:{1:{bpm:92,bars:24},2:{bpm:100,bars:28,wind:1},e:{bpm:92,step:5,stageBars:12}}
+ ship:{1:{bpm:92,len:900,rival:9},2:{bpm:100,len:1150,rival:9.3,storm:1},n:{bpm:112,len:1300,rival:9.3,storm:1,lives:3},e:{bpm:92,step:5,stageBars:12}},
+ smith:{1:{bpm:92,drums:[0,1,2],max:7,hard:3},2:{bpm:100,drums:[0,1,2,3],max:8,hard:4},n:{bpm:112,drums:[0,1,2,3],max:8,hard:6,rnd:1,lives:2},e:{bpm:92,drums:[0,1,2,3],max:8,step:5}},
+ hall:{1:{bpm:96,lanes:3,bars:28},2:{bpm:108,lanes:4,bars:32},n:{bpm:124,lanes:4,bars:32,dn:1,rock:1},e:{bpm:96,lanes:4,step:6,stageBars:16}},
+ duel:{1:{bpm:100,drums:3,rounds:5,skill:0},2:{bpm:108,drums:4,rounds:6,skill:2},n:{bpm:116,drums:4,rounds:7,skill:5},e:{bpm:100,drums:4,step:5,stageRounds:3}},
+ eagle:{1:{bpm:92,bars:24},2:{bpm:100,bars:28,wind:1},n:{bpm:112,bars:32,wind:2,lives:5},e:{bpm:92,step:5,stageBars:12}}
 };
-function mcfg(type,v){const c=Object.assign({},MVAR[type][v]);c.endless=v==='e';return c;}
+function mcfg(type,v){const c=Object.assign({},MVAR[type][v]);c.endless=v==='e';c.nm=v==='n';return c;}
 function miniHurt(st){G.hearts--;G.dispHearts=G.hearts;heartsUI(true);vib(80);if(G.hearts<=0)miniEnd(false,st);}
 
 MINI.smith.listen1=1;MINI.duel.listen1=1;
@@ -2371,7 +2374,7 @@ Object.assign(MINI.ship,{
   let ln=m.lane;for(const s of m.cur)if(s&&s.d===2){m.haz.push({t:s.t,lane:ln,sl:s});ln=1-ln;}
   this.peek(M+1,ln);
   if(m.haz.length>30)m.haz=m.haz.filter(h=>h.t>M*E.bar-4);},
- miss(s,st){const m=G.mini;if(s.d===2){m.v*=.55;m.crash=st;m.cr++;shake(6);vib(120);if(ctx)sSlam(ctx.currentTime);spark(Math.round(VW*.32)+20,this.ly(m.lane),18,['#e6f6ff','#8a93a6','#8fe2ff'],80);if(m.cfg.endless)miniHurt(st);}else m.v=Math.max(0,m.v-.8);},
+ miss(s,st){const m=G.mini;if(s.d===2){m.v*=.55;m.crash=st;m.cr++;shake(6);vib(120);if(ctx)sSlam(ctx.currentTime);spark(Math.round(VW*.32)+20,this.ly(m.lane),18,['#e6f6ff','#8a93a6','#8fe2ff'],80);if(m.cfg.endless||m.cfg.lives)miniHurt(st);}else{m.v=Math.max(0,m.v-.8);if(m.cfg.lives)miniHurt(st);}},
  tick(st,dt){const m=G.mini,c=m.cfg;if(st<E.bar)return;const vmax=c.endless?14+m.stage:(m.dist/m.len>.75?18:14);
   m.v=Math.min(vmax,m.v*Math.pow(.815,dt));m.dist+=m.v*dt;
   if(c.endless){m.rd+=(7.5+m.stage*.9)*dt;if(m.rd>=m.dist&&!G.over){m.rd=m.dist-45;banner(T('m_chase'),'cfail');shake(8);if(ctx)sSlam(ctx.currentTime);miniHurt(st);}G.score=Math.round(m.dist);}
@@ -2390,7 +2393,7 @@ Object.assign(MINI.smith,{
  drumsFor:c=>c.drums,
  mkSeq(n,d){return [0,2,4,6,1,3,5,7].slice(0,Math.min(8,n)).map(j=>({j,d:mdrum(j,d)})).sort((a,b)=>a.j-b.j);},
  rndSeq(n,d){const pos=new Set([0]);while(pos.size<Math.min(8,n))pos.add((Math.random()*8)|0);return [...pos].map(j=>({j,d:mdrum(j,d)})).sort((a,b)=>a.j-b.j);},
- init(c){return{seq:this.mkSeq(2,c.drums),heat:0,phase:'',ans:null,ham:-9,sh:-9,round:1,rounds:0,hard:false,hardLeft:c.hard||0};},
+ init(c){return{seq:c.rnd?this.rndSeq(4,c.drums):this.mkSeq(2,c.drums),heat:0,phase:'',ans:null,ham:-9,sh:-9,round:1,rounds:0,hard:false,hardLeft:c.hard||0};},
  bar(M,t){const m=G.mini,c=m.cfg,sp=E.bar/8,d=c.drums;
   if(M%2===1){
    if(m.ans){const bad=m.nxt.some(x=>x&&!okRes(x.res));
@@ -2398,7 +2401,7 @@ Object.assign(MINI.smith,{
      if(c.endless){G.score=m.rounds;if(m.rounds%6===0){m.stageReq=M*E.bar;return;}}
      if(m.hard){m.hardLeft--;if(!c.endless&&m.hardLeft<=0){miniEnd(true,M*E.bar);return;}}
      if(m.seq.length>=c.max)m.hard=true;
-     m.seq=m.hard?this.rndSeq(c.max-1+(Math.random()<.5?1:0),d):this.mkSeq(m.seq.length+1,d);}
+     m.seq=m.hard?this.rndSeq(c.max-1+(Math.random()<.5?1:0),d):c.rnd?this.rndSeq(m.seq.length+1,d):this.mkSeq(m.seq.length+1,d);}
     else{G.hearts--;G.dispHearts=G.hearts;heartsUI(true);if(G.hearts<=0){miniEnd(false,M*E.bar);return;}}}
    m.ans=null;m.phase='call';m.kind='call';m.L=Math.min(3,1+(m.round>>1));
    const p=Array(8).fill('.');for(const n of m.seq)p[n.j]='BKLG'[n.d];m.cur=cellsOf(p.join(''),M,false);m.nxt=null;
@@ -2407,8 +2410,8 @@ Object.assign(MINI.smith,{
  stageReset(m){m.seq=this.mkSeq(3,m.cfg.drums);m.hard=false;m.ans=null;m.ham=m.sh=-9;},
  ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),m.phase==='call'?T('m_smith_w1'):T('m_smith_w2'));setTxt($('#cmdName'),T('m_smith_n',{n:m.seq.length})+(m.hard?' 🔥':'')+(c.endless?' · '+m.rounds:''));
   hintTxt(c.endless&&M<3&&m.stage===1?T('m_smith_he'):m.phase==='call'?T('m_smith_h1'):T('m_smith_h2'));
-  $('#gProg').style.width=(c.endless?(m.rounds%6)/6*100:Math.min(100,m.rounds/(c.max-2+c.hard)*100))+'%';},
- stats(m){if(m.cfg.endless)return{rows:[[T('u_smith'),m.rounds],[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P]],grade:0};return{rows:[[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P],[T('st_hearts'),G.hearts]],grade:G.hearts>=3?3:G.hearts===2?2:1};},
+  $('#gProg').style.width=(c.endless?(m.rounds%6)/6*100:Math.min(100,m.rounds/(c.max-(c.rnd?4:2)+c.hard)*100))+'%';},
+ stats(m){if(m.cfg.endless)return{rows:[[T('u_smith'),m.rounds],[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P]],grade:0};return{rows:[[T('m_notes'),m.seq.length],[T('st_P'),G.stats.P],[T('st_hearts'),G.hearts]],grade:G.hearts>=Math.min(3,G.maxHearts)?3:G.hearts>=Math.min(3,G.maxHearts)-1&&G.hearts>=1?2:1};},
  escore:m=>m.rounds
 });
 
@@ -2416,7 +2419,7 @@ Object.assign(MINI.hall,{
  drumsFor:c=>c.lanes===3?[0,1,2]:[0,1,2,3],
  init(c){return{combo:0,best:0,hit:0,tot:0,done:0,mult:1,lanes:c.lanes,rock:70,flash:[-9,-9,-9,-9],tap:[-9,-9,-9,-9],tapOk:[0,0,0,0],bad:[-9,-9,-9,-9],
   M:0,heat:0,hl:0,vl:0,hv:0,hmax:0,hpend:0,hrise:0,lvT:-9,jt:-9,jk:'',missT:-9};},
- dens(M){const m=G.mini,c=m.cfg;if(c.endless)return Math.min(3,Math.floor((M-1)/5)+m.stage-1);const q=(M-1)/c.bars;return q<.2?0:q<.45?1:q<.75?2:3;},
+ dens(M){const m=G.mini,c=m.cfg;if(c.endless)return Math.min(3,Math.floor((M-1)/5)+m.stage-1);const q=(M-1)/c.bars;return c.dn?(q<.1?1:q<.35?2:3):q<.2?0:q<.45?1:q<.75?2:3;},
  FA:[['B.K.B.K.','B.K.B.K.','BBK.B.K.'],['BBK.BBK.','B.K.BLK.','B.KLB.K.','BBK.B.K.'],['B.KLB.KL','BLK.BLK.','BBKLBBK.','B.KLBBKL'],['BLKLBLKL','BBKLBBKL','BLK.BBKL','BLKLBBK.']],
  FB:[['B...B.K.','B.K.B...','B.K.BBK.'],['B.K.BBK.','BBK.BLK.','B.KLBLK.'],['BLKLB.K.','BBK.BLKL','B.KLBLKL'],['BBKLBLKK','BLKLBLKL','BBKKBBKL']],
  gen(M){const m=G.mini,lv=this.dens(M),ph=((M-1)%4+4)%4,pk=a=>a[(Math.random()*a.length)|0];
@@ -2426,7 +2429,7 @@ Object.assign(MINI.hall,{
  chart(M){const m=G.mini,c=m.cfg;if(!c.endless&&M>c.bars)return;if(c.endless&&M>c.stageBars)return;const cells=cellsOf(this.gen(M),M,true);m.tot+=cells.filter(Boolean).length;},
  pre(){this.chart(1);},
  bar(M,t){const m=G.mini,c=m.cfg;
-  if(c.endless){if(M>c.stageBars){m.stageReq=M*E.bar;return;}}else if(M>c.bars){miniEnd(m.hit/Math.max(1,m.tot)>=.6,M*E.bar);return;}
+  if(c.endless){if(M>c.stageBars){m.stageReq=M*E.bar;return;}}else if(M>c.bars){miniEnd(m.hit/Math.max(1,m.tot)>=(c.nm?.92:.6),M*E.bar);return;}
   m.M=M;this.hyp();
   if(m.hrise&&m.hrise===M){this.levelUp(m.hpend,M,t);m.hpend=0;m.hrise=0;}
   else if(m.hpend&&!m.hrise){m.hrise=M+1;sRiser(t+E.bar/2,E.bar/2);}
@@ -2442,17 +2445,17 @@ Object.assign(MINI.hall,{
   sSing(t,'e','h',tn[2],E.beat*.8,.36);sSing(t,'e','',tn[0],E.beat*.8,.28);if(lv>=4)sSing(t,'e','h',tn[1],E.beat*.8,.24);sBoom(t,.6+lv*.08,A.sfx);
   m.fx.push({t:M*E.bar,fn:()=>{if(m.hl<lv)return;m.vl=Math.max(m.vl,lv);m.lvT=M*E.bar;banner(T('hy'+lv),'cP');shake(2+lv);vib(40);const g=this.geo();spark(g.cx,g.hy-4,14+lv*6,['#ffd84a','#fff6c0','#ff8a2a','#ffffff'],70+lv*10);}});},
  hit(s,st,d){const m=G.mini;m.done++;m.tap[s.d]=st;m.jt=st;
-  if(okRes(s.res)){m.jk=s.res==='p'?'p':'g';m.combo++;m.best=Math.max(m.best,m.combo);m.hit++;m.flash[s.d]=st;m.tapOk[s.d]=1;m.mult=Math.min(4,1+Math.floor(m.combo/8));G.score+=({p:300,g:200,o:100})[s.res]*(m.mult-1);if(m.cfg.endless)m.rock=Math.min(100,m.rock+({p:4,g:3,o:2})[s.res]);
+  if(okRes(s.res)){m.jk=s.res==='p'?'p':'g';m.combo++;m.best=Math.max(m.best,m.combo);m.hit++;m.flash[s.d]=st;m.tapOk[s.d]=1;m.mult=Math.min(4,1+Math.floor(m.combo/8));G.score+=({p:300,g:200,o:100})[s.res]*(m.mult-1);if(m.cfg.endless||m.cfg.rock)m.rock=Math.min(100,m.rock+({p:4,g:3,o:2})[s.res]);
    m.heat=Math.min(1,m.heat+({p:.06,g:.04,o:.025})[s.res]);const g=this.geo(),vl=m.vl;spark(g.lx(s.d,g.hy),g.hy-2,3+vl*2,s.res==='p'?['#fff6c0','#ffd84a',DCOL[s.d]]:[DCOL[s.d],'#ffffff'],40+vl*12);}
   else{this.oops(st,d??s.d);m.tapOk[s.d]=0;this.drain(st);}
   this.hyp();},
  miss(s,st){G.mini.done++;this.oops(st,s?s.d:-1);this.hyp();this.drain(st);},
  oops(st,l){const m=G.mini;m.jt=st;m.jk='m';m.combo=0;m.mult=1;m.missT=st;if(l>=0)m.bad[l]=st;m.heat=Math.max(0,m.heat-.12);},
- drain(st){const m=G.mini;if(!m.cfg.endless)return;m.rock-=9;if(m.rock<=0&&!G.over){m.rock=0;miniEnd(false,st);}},
+ drain(st){const m=G.mini;if(!m.cfg.endless&&!m.cfg.rock)return;m.rock-=m.cfg.rock?12:9;if(m.rock<=0&&!G.over){m.rock=0;miniEnd(false,st);}},
  stageReset(m){m.flash=[-9,-9,-9,-9];m.tap=[-9,-9,-9,-9];m.bad=[-9,-9,-9,-9];m.phr=null;m.hrise=0;m.jk='';},
  ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),m.combo>2?m.combo+' '+T('inrow'):T('m_hall_w'));setTxt($('#cmdName'),'×'+m.mult+' · '+(c.endless?G.score:Math.round(m.hit/Math.max(1,m.done)*100)+' %'));
-  hintTxt(c.endless?(M<3&&m.stage===1?T('m_hall_he'):''):M<3?T('m_hall_h'):'');$('#gProg').style.width=(c.endless?m.rock:Math.min(100,(M-1)/c.bars*100))+'%';},
- stats(m){const a=m.hit/Math.max(1,m.tot);if(m.cfg.endless)return{rows:[[T('u_hall'),G.score],[T('st_combo'),m.best],[T('m_acc'),Math.round(a*100)+' %']],grade:0};return{rows:[[T('m_acc'),Math.round(a*100)+' %'],[T('st_combo'),m.best],[T('st_P'),G.stats.P]],grade:a>=.9?3:a>=.75?2:1};},
+  hintTxt(c.endless?(M<3&&m.stage===1?T('m_hall_he'):''):M<3?T('m_hall_h'):'');$('#gProg').style.width=(c.endless||c.rock?m.rock:Math.min(100,(M-1)/c.bars*100))+'%';},
+ stats(m){const a=m.hit/Math.max(1,m.tot);if(m.cfg.endless)return{rows:[[T('u_hall'),G.score],[T('st_combo'),m.best],[T('m_acc'),Math.round(a*100)+' %']],grade:0};return{rows:[[T('m_acc'),Math.round(a*100)+' %'],[T('st_combo'),m.best],[T('st_P'),G.stats.P]],grade:m.cfg.nm?(a>=.98?3:a>=.95?2:1):a>=.9?3:a>=.75?2:1};},
  escore:m=>G.score
 });
 
@@ -2492,7 +2495,7 @@ Object.assign(MINI.duel,{
 Object.assign(MINI.eagle,{
  drumsFor:()=>[0,1,3],
  init(c){return{y:2,from:2,mt:-9,flap:-9,got:0,tot:0,last:2,rings:[],plan:null,miss:0};},
- lvl(M){const m=G.mini,c=m.cfg;if(c.endless)return Math.min(3,Math.floor((M-1)/4)+m.stage-1);const q=(M-1)/c.bars;return c.wind?(q<.15?0:q<.35?1:q<.65?2:3):(q<.25?0:q<.5?1:q<.8?2:3);},
+ lvl(M){const m=G.mini,c=m.cfg;if(c.endless)return Math.min(3,Math.floor((M-1)/4)+m.stage-1);const q=(M-1)/c.bars;return c.wind>=2?(q<.08?1:q<.3?2:3):c.wind?(q<.15?0:q<.35?1:q<.65?2:3):(q<.25?0:q<.5?1:q<.8?2:3);},
  mk(M){const m=G.mini,lv=this.lvl(M),pos=lv<2?[0,2,4,6]:lv===2?[0,2,4,5,6]:[0,2,3,4,6,7],out=[];let dir=Math.random()<.5?1:-1;
   for(const j of pos){let h;if(lv===0)h=m.last+((Math.random()*3)|0)-1;else{if(Math.random()<.3)dir=-dir;h=m.last+(Math.random()<.75?dir:0);}
    h=Math.max(0,Math.min(4,h));if(h===m.last&&(h===0||h===4))dir=-dir;const d=h>m.last?0:h<m.last?3:1;m.last=h;out.push({j,d,h});}return out;},
@@ -2502,7 +2505,7 @@ Object.assign(MINI.eagle,{
   const sp=E.bar/8;m.rings=m.rings.filter(r=>!r.pv);m.cur=Array(8).fill(null);cur.forEach((o,i)=>{const nb=Math.min(i>0?o.j-cur[i-1].j:2,i<cur.length-1?cur[i+1].j-o.j:2,2),s=mkSlot(o.d,M*E.bar+o.j*sp,sp*nb);s.h=o.h;m.slots.push(s);m.rings.push(s);m.tot++;m.cur[o.j]=s;});
   m.nxt=Array(8).fill(null);for(const o of m.plan){m.nxt[o.j]={d:o.d,t:1e9,w:{o:0},res:'',show:true};m.rings.push({t:(M+1)*E.bar+o.j*sp,h:o.h,d:o.d,res:'',pv:1});}
   if(m.rings.length>48)m.rings=m.rings.filter(r=>r.t>M*E.bar-3);},
- miss(s,st){const m=G.mini;m.from=m.y;m.y=Math.max(0,m.y-1);m.mt=st;m.miss++;if(m.cfg.endless)miniHurt(st);},
+ miss(s,st){const m=G.mini;m.from=m.y;m.y=Math.max(0,m.y-1);m.mt=st;m.miss++;if(m.cfg.endless||m.cfg.lives)miniHurt(st);},
  peek(M1){const m=G.mini,sp=E.bar/8;m.plan=this.mk(M1);m.nxt=Array(8).fill(null);for(const o of m.plan){m.nxt[o.j]={d:o.d,t:1e9,w:{o:0},res:'',show:true};m.rings.push({t:M1*E.bar+o.j*sp,h:o.h,d:o.d,res:'',pv:1});}},
  stageReset(m){m.mt=m.flap=-9;m.plan=null;m.rings=[];},
  ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),T('m_eagle_w'));setTxt($('#cmdName'),m.got+(c.endless?'':' / '+m.tot));hintTxt(c.endless&&M<3&&m.stage===1?T('m_eagle_he'):M<4?T('m_eagle_h'):'');
@@ -2517,11 +2520,11 @@ function startMini(type,opt){
   if(opt.cont&&opt.from&&MVAR[type][opt.from])for(const k of['lanes','drums'])if(MVAR[type][opt.from][k]!==undefined)cfg[k]=MVAR[type][opt.from][k];
   const id=cfg.endless?'me_'+type:opt.node!=null?SAGA[opt.node].id:'mf_'+type+v;
   const lv={id,bpm:cfg.bpm,song:MSONG[type],theme:MTHEME[type],len:9e9,objs:[],cmds:[]};
-  G=newGame(0,lv);G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
-  const hearts=cfg.endless?3:mg.hearts?mg.hearts+(G.diff===0?1:0):0;if(hearts){G.hearts=G.maxHearts=G.dispHearts=hearts;}
+  G=newGame(0,lv);if(cfg.nm)G.diff=2;G.on=true;G.mini=Object.assign({type,cfg,v,opt,song:type==='hall'?hallSong():0,node:opt.node!=null?opt.node:null,stage:1,slots:[],fx:[],L:1,kind:'call',cur:null,nxt:null,stageReq:0},mg.init(cfg));
+  const hearts=cfg.endless?3:cfg.lives?cfg.lives:mg.hearts?mg.hearts+(G.diff===0?1:0):0;if(hearts){G.hearts=G.maxHearts=G.dispHearts=hearts;}
   theme=lv.theme;PART.length=0;NUMS.length=0;ZAPS.length=0;RINGS.length=0;NOTES.length=0;SHOTS.length=0;SHK.clear();menuStill=false;UI.key='';UI.hint='';UI.grp=null;camX=0;
-  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm','free');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');gm.classList.toggle('raftm',!!mg.steer);
-  $('#gName').textContent=(G.mini.node!=null?nodeName(G.mini.node):T('m_'+type)+(v===2?' II':''))+(cfg.endless?' ∞':'');heartsUI(false);
+  show(null);const gm=$('#game');gm.hidden=false;gm.classList.add('mini');gm.classList.remove('tutm','free');gm.classList.toggle('nohearts',!hearts);gm.classList.toggle('hallm',type==='hall');gm.classList.toggle('raftm',!!mg.steer);gm.classList.toggle('nm',!!cfg.nm);
+  $('#gName').textContent=(G.mini.node!=null?nodeName(G.mini.node):T('m_'+type)+(v===2?' II':v==='n'?' ☠':''))+(cfg.endless?' ∞':'');heartsUI(false);
   const ds=new Set(mg.drumsFor?mg.drumsFor(cfg):mg.drums);$$('.drum').forEach((b,i)=>b.hidden=!ds.has(i));const dr=$('.drums');dr.classList.remove('four','n2','n3','n4','n5','n6');dr.classList.add('n'+ds.size);if(ds.size===4)dr.classList.add('four');
   $('#gGold').textContent='0';bubEl.hidden=true;for(const c of chEls)c.className='chant';
   layout();clockOff=null;engStart(G.lv,'mini',1);wake();
@@ -2539,10 +2542,10 @@ function showMiniRes(){
     if(m.node!=null){const base=mg.gold*(m.v===2?1.5:1);gold=win?base+(!old.won?base:0):10;
       if(win&&type==='smith'&&!old.won){const cand=G.party.filter(h=>SAVE.own[h]&&SAVE.own[h].w<2);if(cand.length){const h=cand[(Math.random()*cand.length)|0];SAVE.own[h].w++;extra=T('m_smith_up',{h:T('hero_'+h)});}}
       REC[id]={won:!!(old.won||win),skip:old.skip,score:Math.max(old.score||0,G.score),fails:win?0:(old.fails||0)+1};}
-    else{gold=win?15:5;REC[id]={won:!!(old.won||win),score:Math.max(old.score||0,G.score)};}}
+    else{gold=win?(c.nm?(old.won?40:120):15):5;if(c.nm&&win&&!old.won)extra=T('m_nm_done');REC[id]={won:!!(old.won||win),score:Math.max(old.score||0,G.score)};}}
   gold=Math.round(gold*DF().gold)||0;if(!isFinite(SAVE.gold))SAVE.gold=0;SAVE.gold+=gold;saveGame();store.set('klamp3.rec',REC);
   leaveGame();engStop();
-  $('#rLv').textContent=(m.node!=null?nodeName(m.node):T('m_'+type)+(m.v===2?' II':''))+(c.endless?' ∞':'')+' · '+T('df'+G.diff);
+  $('#rLv').textContent=(m.node!=null?nodeName(m.node):T('m_'+type)+(m.v===2?' II':m.v==='n'?' ☠':''))+(c.endless?' ∞':'')+' · '+(c.nm?T('m_nm'):T('df'+G.diff));
   $('#rTitle').textContent=title;$('#rTitle').className=cls;$('#rStars').textContent=stars;
   $('#rScore').textContent=(c.endless?mg.escore(m):G.score).toLocaleString(SET.lang==='sv'?'sv-SE':'en-GB');
   $('#rStats').innerHTML=sr.rows.map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
@@ -2557,14 +2560,14 @@ function showMiniRes(){
 
 /* ---------- tre nya minispel: Flykten, Sköldmuren, Isfisket ---------- */
 Object.assign(MVAR,{
- run:{1:{bpm:96,bars:24},2:{bpm:108,bars:28,hard:1},e:{bpm:96,step:5,stageBars:12}},
- shield:{1:{bpm:92,rounds:12},2:{bpm:100,rounds:14,fire:1,hard:1},e:{bpm:92,fire:1,step:5}},
- fish:{1:{bpm:88,rounds:10},2:{bpm:96,rounds:12,hard:1},e:{bpm:88,step:4}}
+ run:{1:{bpm:96,bars:24},2:{bpm:108,bars:28,hard:1},n:{bpm:120,bars:28,hard:2,lives:4},e:{bpm:96,step:5,stageBars:12}},
+ shield:{1:{bpm:92,rounds:12},2:{bpm:100,rounds:14,fire:1,hard:1},n:{bpm:112,rounds:14,fire:1,hard:3,lives:3},e:{bpm:92,fire:1,step:5}},
+ fish:{1:{bpm:88,rounds:10},2:{bpm:96,rounds:12,hard:1},n:{bpm:108,rounds:12,hard:2,lives:3},e:{bpm:88,step:4}}
 });
 Object.assign(MSONG,{run:7,shield:3,fish:4});Object.assign(MTHEME,{run:'trollskog',shield:'torn',fish:'frost'});
 Object.assign(MICON,{run:'🏃',shield:'🛡️',fish:'🎣'});
 const MTYPES=['hall','ship','run','smith','shield','duel','fish','eagle'];
-function lvOf(M,c,stage){if(c.endless)return Math.min(3,Math.floor((M-1)/4)+stage-1);const q=(M-1)/(c.bars||24);return c.hard?(q<.15?1:q<.55?2:3):(q<.25?0:q<.55?1:q<.8?2:3);}
+function lvOf(M,c,stage){if(c.endless)return Math.min(3,Math.floor((M-1)/4)+stage-1);const q=(M-1)/(c.bars||24);return c.hard>=2?(q<.1?2:3):c.hard?(q<.15?1:q<.55?2:3):(q<.25?0:q<.55?1:q<.8?2:3);}
 
 MINI.run={drums:[0,1,2],gold:65,
  drumsFor:()=>[0,1,2],
@@ -2579,7 +2582,7 @@ MINI.run={drums:[0,1,2],gold:65,
   this.peek(M+1,c.endless?M>=c.stageBars:M>=c.bars);if(m.obs.length>40)m.obs=m.obs.filter(o=>o.t>M*E.bar-3);},
  hit(s,st){const m=G.mini;if(!okRes(s.res)){this.miss(s,st);return;}m.ok++;m.act=['jump','duck','slash'][s.d];m.actT=st;
   if(s.d===2){if(ctx)sSlash(ctx.currentTime);spark(Math.round(VW*.3)+16,GY-8,12,['#8a5a30','#3f8a32','#ffd84a'],70);}else if(ctx)sWhoosh(ctx.currentTime);if(m.cfg.endless)G.score=m.ok;},
- miss(s,st){const m=G.mini;m.cr++;m.crT=st;shake(5);vib(90);if(ctx)sHit(ctx.currentTime);if(m.cfg.endless)miniHurt(st);},
+ miss(s,st){const m=G.mini;m.cr++;m.crT=st;shake(5);vib(90);if(ctx)sHit(ctx.currentTime);if(m.cfg.endless||m.cfg.lives)miniHurt(st);},
  tick(st,dt){const m=G.mini;if(st>0&&!G.over)m.dist+=dt*60;},
  peek(M1,last){const m=G.mini;m.np=last?'........':this.pat(M1);m.npM=M1;m.nxt=cellsOf(m.np,M1,false);for(const s of m.nxt)if(s){s.show=true;m.obs.push({t:s.t,d:s.d,sl:s,pv:1});}},
  stageReset(m){m.actT=m.crT=-9;m.obs=[];m.np=null;m.npM=-1;},
@@ -2609,7 +2612,7 @@ MINI.run={drums:[0,1,2],gold:65,
 MINI.shield={drums:[0,1,2],gold:70,listen1:1,
  drumsFor:c=>c.fire?[0,1,2]:[0,1],
  init(c){return{phase:'',vol:[],blk:-9,blkD:0,hurtT:-9,ok:0,tot:0,round:0,rounds:0,arrows:[],hold:0};},
- pat(){const m=G.mini,c=m.cfg,lv=c.endless?Math.min(5,Math.floor(m.rounds/2)+m.stage):Math.min(5,(c.hard?1:0)+Math.floor(m.round/2)),n=Math.min(7,2+lv),r=Math.random,pos=[0];
+ pat(){const m=G.mini,c=m.cfg,lv=c.endless?Math.min(5,Math.floor(m.rounds/2)+m.stage):Math.min(5,(c.hard||0)+Math.floor(m.round/2)),n=Math.min(7,2+lv),r=Math.random,pos=[0];
   while(pos.length<n){const off=r()<Math.min(.5,lv*.1),pool=(off?[1,3,5,7]:[2,4,6]).filter(x=>!pos.includes(x)),all=[0,1,2,3,4,5,6,7].filter(x=>!pos.includes(x));if(!all.length)break;const pl=pool.length?pool:all;pos.push(pl[(r()*pl.length)|0]);}
   const nd=c.fire&&lv>=1?3:2,ds=nd===3?[0,1,2]:[0,1];return pos.sort((a,b)=>a-b).map(j=>({j,d:mdrum(j,ds)}));},
  bar(M,t){const m=G.mini,c=m.cfg,sp=E.bar/8;
@@ -2623,7 +2626,7 @@ MINI.shield={drums:[0,1,2],gold:70,listen1:1,
    for(const a of m.arrows)if(!a.sl&&Math.abs(a.t1-M*E.bar-a.j*sp)<.01)a.sl=m.nxt[a.j];m.round++;m.rounds++;}
   if(m.arrows.length>40)m.arrows=m.arrows.filter(a=>a.t1>M*E.bar-3);},
  hit(s,st){const m=G.mini;if(!okRes(s.res)){this.miss(s,st);return;}m.ok++;m.blk=st;m.blkD=s.d;if(ctx)sSlash(ctx.currentTime);spark(Math.round(VW*.34)+4,GY-12-(s.d===1?8:0),9,s.d===2?['#ff8a2a','#ffd84a']:['#e6ecf4','#ffd84a'],60);if(m.cfg.endless)G.score=m.ok;},
- miss(s,st){const m=G.mini;m.hurtT=st;shake(4);vib(80);if(ctx)sHit(ctx.currentTime);if(m.cfg.endless)miniHurt(st);},
+ miss(s,st){const m=G.mini;m.hurtT=st;shake(4);vib(80);if(ctx)sHit(ctx.currentTime);if(m.cfg.endless||m.cfg.lives)miniHurt(st);},
  free(d,st){},
  stageReset(m){m.arrows=[];m.vol=[];m.blk=m.hurtT=-9;},
  ui(st,M){const m=G.mini,c=m.cfg;setTxt($('#who'),m.phase==='call'?T('m_shield_w1'):T('m_shield_w2'));setTxt($('#cmdName'),c.endless?m.ok+' '+T('u_shield'):T('m_round',{n:Math.min(c.rounds,m.round+(m.phase==='call'?1:0))}).replace(/\/\d+/,'/'+c.rounds));
@@ -2649,7 +2652,7 @@ MINI.fish={drums:[0,1,2],gold:60,listen1:1,
  drumsFor:()=>[0,1,2],
  /* visa först, spela sen: udda takt nappar fiskarna (hål 0 = BOOM, 1 = KLAPP, 2 = KLING), jämn takt hugger du samma mönster */
  init(c){return{phase:'',pat:[],bites:[],nib:[],caught:0,tot:0,round:0,rounds:0,hold:0,pull:[-9,-9,-9],scare:[-9,-9,-9],fly:[]};},
- gen(){const m=G.mini,c=m.cfg,r=Math.random,lv=c.endless?Math.min(4,Math.floor(m.rounds/3)+m.stage-1):Math.min(4,(c.hard?1:0)+Math.floor(m.round*4/Math.max(1,c.rounds)));
+ gen(){const m=G.mini,c=m.cfg,r=Math.random,lv=c.endless?Math.min(4,Math.floor(m.rounds/3)+m.stage-1):Math.min(4,(c.hard||0)+Math.floor(m.round*4/Math.max(1,c.rounds)));
   const n=[2,3,3,4,5][lv],pos=[0];
   while(pos.length<n){const off=lv>=2&&r()<(lv>=4?.45:.3),pool=(off?[1,3,5,7]:[2,4,6]).filter(x=>!pos.includes(x)),all=[0,1,2,3,4,5,6,7].filter(x=>!pos.includes(x));if(!all.length)break;const pl=pool.length?pool:all;pos.push(pl[(r()*pl.length)|0]);}
   return pos.sort((a,b)=>a-b).map(j=>({j,h:lv<2?(j%2?2:j%4===0?0:1):mdrum(j,[0,1,2])}));},
@@ -2664,7 +2667,7 @@ MINI.fish={drums:[0,1,2],gold:60,listen1:1,
    for(const s of m.nxt)if(s){s.h=s.d;s.show=G.diff!==2;m.bites.push(s);}m.tot+=m.pat.length;m.round++;m.rounds++;}
   if(m.nib.length>40)m.nib=m.nib.filter(n=>n.t>M*E.bar-2);if(m.bites.length>30)m.bites=m.bites.filter(b=>b.t>M*E.bar-2);},
  hit(s,st){const m=G.mini;if(!okRes(s.res)){this.miss(s,st);return;}m.caught++;m.pull[s.h]=st;m.fly.push({h:s.h,t:st});if(ctx){sWhoosh(ctx.currentTime);sCoin(ctx.currentTime+.12);}if(m.cfg.endless)G.score=m.caught;},
- miss(s,st){const m=G.mini;m.scare[s.h]=st;if(ctx)sPoof(ctx.currentTime);if(m.cfg.endless)miniHurt(st);},
+ miss(s,st){const m=G.mini;m.scare[s.h]=st;if(ctx)sPoof(ctx.currentTime);if(m.cfg.endless||m.cfg.lives)miniHurt(st);},
  stageReset(m){m.bites=[];m.nib=[];m.pat=[];m.pull=[-9,-9,-9];m.scare=[-9,-9,-9];m.fly=[];},
  ui(st,M){const m=G.mini,c=m.cfg,call=m.phase==='call';setTxt($('#who'),call?T('m_fish_w1'):T('m_fish_w'));setTxt($('#cmdName'),m.caught+(c.endless?' '+T('u_fish'):' / '+m.tot));
   hintTxt(c.endless&&M<3&&m.stage===1?T('m_fish_he'):m.round<3||call&&m.round<5?(call?T('m_fish_h1'):T('m_fish_h')):'');$('#gProg').style.width=(c.endless?(m.rounds%6)/6*100:Math.min(100,m.round/c.rounds*100))+'%';},
@@ -2689,7 +2692,7 @@ MINI.fish={drums:[0,1,2],gold:60,listen1:1,
 
 /* ---------- Flotthoppet: hoppa mellan flottar i takt, sett bakifrån ---------- */
 // BOOM = vänster flotte, KLAPP = mitten, KLING = höger. Trumman väljs efter läget i takten (mdrum), så hoppen följer musiken.
-Object.assign(MVAR,{raft:{1:{bpm:100,bars:24},2:{bpm:112,bars:28,hard:1},e:{bpm:100,step:5,stageBars:12}}});
+Object.assign(MVAR,{raft:{1:{bpm:100,bars:24},2:{bpm:112,bars:28,hard:1},n:{bpm:120,bars:28,hard:2,lives:5},e:{bpm:100,step:5,stageBars:12}}});
 Object.assign(MSONG,{raft:0});Object.assign(MTHEME,{raft:'skog'});Object.assign(MICON,{raft:'🛶'});MTYPES.push('raft');
 function sSplash(t,v){const n=nsrc(t,.35),bp=bq('bandpass',1400,.9),g=gn(0);bp.frequency.setValueAtTime(1800,t);bp.frequency.exponentialRampToValueAtTime(380,t+.3);env(g,t,.004,v*.5,.22);n.connect(bp);bp.connect(g);g.connect(A.sfx);
   const o=osc('sine',140,t),og=gn(0);o.frequency.exponentialRampToValueAtTime(60,t+.18);env(og,t,.002,v*.6,.14);o.connect(og);og.connect(A.sfx);o.start(t);o.stop(t+.3);}
@@ -2731,7 +2734,7 @@ MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
  drumsFor:()=>[],
  init(c){return{ok:0,tot:0,cr:0,dist:0,combo:0,best:0,hu:0,tu:0,kl:0,kr:0,dragId:null,genM:0,lastT:0,lastU:0,ring:[],fallT:-9,jt:-9,jk:'',bend:0,
   rafts:[{t:9e9,u:0,hw:.34,d:0,start:1,res:'p',dec:1}]};},
- hw(){const m=G.mini,c=m.cfg;return c.endless?Math.max(.17,.26-.02*(m.stage-1)):c.hard?.21:.26;},
+ hw(){const m=G.mini,c=m.cfg;return c.endless?Math.max(.17,.26-.02*(m.stage-1)):c.hard>=2?.17:c.hard?.21:.26;},
  // flottarnas plats i sidled följer melodin i takten
  gen(M1){const m=G.mini,lv=lvOf(M1,m.cfg,m.stage),r=Math.random,odd=()=>1+2*((r()*4)|0);
   let pos=lv===0?[0,4]:lv===1?[0,2,4,6]:lv===2?[0,2,4,6,odd()]:[0,2,4,6,odd(),odd()];
@@ -2739,7 +2742,7 @@ MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
   pos=[...new Set(pos)].sort((a,b)=>a-b);
   const P=SONGS_MINI.raft,n8=P.prog.length,jb=((M1-1)%n8+n8)%n8,sp=E.bar/8,hw=this.hw();
   for(const j of pos){let semi=null;for(const [p,sm] of P.mel[jb])if(p<=j*2)semi=sm;if(semi==null){const pb=P.mel[(jb+n8-1)%n8];semi=pb[pb.length-1][1];}
-   const t=M1*E.bar+j*sp,gap=Math.max(.5,(t-m.lastT)/E.beat),maxDu=(m.cfg.hard?.45:.38)+.5*gap;
+   const t=M1*E.bar+j*sp,gap=Math.max(.5,(t-m.lastT)/E.beat),maxDu=(m.cfg.hard>=2?.55:m.cfg.hard?.45:.38)+.5*gap;
    let u=(semi-10.5)/8.5*.8+(r()-.5)*.16;u=Math.max(m.lastU-maxDu,Math.min(m.lastU+maxDu,u));u=Math.max(-.84,Math.min(.84,u));
    m.rafts.push({t,u,hw,d:j%2?2:j%4===0?0:1,res:'',dec:0});m.lastT=t;m.lastU=u;}},
  bar(M,t){const m=G.mini,c=m.cfg;
@@ -2763,7 +2766,7 @@ MINI.raft={drums:[],gold:65,noBoxes:true,steer:true,
    if(r.mile){banner(T('m_raft_mile',{n:r.mile}),'cP');for(let i=0;i<24;i++)PART.push({x,y:g.hy-20*HS,vx:(Math.random()-.5)*140,vy:-40-Math.random()*60,l:.8,c:['#ffd84a','#ff8ac8','#8fe2ff','#ffffff'][i%4],g:120});}}
   else{const x=g.ux(m.hu,g.hy);m.fallT=st;shake(4);vib(90);m.ring.push({t:r.t,u:m.hu,st,big:1});
    for(let i=0;i<18;i++)PART.push({x:x-6*HS+Math.random()*12*HS,y:g.hy,vx:(Math.random()-.5)*70,vy:-50-Math.random()*50,l:.65,c:i%3?'#bfe6ff':'#ffffff',g:220});
-   if(m.cfg.endless)miniHurt(st);}},
+   if(m.cfg.endless||m.cfg.lives)miniHurt(st);}},
  tick(st,dt){const m=G.mini,kd=(m.kr?1:0)-(m.kl?1:0);
   if(kd)m.tu=Math.max(-1,Math.min(1,m.tu+kd*dt*2.6));
   m.hu+=(m.tu-m.hu)*Math.min(1,dt*24);
@@ -3291,10 +3294,12 @@ function mapHTML(){
     h+='<button class="mnode'+(N.k==='M'?' mini':'')+(boss?' boss':'')+(done?' done':'')+(op?'':' lk')+(isCur?' cur':'')+(fog?' fog':'')+'" data-n="'+i+'" style="left:'+(x/MW*100)+'%;top:'+(y/MAPH*100)+'%"><span class="mb">'+(op?lab:'<svg width="14" height="15" viewBox="0 0 10 11" shape-rendering="crispEdges"><path d="M3 0h4v1H3zM2 1h1v4H2zM7 1h1v4H7zM1 5h8v6H1z" fill="currentColor"/></svg>')+'</span>'+(boss&&op?'<i class="mboss">☠</i>':'')+stars+'<span class="mlab '+(x<MW/2?'r':'l')+'">'+(fog?'???':nodeName(i))+'</span></button>';});
   return h+'</div>';
 }
+// Mardröm låses upp när man vunnit den svåra varianten (II), i fritt spel eller i sagan
+function nmUnlocked(t,ns){return !!(SET.allOpen||(REC['mf_'+t+'2']||{}).won||(REC['mf_'+t+'n']||{}).won||ns.some(([N,i])=>N.v===2&&nodeDone(i)));}
 function miniHTML(){
-  return '<div class="mlist">'+MTYPES.map(t=>{const ns=SAGA.map((N,i)=>[N,i]).filter(([N])=>N.k==='M'&&N.type===t),ul=SET.allOpen||ns.some(([,i])=>nodeOpen(i)),ul2=SET.allOpen||ns.some(([N,i])=>N.v===2&&nodeOpen(i)),best=(REC['me_'+t]||{}).best;
-    return '<div class="mcard'+(ul?'':' lk')+'"><span class="no">'+MICON[t]+'</span><div class="mtx"><b>'+T('m_'+t)+'</b><span class="ls">'+(ul?T('m_'+t+'_s'):T('m_lockmini'))+'</span>'+(ul?'<span class="mrec">'+(best?T('m_best',{n:best+' '+T('u_'+t)}):T('m_nobest'))+'</span>':'')+'</div>'+
-      (ul?'<div class="mbtns"><button class="btn sm" data-mp="'+t+'" data-v="1">'+T('b_play')+'</button>'+(ul2?'<button class="btn sm" data-mp="'+t+'" data-v="2">'+T('m_hard')+'</button>':'')+'<button class="btn sm pri" data-mp="'+t+'" data-v="e">∞ '+T('m_endless')+'</button></div>'+(t==='hall'?songPickHTML():''):'')+'</div>';}).join('')+'</div>';
+  return '<div class="mlist">'+MTYPES.map(t=>{const ns=SAGA.map((N,i)=>[N,i]).filter(([N])=>N.k==='M'&&N.type===t),ul=SET.allOpen||ns.some(([,i])=>nodeOpen(i)),ul2=SET.allOpen||ns.some(([N,i])=>N.v===2&&nodeOpen(i)),best=(REC['me_'+t]||{}).best,nmOpen=nmUnlocked(t,ns),nmWon=!!(REC['mf_'+t+'n']||{}).won;
+    return '<div class="mcard'+(ul?'':' lk')+'"><span class="no">'+MICON[t]+'</span><div class="mtx"><b>'+T('m_'+t)+'</b><span class="ls">'+(ul?T('m_'+t+'_s'):T('m_lockmini'))+'</span>'+(ul?'<span class="mrec">'+(best?T('m_best',{n:best+' '+T('u_'+t)}):T('m_nobest'))+'</span>'+(nmWon?'<span class="mrec nmw">☠ '+T('m_nm_won')+'</span>':''):'')+'</div>'+
+      (ul?'<div class="mbtns"><button class="btn sm" data-mp="'+t+'" data-v="1">'+T('b_play')+'</button>'+(ul2?'<button class="btn sm" data-mp="'+t+'" data-v="2">'+T('m_hard')+'</button>':'')+'<button class="btn sm pri" data-mp="'+t+'" data-v="e">∞ '+T('m_endless')+'</button>'+(ul2?'<button class="btn sm nmb" data-mp="'+t+'" data-v="n"'+(nmOpen?'':' disabled')+'>☠ '+T('m_nm')+(nmOpen?'':' · 🔒 '+T('m_nm_lock'))+'</button>':'')+'</div>'+(t==='hall'?songPickHTML():''):'')+'</div>';}).join('')+'</div>';
 }
 function faceTo(cnv){const c=cnv.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,16,16);if(IMG.elder)c.drawImage(IMG.elder,-1,-1);}
 function renderLevels(scroll){diffUI();
@@ -3307,7 +3312,7 @@ function renderLevels(scroll){diffUI();
     if(!MAPRAF)MAPRAF=requestAnimationFrame(mapFrame);
     if(scroll!==false)requestAnimationFrame(()=>{const el=$('.mnode.cur')||$$('.mnode.done').pop()||$('.mnode');if(el)el.scrollIntoView({block:'center'});});
     if(!SET.sagaSeen){$('#sagaIntro').hidden=false;faceTo($('#siFace'));}}
-  else{$$('#lvlList [data-mp]').forEach(b=>b.addEventListener('click',()=>{sBlip();const v=b.dataset.v;startMini(b.dataset.mp,{v:v==='e'?'e':+v});}));songPickWire(box);}
+  else{$$('#lvlList [data-mp]').forEach(b=>b.addEventListener('click',()=>{sBlip();const v=b.dataset.v;startMini(b.dataset.mp,{v:v==='e'||v==='n'?v:+v});}));songPickWire(box);}
   renderLang($('#lang'),Object.keys(CMDS));
 }
 let NODE=-1;
