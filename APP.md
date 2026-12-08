@@ -119,6 +119,22 @@ Schemat **App** pekar redan på `ios/App/App/KlampStore.storekit` (Product → S
 
 I Codemagic finns arbetsflödet **Klamp - Purchase check**. Det bygger appen för simulatorn utan signering och laddar inte upp något. Använd det för att se att Swift-koden kompilerar.
 
+### Köpdiagnos i TestFlight (grenen `klamp/iap-diagnostics`)
+
+Arbetsflödet **Klamp - IAP diagnostics (internal TestFlight)** startar av sig självt vid push till `klamp/iap-diagnostics` och laddar upp ett bygge som bara interna testare ser. Det sätter `KlampIAPDiagnostics = YES` i `Info.plist`. Då visar köpkortet och Inställningar en gul ruta med:
+
+| Rad | Innehåll |
+|---|---|
+| KÖPDIAGNOS | byggnummer (version) och miljö: `sandbox` i TestFlight |
+| produkt-ID | `com.nomarcus.klamp.fullgame` |
+| Butik / Pris | StoreKits landkod just nu (`SWE`, `USA` …), priset som StoreKit gav, valuta och landet när priset hämtades, och om enheten får köpa |
+| Upplåst | om det finns en verifierad köprätt, och antalet verifierade, overifierade och oavslutade transaktioner |
+| Senaste steg | tid, metod och var det stannade: `result.userCancelled`, `result.pending`, `verified`, `purchase` (kastat fel), `products` … |
+| Fel | feltyp (till exempel `StoreKitError.userCancelled`), domän och kod, och ↳ det underliggande felets domän och kod |
+| Butik före → efter | landet före och efter köprutan. Om det har ändrats hämtas priset igen |
+
+Rutan visar inget Apple-ID, inga transaktions-ID:n och inga kvitton. Den syns inte i vanliga byggen. `python3 tests/iap_diag.py` testar rutan och alla köputfall mot appbygget.
+
 ### Det här behöver göras hos Apple
 
 1. **Avtal:** Business → Agreements. Avtalet *Paid Applications* måste vara aktivt, och bank- och skatteuppgifterna måste vara ifyllda. Annars går inga köp att hämta.

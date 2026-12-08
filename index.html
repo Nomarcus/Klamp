@@ -229,6 +229,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
 .buyl li{position:relative;padding:3px 0 3px 20px}
 .buyl li:before{content:'';position:absolute;left:3px;top:8px;width:6px;height:6px;background:#ffcc4d;border:2px solid #1b1024}
 .ncard .bst{min-height:20px;margin:4px 0 8px;font-size:14px;color:#a8341c}
+.iapdg{grid-column:1/-1;margin:8px 0 0;padding:6px 8px;border:2px dashed #ffd84a;border-radius:6px;background:#140c1a;color:#ffe27a;font:11px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;text-align:left;user-select:text;-webkit-user-select:text}
 .ncard .bst.ok{color:#2c7a2c}
 #buyGo{width:100%}
 .bacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -445,7 +446,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
       <div class="row"><span class="lb" id="lOpen" data-tx="s_open">Open all levels (test mode)</span><button class="sw" role="switch" data-t="allOpen" aria-labelledby="lOpen"></button><small data-tx="s_open_s"></small></div>
       <div class="row"><span class="lb" data-tx="s_tgold">Test gold</span><button class="btn sm" id="bGold">+500</button><small data-tx="s_tgold_s"></small></div>
       <div class="row"><span class="lb" id="lCalm" data-tx="s_calm">Calmer effects</span><button class="sw" role="switch" data-t="calm" aria-labelledby="lCalm"></button><small data-tx="s_calm_s"></small></div>
-      <div class="row" id="rowIap" hidden><span class="lb" data-tx="s_iap">Full saga</span><span class="val" id="vIap"></span><button class="btn sm" id="bRestore" data-tx="iap_restore">Restore purchase</button><small id="sIap"></small></div>
+      <div class="row" id="rowIap" hidden><span class="lb" data-tx="s_iap">Full saga</span><span class="val" id="vIap"></span><button class="btn sm" id="bRestore" data-tx="iap_restore">Restore purchase</button><small id="sIap"></small><pre class="iapdg" id="sIapDg" hidden></pre></div>
       <div class="row"><span class="lb" data-tx="s_rec">Records</span><button class="btn sm" id="bReset" data-tx="b_reset">Reset</button></div>
     </div>
   </div>
@@ -489,7 +490,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
   </div>
 </section>
 <div id="nodeCard" class="ncard" hidden><div class="nci"><canvas id="ncFace" width="16" height="16"></canvas><div class="nct"><small id="ncCh"></small><b id="ncName"></b><span id="ncSub"></span></div><button class="btn ic sm" id="ncX" aria-label="Close">✕</button></div><p id="ncStory"></p><div id="ncSongs"></div><div class="ncb"><span id="ncRec"></span><button class="btn pri" id="ncPlay">Play</button></div></div>
-<div id="buyCard" class="ncard intro buy" hidden role="dialog" aria-modal="true" aria-labelledby="buyH"><div class="nci"><canvas id="buyFace" width="16" height="16"></canvas><div class="nct"><small id="buySm"></small><b id="buyH" data-tx="iap_h">Unlock the full saga</b></div><button class="btn ic sm" id="buyX" aria-label="Close" data-txa="iap_free">✕</button></div><p id="buyP"></p><ul class="buyl" id="buyList"></ul><p class="bst" id="buySt" role="status" aria-live="polite"></p><button class="btn pri" id="buyGo"></button><div class="bacts"><button class="btn sm" id="buyFree" data-tx="iap_free">Keep playing for free</button><button class="btn sm" id="buyRest" data-tx="iap_restore">Restore purchase</button></div></div>
+<div id="buyCard" class="ncard intro buy" hidden role="dialog" aria-modal="true" aria-labelledby="buyH"><div class="nci"><canvas id="buyFace" width="16" height="16"></canvas><div class="nct"><small id="buySm"></small><b id="buyH" data-tx="iap_h">Unlock the full saga</b></div><button class="btn ic sm" id="buyX" aria-label="Close" data-txa="iap_free">✕</button></div><p id="buyP"></p><ul class="buyl" id="buyList"></ul><p class="bst" id="buySt" role="status" aria-live="polite"></p><button class="btn pri" id="buyGo"></button><div class="bacts"><button class="btn sm" id="buyFree" data-tx="iap_free">Keep playing for free</button><button class="btn sm" id="buyRest" data-tx="iap_restore">Restore purchase</button></div><pre class="iapdg" id="buyDg" hidden></pre></div>
 <div id="sagaIntro" class="ncard intro" hidden><div class="nci"><canvas id="siFace" width="16" height="16"></canvas><div class="nct"><small data-tx="chief_name"></small><b data-tx="ch_0">Midgard</b></div></div><p data-tx="saga_intro"></p><div class="ncb"><span></span><button class="btn pri" id="siGo" data-tx="b_onward">Onward!</button></div></div>
 <section id="sRes" class="scr dim" hidden>
   <div class="panel res">
@@ -672,6 +673,8 @@ Object.assign(TX.sv,{t_sub:'Du är trummisen. Andetrumman visar takten – du sl
  how4h:'4. Kombos',how4p:'5 i rad ger STRIDSYRA, 10 i rad KRIGSRUS och 16 i rad VALHALLA – truppen går snabbare, slår hårdare och i VALHALLA växer de till jättar! Första missen ger bara en varning men kostar en nivå.',
  how9h:'8. Fler trummor, fler rutor',how9p:'Senare banor ger dig TOCK (G) och LUR (H) – sex trummor totalt. Vissa trumslag har åtta rutor med pauser (KROSSA, STRIDSROP), och Bergakungens sal är en halling i 6/8 med sex rutor.'});
 Object.assign(TX.en,{iap_h:"Unlock the full saga",iap_sm:"{c} is safe ✔",iap_p:"Midgard is safe – but Fenrir is still loose. The rest of the saga waits beyond the fjord. Shall we march on?",iap_p_ok:"The whole saga is yours. Onward to the fjord, drummer!",iap_i1:"{n} more chapters: {c}",iap_i2:"{n} more battles, with bosses and new commands",iap_i3:"{n} mini-games along the way: {m}",iap_i4:"Hard mode and Endless for every mini-game",iap_i5:"One purchase, yours for good. No ads, no subscription.",iap_buy:"Unlock – {p}",iap_buy0:"Unlock",iap_free:"Keep playing for free",iap_restore:"Restore purchase",iap_go:"Continue the saga",iap_retry:"Try again",iap_loading:"Fetching the price from the App Store…",iap_check:"Checking your purchase…",iap_wait:"Waiting for the App Store…",iap_cancel:"The purchase was cancelled. Nothing was charged.",iap_pending:"The purchase is waiting for approval (for example Ask to Buy). The saga unlocks by itself once it is approved.",iap_offline:"No connection to the App Store. Check your internet and try again – the free part works as usual.",iap_fail:"The purchase did not go through. Please try again later.",iap_na:"Purchases are not available on this device right now.",iap_none:"No earlier purchase was found for this Apple ID.",iap_ok:"Thank you! The whole saga is unlocked.",s_iap:"Full saga",s_iap_own:"Unlocked ✓",s_iap_free:"Free part",s_iap_s:"Chapter 1 is free. Bought before? Restore it here.",m_lockiap:"Part of the full saga"});
+Object.assign(TX.en,{iap_stop:"The App Store stopped the purchase before it was finished. Nothing was charged – please try again.",iap_sfchg:"Your App Store country changed during the purchase, so it was stopped. The price has been updated – please try again.",iap_unver:"Apple could not verify the purchase, so nothing was unlocked. Try “Restore purchase”.",iap_dg_h:"PURCHASE DIAGNOSTICS",iap_dg_b:"build {b} ({v})",iap_dg_sf:"Store",iap_dg_pr:"Price",iap_dg_can:"can pay",iap_dg_y:"yes",iap_dg_n:"no",iap_dg_own:"Unlocked",iap_dg_v:"verified",iap_dg_u:"unverified",iap_dg_f:"unfinished",iap_dg_last:"Last step",iap_dg_err:"Error",iap_dg_sfc:"Store before → after"});
+Object.assign(TX.sv,{iap_stop:"App Store avbröt köpet innan det blev klart. Inget har dragits – försök igen.",iap_sfchg:"App Store-landet ändrades under köpet, så det stoppades. Priset är uppdaterat – försök igen.",iap_unver:"Apple kunde inte verifiera köpet, så inget låstes upp. Prova ”Återställ köp”.",iap_dg_h:"KÖPDIAGNOS",iap_dg_b:"bygge {b} ({v})",iap_dg_sf:"Butik",iap_dg_pr:"Pris",iap_dg_can:"kan betala",iap_dg_y:"ja",iap_dg_n:"nej",iap_dg_own:"Upplåst",iap_dg_v:"verifierade",iap_dg_u:"overifierade",iap_dg_f:"oavslutade",iap_dg_last:"Senaste steg",iap_dg_err:"Fel",iap_dg_sfc:"Butik före → efter"});
 Object.assign(TX.sv,{iap_h:"Lås upp hela sagan",iap_sm:"{c} är räddat ✔",iap_p:"Midgard är räddat – men Fenrir är fortfarande lös. Resten av sagan väntar bortom fjorden. Ska vi marschera vidare?",iap_p_ok:"Hela sagan är din. Vidare mot fjorden, trummis!",iap_i1:"{n} kapitel till: {c}",iap_i2:"{n} banor till, med bossar och nya kommandon",iap_i3:"{n} minispel längs vägen: {m}",iap_i4:"Svårt läge och Endless i alla minispel",iap_i5:"Ett köp som gäller för alltid. Inga annonser, inget abonnemang.",iap_buy:"Lås upp – {p}",iap_buy0:"Lås upp",iap_free:"Fortsätt spela gratis",iap_restore:"Återställ köp",iap_go:"Fortsätt sagan",iap_retry:"Försök igen",iap_loading:"Hämtar priset från App Store…",iap_check:"Kontrollerar ditt köp…",iap_wait:"Väntar på App Store…",iap_cancel:"Köpet avbröts. Inget har dragits.",iap_pending:"Köpet väntar på godkännande (till exempel Be om lov). Sagan låses upp av sig själv när det är godkänt.",iap_offline:"Ingen kontakt med App Store. Kolla nätet och försök igen – gratisdelen funkar som vanligt.",iap_fail:"Köpet gick inte igenom. Försök igen senare.",iap_na:"Köp är inte tillgängliga på den här enheten just nu.",iap_none:"Inget tidigare köp hittades för det här Apple-ID:t.",iap_ok:"Tack! Hela sagan är upplåst.",s_iap:"Hela sagan",s_iap_own:"Upplåst ✓",s_iap_free:"Gratisdel",s_iap_s:"Kapitel 1 är gratis. Köpt förut? Återställ köpet här.",m_lockiap:"Ingår i hela sagan"});
 Object.assign(TX.en,{tip_up:'You have {g} gold – level up a warrior in the Village!',tip_save:'Next level-up costs {c} gold – {n} to go. Keep drumming!',tip_def:'Tip: stronger warriors win more easily. Level them up in the Village!',lvup:'LEVEL UP!',v_hint:'Earn gold in battle and level up your warriors (max Lv 5). Pick up to four.'});
 Object.assign(TX.sv,{tip_up:'Du har {g} guld – levla upp en kämpe i byn!',tip_save:'Nästa uppgradering kostar {c} guld – {n} kvar. Trumma vidare!',tip_def:'Tips: starkare kämpar vinner lättare. Levla upp dem i byn!',lvup:'NIVÅ UPP!',v_hint:'Tjäna guld i strid och levla upp dina kämpar (max Lv 5). Välj upp till fyra.'});
@@ -743,7 +746,7 @@ function curNode(){for(let n=0;n<SAGA.length;n++)if(!nodeDone(n))return n;return
 /* Gratisdel och köp: övningen och kapitel 1 (SAGA ch 0) är gratis. Resten av sagan låses upp med ett engångsköp i appen.
    Spärren gäller bara i iPhone-appen (eller med testbutiken __klampStoreMock). På webben är allt öppet som förut.
    Köprätten läses alltid från StoreKit, aldrig från sparfilen, så en gammal sparfil kan inte öppna något. */
-const IAP={id:'com.nomarcus.klamp.fullgame',freeCh:0,on:false,P:null,owned:false,ready:false,product:null,loading:false,perr:'',busy:false,msg:'',ok:false,target:-1};
+const IAP={id:'com.nomarcus.klamp.fullgame',freeCh:0,on:false,P:null,owned:false,ready:false,product:null,loading:false,perr:'',busy:false,msg:'',ok:false,target:-1,diag:null,last:null};
 const fullGame=()=>!IAP.on||IAP.owned;
 const nodePaid=n=>!!SAGA[n]&&SAGA[n].ch>IAP.freeCh;
 const nodeLocked=n=>nodePaid(n)&&!fullGame();
@@ -3429,19 +3432,21 @@ $('#calSave').addEventListener('click',()=>{if(CAL.val===null)return;SET.lat=CAL
 
 /* ---------- hela sagan: köpkortet ----------
    Pluginet KlampStore (ios/App/App/KlampStorePlugin.swift): getProduct, entitlement, purchase, restore och händelsen 'entitlement'. */
-function iapErr(e){const c=(e&&e.code)||'';return c==='NETWORK'?'iap_offline':c==='NOT_ALLOWED'||c==='UNAVAILABLE'||c==='UNIMPLEMENTED'||c==='NOT_FOUND'?'iap_na':c==='CANCELLED'?'iap_cancel':'iap_fail';}
+function iapErr(e){const c=(e&&e.code)||'';return c==='NETWORK'?'iap_offline':c==='UNVERIFIED'?'iap_unver':c==='NOT_ALLOWED'||c==='UNAVAILABLE'||c==='UNIMPLEMENTED'||c==='NOT_FOUND'?'iap_na':c==='CANCELLED'?'iap_cancel':'iap_fail';}
 function iapSet(owned){const was=IAP.owned;IAP.owned=!!owned;IAP.ready=true;
   if(was!==IAP.owned){if(IAP.owned){IAP.msg='iap_ok';IAP.ok=true;}if(cur==='sLevels'&&!G.on)renderLevels(false);}
   syncIap();buyUI();}
 async function iapRefresh(){if(!IAP.P){IAP.ready=true;return;}try{const r=await IAP.P.entitlement({id:IAP.id});iapSet(r&&r.owned);}catch(e){IAP.ready=true;buyUI();}}
 async function iapProduct(force){if(!IAP.P||IAP.loading||(IAP.product&&!force))return;IAP.loading=true;IAP.perr='';buyUI();
-  try{const p=await IAP.P.getProduct({id:IAP.id});if(p&&p.price)IAP.product=p;else IAP.perr='iap_na';}catch(e){IAP.perr=iapErr(e);}IAP.loading=false;buyUI();}
+  try{const p=await IAP.P.getProduct({id:IAP.id});if(p&&p.price)IAP.product=p;else IAP.perr='iap_na';}catch(e){IAP.perr=iapErr(e);iapNote('getProduct',null,e);}IAP.loading=false;buyUI();}
 function iapInit(){const C=window.Capacitor,nat=!!(C&&(C.isNativePlatform?C.isNativePlatform():C.isNative));
   IAP.P=window.__klampStoreMock||(nat&&C.Plugins&&C.Plugins.KlampStore)||null;IAP.on=nat||!!window.__klampStoreMock;
   if(!IAP.on)return;if(!IAP.P){IAP.ready=true;return;}
   try{IAP.P.addListener('entitlement',d=>iapSet(d&&d.owned));}catch(e){}
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)iapRefresh();});
-  iapRefresh().then(()=>{if(!IAP.owned&&freeDone())iapProduct();});
+  /* App Store-landet ändrades (t.ex. inloggning i köprutan): det gamla priset gäller inte längre */
+  try{IAP.P.addListener('storefront',()=>{IAP.product=null;IAP.perr='';if(!IAP.owned)iapProduct(true);iapDiag();});}catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;iapRefresh();iapDiag();if(!IAP.owned&&!IAP.busy&&IAP.product)iapProduct(true);});
+  iapRefresh().then(()=>{if(!IAP.owned&&freeDone())iapProduct();});iapDiag();
 }
 function buyList(){const chs=[...new Set(SAGA.filter((N,i)=>nodePaid(i)).map(N=>N.ch))],lv=SAGA.filter((N,i)=>nodePaid(i)&&N.k==='L').length,
     mn=SAGA.filter((N,i)=>nodePaid(i)&&N.k==='M').length,nt=[...new Set(SAGA.filter((N,i)=>nodePaid(i)&&N.k==='M'&&!miniFree(N.type,1)).map(N=>N.type))];
@@ -3459,26 +3464,48 @@ function buyUI(){const el=$('#buyCard');if(!el||el.hidden)return;
   else if(IAP.loading){go.textContent=T('iap_buy0');go.disabled=true;msg=msg||'iap_loading';}
   else{go.textContent=T('iap_retry');go.disabled=false;msg=msg||IAP.perr||'iap_loading';}
   st.textContent=msg?T(msg):'';st.className='bst'+(IAP.owned||IAP.ok?' ok':'');
-  $('#buyRest').hidden=IAP.owned;$('#buyFree').hidden=IAP.owned;$('#buyRest').disabled=$('#buyFree').disabled=false;$('#buyRest').disabled=IAP.busy||!IAP.P;}
+  $('#buyRest').hidden=IAP.owned;$('#buyFree').hidden=IAP.owned;$('#buyRest').disabled=$('#buyFree').disabled=false;$('#buyRest').disabled=IAP.busy||!IAP.P;diagUI();}
+/* Köpdiagnos: syns bara i diagnosbyggen (Info.plist KlampIAPDiagnostics = YES, sätts av Codemagic-flödet klamp-iap-diagnostics).
+   Visar bygge, produkt-ID, App Store-landet, priset och var köpet stannade, med felkod. Inga konto- eller kvittouppgifter. */
+function iapF(o,k){return o?(o[k]!=null?o[k]:o.data&&o.data[k]!=null?o.data[k]:''):'';}
+function iapNote(what,r,e){const o=e||r,t=new Date();IAP.last={what,t:[t.getHours(),t.getMinutes(),t.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':'),
+  step:iapF(o,'step')||(e?'?':''),state:iapF(r,'state'),code:e?e.code||'':'',kind:iapF(e,'kind'),domain:iapF(e,'domain'),num:iapF(e,'errorCode'),under:iapF(e,'underlying'),
+  sf0:iapF(o,'storefrontBefore'),sf1:iapF(o,'storefront')};diagUI();}
+async function iapDiag(){if(!IAP.P||!IAP.P.diagnostics)return;try{const d=await IAP.P.diagnostics({id:IAP.id});IAP.diag=d&&d.enabled?d:null;}catch(e){}diagUI();}
+function diagUI(){const d=IAP.diag;for(const el of[$('#buyDg'),$('#sIapDg')]){if(!el)continue;el.hidden=!d;if(!d)continue;
+  const p=IAP.product,L=IAP.last,yn=b=>T(b?'iap_dg_y':'iap_dg_n');
+  el.textContent=[T('iap_dg_h')+' · '+T('iap_dg_b',{b:d.build,v:d.version})+' · '+d.environment,
+    d.productId,
+    T('iap_dg_sf')+': '+(d.storefront||'?')+' · '+T('iap_dg_pr')+': '+(p?p.price+(p.currency?' '+p.currency:'')+(p.storefront?' ['+p.storefront+']':''):IAP.loading?'…':(IAP.perr?T(IAP.perr):'–'))+' · '+T('iap_dg_can')+': '+yn(d.canMakePayments),
+    T('iap_dg_own')+': '+yn(d.owned)+' · '+T('iap_dg_v')+' '+d.entVerified+' · '+T('iap_dg_u')+' '+d.entUnverified+' · '+T('iap_dg_f')+' '+d.unfinished,
+    T('iap_dg_last')+': '+(L?L.t+' '+L.what+' → '+(L.step||'?')+(L.state?' · '+L.state:'')+(L.code?' · '+L.code:''):'–'),
+    L&&(L.kind||L.domain)?T('iap_dg_err')+': '+[L.kind,L.domain!==''?L.domain+' '+L.num:'',L.under?'↳ '+L.under:''].filter(Boolean).join(' · '):'',
+    L&&(L.sf0||L.sf1)?T('iap_dg_sfc')+': '+(L.sf0||'?')+' → '+(L.sf1||'?'):''].filter(Boolean).join('\n');}}
 function showBuy(n){IAP.target=n!=null&&n>=0?n:lastFree()+1;IAP.msg='';IAP.ok=false;$('#nodeCard').hidden=true;NODE=-1;
   faceTo($('#buyFace'));$('#buyCard').hidden=false;buyUI();if(!IAP.ready)iapRefresh();if(!IAP.product)iapProduct();$('#buyGo').focus();}
 function closeBuy(toMap){$('#buyCard').hidden=true;if(toMap&&cur!=='sLevels')go('sLevels');}
 async function iapBuy(){const go_=$('#buyGo');if(IAP.busy)return;
   if(IAP.owned){const n=IAP.target;closeBuy(true);if(nodeOpen(n))openNode(n);else openNode(curNode());return;}
   if(!IAP.product){IAP.msg='';iapProduct(true);return;}
-  IAP.busy=true;IAP.msg='';IAP.ok=false;buyUI();
-  try{const r=await IAP.P.purchase({id:IAP.id});const s=r&&r.state;
-    if(s==='purchased'&&r.owned){IAP.busy=false;iapSet(true);buyFx();return;}
-    IAP.msg=s==='cancelled'?'iap_cancel':s==='pending'?'iap_pending':'iap_fail';}
-  catch(e){IAP.msg=iapErr(e);}
-  IAP.busy=false;buyUI();if(go_&&!go_.disabled)go_.focus();}
+  IAP.busy=true;IAP.msg='';IAP.ok=false;iapNote('purchase',{step:'purchase…'});buyUI();
+  try{const r=await IAP.P.purchase({id:IAP.id});const s=r&&r.state;iapNote('purchase',r);
+    /* owned kommer bara från verifierad köprätt i StoreKit, aldrig från ett overifierat köp */
+    if(r&&r.owned){IAP.busy=false;iapSet(true);buyFx();iapDiag();return;}
+    IAP.msg=sfMoved(r)?'iap_sfchg':s==='cancelled'?'iap_cancel':s==='pending'?'iap_pending':'iap_fail';}
+  catch(e){iapNote('purchase',null,e);
+    /* ett kastat StoreKitError.userCancelled är inte samma sak som att spelaren tryckte Avbryt */
+    IAP.msg=sfMoved(e)?'iap_sfchg':e&&e.code==='CANCELLED'?'iap_stop':iapErr(e);}
+  if(IAP.msg==='iap_sfchg'){IAP.product=null;iapProduct(true);}
+  IAP.busy=false;buyUI();iapDiag();if(go_&&!go_.disabled)go_.focus();}
+/* App Store-landet före och efter köpet (t.ex. USA → SWE efter en inloggning i köprutan) */
+function sfMoved(r){const a=iapF(r,'storefrontBefore'),b=iapF(r,'storefront');return !!(a&&b&&a!==b);}
 async function iapRestore(where){if(IAP.busy||!IAP.P)return;IAP.busy=true;IAP.msg='iap_wait';IAP.ok=false;buyUI();syncIap('iap_wait');let m='';
-  try{const r=await IAP.P.restore({id:IAP.id});if(r&&r.owned){IAP.busy=false;iapSet(true);buyFx();syncIap('iap_ok');return;}m='iap_none';}
-  catch(e){m=iapErr(e);if(m==='iap_cancel')m='';}
-  IAP.busy=false;IAP.msg=m;buyUI();syncIap(m);}
+  try{const r=await IAP.P.restore({id:IAP.id});iapNote('restore',r);if(r&&r.owned){IAP.busy=false;iapSet(true);buyFx();syncIap('iap_ok');iapDiag();return;}m='iap_none';}
+  catch(e){iapNote('restore',null,e);m=iapErr(e);if(m==='iap_cancel')m='';}
+  IAP.busy=false;IAP.msg=m;buyUI();syncIap(m);iapDiag();}
 function syncIap(m){const row=$('#rowIap');if(!row)return;row.hidden=!IAP.on;if(!IAP.on)return;
   $('#vIap').textContent=IAP.owned?T('s_iap_own'):T('s_iap_free');$('#bRestore').hidden=IAP.owned;$('#bRestore').disabled=IAP.busy||!IAP.P;
-  if(m!==undefined)$('#sIap').textContent=m?T(m):'';else if(!$('#sIap').textContent)$('#sIap').textContent=T('s_iap_s');}
+  if(m!==undefined)$('#sIap').textContent=m?T(m):'';else if(!$('#sIap').textContent)$('#sIap').textContent=T('s_iap_s');diagUI();}
 $('#buyGo').addEventListener('click',()=>{sBlip();iapBuy();});
 $('#buyFree').addEventListener('click',()=>{sBlip();closeBuy(true);});
 $('#buyX').addEventListener('click',()=>{sBlip();closeBuy(true);});
