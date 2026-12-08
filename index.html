@@ -397,6 +397,7 @@ body:has(#game.land:not([hidden])) #banner{top:58%}
       <article><h3 data-tx="how7h"></h3><p data-tx="how7p"></p></article>
       <article><h3 data-tx="how9h"></h3><p data-tx="how9p"></p></article>
       <article><h3 data-tx="how10h"></h3><p data-tx="how10p"></p></article>
+      <article><h3 data-tx="how11h"></h3><p data-tx="how11p"></p></article>
       <article><h3 data-tx="how8h"></h3><p data-tx="how8p"></p></article>
     </div>
   </div>
@@ -715,10 +716,17 @@ Object.assign(TX.sv,{m_raft:'Flotthoppet',m_raft_s:'Styr – hoppen går i takt 
  nm_n_raft1:'Flottfärden',nms_n_raft1:'Hoppa nerför älven, flotte för flotte',nm_n_raft2:'Vildälven',nms_n_raft2:'Snabbare vatten, längre hopp',
  st_n_raft1:'Bron är borta, och timmerflottarna driver nerför älven. Vi följer dem! Benen håller takten av sig själva – du styr. Dra åt sidan och landa på varje flotte, så slår landningen trumslaget: BOOM, KLAPP eller KLING. Missar du blir det ett kallt bad.',
  st_n_raft2:'Älven som rinner från drakberget är vild och snabb. Flottarna dansar i forsen, och bara den som håller takten når havet. Hoppa – och titta inte ner!'});
+/* marschens variation: hövdingens utsmyckade marscher och språngmarsch */
+Object.assign(TX.en,{hint_mvar:"The chief spices up the march – copy his CLANG on the 'and'!",hint_sprint:"Pro tip: add a CLANG on every 'and' in MARCH – SPRINT!",
+ sprint_pop:'SPRINT!',bn_sprint:'SPRINT MARCH!',st_sprint:'Sprints',how11h:'Sprint march',
+ how11p:"The chief varies the march: sometimes he adds a CLANG on the 'and' between the claps – copy it. Skilled drummers can go further: fill every 'and' in MARCH with CLANG (CLAP CLANG CLAP CLANG CLAP CLANG BOOM) and the troop sprints – longer strides, bonus points and extra combo. It is optional: the plain march always works."});
+Object.assign(TX.sv,{hint_mvar:"Hövdingen smyckar ut marschen – härma hans KLING på 'och'!",hint_sprint:"Proffstips: lägg KLING på varje 'och' i MARSCH – SPRÅNGMARSCH!",
+ sprint_pop:'SPRÅNG!',bn_sprint:'SPRÅNGMARSCH!',st_sprint:'Språngmarscher',how11h:'Språngmarsch',
+ how11p:"Hövdingen varierar marschen: ibland lägger han ett KLING på 'och' mellan klappen – härma det. Är du riktigt duktig kan du gå längre: fyll varje 'och' i MARSCH med KLING (KLAPP KLING KLAPP KLING KLAPP KLING BOOM), så springer truppen – längre kliv, bonuspoäng och extra kombo. Det är frivilligt: vanlig marsch fungerar alltid."});
 /* ---------- sagan: banor + minispel i en lång kedja ---------- */
 const SAGA=[
- {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_hall1',type:'hall',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'L',id:'grotta',ch:0},
- {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_raft1',type:'raft',v:1,ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
+ {k:'L',id:'skog',ch:0},{k:'L',id:'bro',ch:0},{k:'M',id:'n_hall1',type:'hall',v:1,ch:0},{k:'L',id:'gard',ch:0},{k:'M',id:'n_raft1',type:'raft',v:1,ch:0},{k:'L',id:'grotta',ch:0},
+ {k:'M',id:'n_ship1',type:'ship',v:1,ch:1},{k:'L',id:'strand',ch:1},{k:'L',id:'trollskog',ch:1},{k:'M',id:'n_run1',type:'run',v:1,ch:1},{k:'L',id:'myr',ch:1},{k:'M',id:'n_smith1',type:'smith',v:1,ch:1},
  {k:'L',id:'tjarn',ch:2},{k:'L',id:'fors',ch:2},{k:'M',id:'n_shield1',type:'shield',v:1,ch:2},{k:'L',id:'fri1',ch:2},{k:'L',id:'torn',ch:2},{k:'M',id:'n_duel1',type:'duel',v:1,ch:2},
  {k:'L',id:'frost',ch:3},{k:'M',id:'n_fish1',type:'fish',v:1,ch:3},{k:'L',id:'eldgrotta',ch:3},{k:'M',id:'n_smith2',type:'smith',v:2,ch:3},{k:'L',id:'fjall',ch:3},{k:'M',id:'n_eagle1',type:'eagle',v:1,ch:3},
  {k:'L',id:'hall',ch:4},{k:'L',id:'gruva',ch:4},{k:'M',id:'n_shield2',type:'shield',v:2,ch:4},{k:'M',id:'n_duel2',type:'duel',v:2,ch:4},{k:'M',id:'n_ship2',type:'ship',v:2,ch:4},
@@ -831,6 +839,8 @@ Object.assign(CHANTS.en,{RETREAT:[['BACK!','a','b'],['BACK!','a','b'],['DUCK','u
 Object.assign(CHANTS.sv,{RETREAT:[['BAK','a','b'],['ÅT!','å',''],['BAK','a','b'],['ÅT!','å','']],VILA:[['VI','i','v'],['LA','a','l'],['OCH','o',''],['LÄK!','ä','l']]});
 Object.assign(CHANTS.en,{DASH:[['DASH','a','d'],['DASH','a','d'],['RUN','u','r'],['ON!','o','']],SMASH:[['SMASH','a','s'],['SMASH','a','s'],['ALL','o',''],['DOWN!','a','d']],HORN:[['HOO','u','h'],['RAH!','a','r'],['HOO','u','h'],['RAH!','a','r']],t2:[['WAR','o','w'],['FURY!','u','f']],t3:[['VAL','a','v'],['HALLA!','a','h']]});
 Object.assign(CHANTS.sv,{DASH:[['SPRING','i','s'],['SPRING','i','s'],['SNABBT','a','s'],['FRAM!','a','f']],SMASH:[['KROSSA','o','k'],['KROSSA','o','k'],['ALL','a',''],['A!','a','']],HORN:[['HO','o','h'],['RA!','a','r'],['HO','o','h'],['RA!','a','r']],t2:[['KRIGS','i','k'],['RUS!','u','r']],t3:[['VAL','a','v'],['HALLA!','a','h']]});
+Object.assign(CHANTS.en,{SPRINT:[['RUN','u','r'],['RUN','u','r'],['HUP','u','h'],['HEY!','e','h']]});
+Object.assign(CHANTS.sv,{SPRINT:[['SPRÅNG','å','s'],['SPRÅNG','å','s'],['HOPP','o','h'],['HEJ!','e','h']]});
 const CHL=()=>CHANTS[SET.lang]||CHANTS.en;
 function applyLang(){document.documentElement.lang=SET.lang;for(const el of $$('[data-tx]'))el.textContent=T(el.dataset.tx);for(const el of $$('[data-txa]'))el.setAttribute('aria-label',T(el.dataset.txa));renderLang($('#lang2'),Object.keys(CMDS));}
 
@@ -1305,10 +1315,32 @@ function newGame(li,lvo){
 }
 let G=newGame(0);
 function ev(t,type,o){G.evq.push(Object.assign({t,type},o||{}));G.evq.sort((a,b)=>a.t-b.t);}
+/* marschens variation: varannan marsch i rad smyckar hövdingen ut med KLING på "och" (samma kommando, ny rytm).
+   Språngmarsch (frivilligt): fyll alla tre "och" i MARSCH med KLING (K L K L K L B), så springer truppen. */
+const MVARS=[['K.KLK.B.','KLK.K.B.','K.K.KLB.'],['KLKLK.B.','K.KLKLB.','KLK.KLB.']];
+function marchPat(k){
+  const base=PAT('MARSCH'),df=SET.diff??1;G.mrun=G.lastCmd==='MARSCH'?(G.mrun||0)+1:0;
+  if(E.bpb!==4||G.tut||df===0||G.li<(df===2?1:2)||G.mrun%2===0)return base;
+  const pool=G.li>=(df===2?4:8)?MVARS[0].concat(MVARS[1]):MVARS[0];
+  G.mvN=(G.mvN||0)+1;return pool[(G.li+G.mvN)%pool.length];}
+const p8Of=c=>c.pat.length===8?c.pat:c.pat.split('').join('.')+'.';
+function sprintTap(d,st){
+  if(d!==2||E.bpb!==4||G.tut)return false;
+  const sp=E.bar/8,dw=DF().win;
+  for(const c of[G.cycles[G.cycles.length-1],G.cycles[G.cycles.length-2]]){
+    if(!c||c.final||c.cmd!=='MARSCH')continue;
+    const j=Math.round((st-c.respStart)/sp);if(j!==1&&j!==3&&j!==5)continue;
+    const err=st-(c.respStart+j*sp),a=Math.abs(err);if(a>Math.min(WIN.o*dw,sp*.45)||p8Of(c)[j]!=='.')continue;
+    c.fill=c.fill||{};if(c.fill[j]){c.extra++;return true;}
+    const q=a<=Math.min(WIN.p*dw,sp*.3)?'p':a<=Math.min(WIN.g*dw,sp*.4)?'g':'o';
+    c.fill[j]=q;timingFx(d,q,err);G.errs.push(err);G.react={t:st+.26,d};NOTES.push({t:st,d,q});return true;}
+  return false;}
+function sprintOf(c){if(c.cmd!=='MARSCH'||E.bpb!==4)return false;const p8=p8Of(c);
+  return[1,3,5].every(j=>p8[j]==='L'?c.slots.some(s=>s.b===j&&s.res&&s.res!=='x'):!!(c.fill&&c.fill[j]));}
 function beginCycle(k,M,tc){
   const callStart=M*E.bar,cmd=decide(k,callStart);
   const cyc={k,cmd,callStart,respStart:callStart+E.bar,respEnd:callStart+2*E.bar,armyStart:callStart+2*E.bar,extra:0,final:false,attackers:G._att||[],
-    slots:[],box:[],pat:PAT(cmd)};
+    slots:[],box:[],pat:cmd==='MARSCH'?marchPat(k):PAT(cmd)};if(cmd==='MARSCH'&&cyc.pat.length===8)cyc.mvar=true;
   {const L=cyc.pat.length,sp=E.bar/L,stp=E.sb/L,dw=DF().win,w={p:Math.min(WIN.p*dw,sp*.3),g:Math.min(WIN.g*dw,sp*.4),o:Math.min(WIN.o*dw,sp*.49)};
    for(let j=0;j<L;j++){const ch=cyc.pat[j];if(ch==='.'){cyc.box.push(null);continue;}const sl={d:DI[ch],b:j,st:j*stp,ct:callStart+j*sp,t:callStart+E.bar+j*sp,res:'',err:0,pend:false,w};cyc.slots.push(sl);cyc.box.push(sl);}}
   G._att=null;G.lastCmd=cmd;G.cycles[k]=cyc;if(!G.seen[cmd]){G.seen[cmd]=true;if(!LEVELS.slice(0,G.li).some(L=>L.cmds.includes(cmd)))cyc.isNew=true;}
@@ -1420,6 +1452,8 @@ function finalize(c){
   else r='fail';
   c.result=r;G.stats[r]++;if(r==='P'){G.gold+=1;ev(c.respEnd,'pgold');}
   const ok=r==='P'||r==='G'||r==='O';
+  if(ok&&!G.tut&&sprintOf(c)){c.sprint=true;G.sprints=(G.sprints||0)+1;G.combo++;G.score+=Math.round(400*[1,2,3,4][G.tier]);ev(c.respEnd,'sprint',{first:G.sprints===1});if(!SET.sprintSeen){SET.sprintSeen=true;saveSet();}}
+  if(ok&&c.mvar&&!SET.mvSeen){SET.mvSeen=true;saveSet();}
   if(ok){
     G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.warn=false;
     if(c.superHit){c.klamp=true;G.sp=0;G.spReady=false;G.superAt=c.armyStart+E.beat;}
@@ -1454,7 +1488,8 @@ function applyAction(c,at,tc){
       sHorn2(tc,1,A.sfx);sHorn2(tc+B*.5,.9,A.sfx);sHorn2(tc+B,1,A.sfx);sBoom(tc+B,.9,A.sfx);ev(at+B*.1,'horn');}
     else if(r==='fail'){act.type='WHIFF';sStumble(tc+B*.5);}
   }else if(c.cmd==='MARSCH'){
-    if(ok){const step=(r==='P'?38:r==='G'?32:26)*TM[G.tier]*(ps.elf?1.2:1);act.to=Math.max(G.ax,Math.min(G.ax+step,blockX()));act.type=act.to>G.ax+.5?'MARCH':'IDLE';for(let i=0;i<nb;i++){sStep(tc+i*B);ev(at+i*B,'step');}}
+    if(ok&&c.sprint){const step=(r==='P'?38:r==='G'?32:26)*1.7*TM[G.tier]*(ps.elf?1.2:1);act.to=Math.max(G.ax,Math.min(G.ax+step,blockX()));act.type=act.to>G.ax+.5?'DASH':'IDLE';act.sprint=true;for(let i=0;i<nb*2;i++){sStep(tc+i*B/2);if(i%2===0)ev(at+i*B/2,'step');}sWhoosh(tc);}
+    else if(ok){const step=(r==='P'?38:r==='G'?32:26)*TM[G.tier]*(ps.elf?1.2:1);act.to=Math.max(G.ax,Math.min(G.ax+step,blockX()));act.type=act.to>G.ax+.5?'MARCH':'IDLE';for(let i=0;i<nb;i++){sStep(tc+i*B);ev(at+i*B,'step');}}
     else if(r==='fail'){act.to=Math.max(0,G.ax-14);act.type='STUMBLE';sStumble(tc+B*.05);ev(at+B*.05,'stumble');}
   }else if(c.cmd==='HUGG'||c.cmd==='STORMA'||c.cmd==='SMASH'){
     if(ok){
@@ -1498,7 +1533,7 @@ function applyAction(c,at,tc){
 }
 function chant(c,M,tc){
   const r=c.result,ok=r==='P'||r==='G'||r==='O',B=E.beat,nb=E.bpb,at=M*E.bar,S=songOf(E.lv),T=tonesFrom(chordAt(S,barIdx(M)),50);
-  const CL=CHL();let words=ok?CL[c.cmd].slice():r==='fail'?CL.fail:r==='near'?CL.near:CL.silent;
+  const CL=CHL();let words=ok?((c.sprint&&CL.SPRINT)||CL[c.cmd]).slice():r==='fail'?CL.fail:r==='near'?CL.near:CL.silent;
   const cry=c.feverStart?CL.fever:c.tierStart===2?CL.t2:c.tierStart===3?CL.t3:null;
   if(cry)words=nb===3?[words[0],cry[0],cry[1]]:[words[0],words[1],cry[0],cry[1]];
   else if(nb===3&&words.length===4)words=[words[0],words[2],words[3]];
@@ -1517,7 +1552,7 @@ function press(d,perf){
   if(!G.on||G.paused||G.over)return;
   const st=songTimeAt(perf);G.lastPress={t:st,d,n:(G.lastPress?G.lastPress.n+1:0)};
   if(G.mini){miniPress(d,st);return;}
-  if(G.tutFree){G.react={t:st+.26,d};NOTES.push({t:st,d,q:'p'});if(TUT.wait==='drums'){TUT.taps++;if(TUT.taps===3){TUT.wait=null;TUT.ci=TUT.full.length;$('#tutTxt').textContent=TUT.full;setTimeout(tutNext,1500);}}return;}if(G.free){freePress(d,st);return;}let best=null,be=1,bc=null;
+  if(G.tutFree){G.react={t:st+.26,d};NOTES.push({t:st,d,q:'p'});if(TUT.wait==='drums'){TUT.taps++;if(TUT.taps===3){TUT.wait=null;TUT.ci=TUT.full.length;$('#tutTxt').textContent=TUT.full;setTimeout(tutNext,1500);}}return;}if(G.free){freePress(d,st);return;}if(sprintTap(d,st))return;let best=null,be=1,bc=null;
   for(const c of[G.cycles[G.cycles.length-1],G.cycles[G.cycles.length-2]]){
     if(!c)continue;
     for(const s of c.slots){if(s.res&&!s.pend)continue;const e=st-s.t;if(Math.abs(e)<=s.w.o&&Math.abs(e)<Math.abs(be)){best=s;be=e;bc=c;}}
@@ -1937,6 +1972,7 @@ function runEvents(st){
       case 'smash':shake(3);spark(front+6,GY-4,10,['#e6ecf4','#ffd84a','#bcae95'],80);break;
       case 'warn':banner(T('bn_warn'),'cnear');if(ctx)sWarn(ctx.currentTime);break;
       case 'result':showResult(e.c);break;
+      case 'sprint':num(T('sprint_pop'),ax+16,GY-50,'#7fe0ff');if(e.first)banner(T('bn_sprint'),'cP');vib(40);for(let k=0;k<10;k++)PART.push({x:ax-18+Math.random()*16,y:GY-1,vx:-40-Math.random()*40,vy:-10-Math.random()*20,l:.4,c:'#bcae95',g:60});break;
       case 'pgold':num('+1',ax-22,GY-34,'#ffd84a');if(ctx)sCoin(ctx.currentTime);break;
       case 'victory':G.vicAt=e.t;banner(T('bn_win'),'cP');break;
       case 'defeat':G.defAt=e.t;banner(T('bn_lose'),'cfail');break;
@@ -1990,9 +2026,9 @@ function uiUpdate(st,ax){
     }
     else if(cyc){
       const nm=cyc.cmd,def=CMDS[nm];setTxt($('#cmdName'),'· '+CN(nm));
-      if(phase==='call'){setTxt(who,T('who_call'));hintTxt(cyc.isNew&&G.li>0?T('hint_new',{n:CN(nm),d:T('e_'+nm)}):G.li===0&&cyc.k<2?T('hint_listen'):nm==='SKÖLD'?T('hint_shield'):nm==='RETREAT'?T('hint_big'):nm==='VILA'?T('hint_rest'):'');}
-      else if(phase==='you'){setTxt(who,T('who_you'));who.className='you';hintTxt((G.diff===0)||(G.diff===1&&cyc.k<5)||(G.li===0&&cyc.k<3)||(nb!==4&&cyc.k<3)||cyc.isNew?T('hint_play')+cyc.slots.map(s=>T('d'+s.d)).join(' '):'');}
-      else{setTxt(who,T('who_army'));const ok=['P','G','O'].includes(cyc.result);hintTxt(G.li===0&&cyc.k<2?T('hint_breathe'):ok?CHL()[nm].map(w=>w[0]).join(' · '):'');}
+      if(phase==='call'){setTxt(who,T('who_call'));hintTxt(cyc.isNew&&G.li>0?T('hint_new',{n:CN(nm),d:T('e_'+nm)}):G.li===0&&cyc.k<2?T('hint_listen'):nm==='SKÖLD'?T('hint_shield'):nm==='RETREAT'?T('hint_big'):nm==='VILA'?T('hint_rest'):nm==='MARSCH'&&cyc.mvar&&!SET.mvSeen?T('hint_mvar'):nm==='MARSCH'&&G.li>=2&&!SET.sprintSeen&&G.combo>=3?T('hint_sprint'):'');}
+      else if(phase==='you'){setTxt(who,T('who_you'));who.className='you';hintTxt((G.diff===0)||(G.diff===1&&cyc.k<5)||(G.li===0&&cyc.k<3)||(nb!==4&&cyc.k<3)||cyc.isNew||(cyc.mvar&&!SET.mvSeen)?T('hint_play')+cyc.slots.map(s=>T('d'+s.d)).join(' '):'');}
+      else{setTxt(who,T('who_army'));const ok=['P','G','O'].includes(cyc.result);hintTxt(G.li===0&&cyc.k<2?T('hint_breathe'):ok?((cyc.sprint&&CHL().SPRINT)||CHL()[nm]).map(w=>w[0]).join(' · '):'');}
     }
   }
   if(G.spReady&&G.canSuper&&cyc&&(phase==='you'||phase==='call'))hintTxt(T('sp_hint',{p:superPat(G.free?4:cyc.slots.length).map(d=>T('d'+d)).join(' ')}));
@@ -3064,7 +3100,7 @@ function showRes(){
   $('#rTitle').textContent=vic?T('who_win'):T('who_lose');$('#rTitle').className=vic?'cP':'cfail';
   $('#rStars').textContent=vic?'★'.repeat(stars)+'☆'.repeat(3-stars):'';
   $('#rScore').textContent=G.score.toLocaleString(SET.lang==='sv'?'sv-SE':'en-GB')+(isRec?T('rec'):'');
-  $('#rStats').innerHTML=[[T('st_P'),s.P],[T('st_ok'),okN],[T('st_miss'),s.fail+s.near],[T('st_combo'),G.maxCombo],[T('st_hearts'),G.hearts],[T('st_gold'),gold]].map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  $('#rStats').innerHTML=[[T('st_P'),s.P],[T('st_ok'),okN],[T('st_miss'),s.fail+s.near],[T('st_combo'),G.maxCombo],[T('st_hearts'),G.hearts],[T('st_gold'),gold]].concat(G.sprints?[[T('st_sprint'),G.sprints]]:[]).map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
   const fix=$('#rFix');fix.hidden=true;let tip=vic?(stars<3?T('tip3'):T('tipM')):T('tipL');
   const ms=G.errs.map(e=>e*1000);
   if(ms.length>=10){const mean=ms.reduce((a,b)=>a+b,0)/ms.length;if(Math.abs(mean)>=25){const nl=clamp(Math.round((SET.lat+mean)/5)*5,-150,300);tip=T('tipLat',{ms:Math.round(Math.abs(mean)),w:mean>0?T('late'):T('early')});fix.hidden=false;fix.disabled=false;fix.textContent=T('fix',{v:(nl>0?'+':'')+nl});fix.dataset.v=nl;}}
@@ -3223,6 +3259,8 @@ function drawMap(){
     lm('n_fish1',(o,y)=>{for(let r=0;r<7;r++){const w=Math.round(Math.sqrt(Math.max(0,49-(r-3)*(r-3)*4))*2.4);F(o+8-w/2,y-5+r,w,1,r===0?'#ffffff':'#bcd6ec');}F(o+3,y-2,3,2,'#1a3a5a');F(o+10,y-1,3,2,'#1a3a5a');F(o+4,y-3,1,1,'#ff4d5e');F(o+11,y-2,1,1,'#ff4d5e');});
     lm('n_shield2',(o,y)=>{F(o,y-12,3,13,'#6a6478');F(o+12,y-12,3,13,'#6a6478');F(o-1,y-14,17,3,'#8a8498');F(o+3,y-9,9,10,'#2a1a10');F(o+4,y-8,7,9,'#5c3920');F(o+7,y-8,1,9,'#3a2410');});
     lm('n_run2',(o,y)=>{let a=o;for(let k=0;k<14;k++){a+=Math.round(Math.sin(k*.9));F(a,y-6+k,3,1,'#ff6a2a');if(k%3===0)F(a+1,y-6+k,1,1,'#ffd84a');}F(o+6,y-2,4,3,'#140808');F(o-2,y+3,5,3,'#140808');MFX.push({k:'lava',x:o+3,y:y-6});});
+    lm('n_raft1',(o,y)=>{F(o-1,y-4,18,7,'#2a6ab0');F(o,y-3,16,5,'#4a90d8');for(let k=0;k<4;k++)F(o+1+k*4,y-2+(k%2)*2,2,1,'#bfe2ff');F(o+3,y-3,9,3,'#5c3920');F(o+3,y-3,9,1,'#a8743c');F(o+6,y-3,1,3,'#3a2410');F(o+9,y-3,1,3,'#3a2410');F(o+7,y-9,1,6,'#3a2410');F(o+8,y-9,3,2,'#ff4d5e');});
+    lm('n_raft2',(o,y)=>{F(o-1,y-4,18,7,'#1f5a9a');F(o,y-3,16,5,'#3478c0');for(let k=0;k<5;k++)F(o+k*3+(k%2),y-4+(k%3),2,1,'#ffffff');F(o+4,y-2,8,3,'#5c3920');F(o+4,y-2,8,1,'#a8743c');F(o+5,y-3,2,1,'#5c3920');F(o+8,y-8,1,6,'#3a2410');F(o+9,y-8,3,2,'#ffd84a');});
     lm('n_fish2',(o,y)=>{F(o,y-5,14,8,'#5a5a66');F(o+1,y-6,12,1,'#8a8a98');F(o+2,y-4,10,5,'#1a2a5a');F(o+3,y-3,8,2,'#4f86e0');MFX.push({k:'glow',x:o+7,y:y-3},{k:'star',x:o+7,y:y-10});});}
   // kompass
   {const cx_=MW-14,cy_=MAPH-58;F(cx_-6,cy_-6,13,13,'rgba(0,0,0,.18)');F(cx_,cy_-7,1,15,'#efe6cc');F(cx_-7,cy_,15,1,'#efe6cc');F(cx_-1,cy_-5,3,4,'#ff4d5e');F(cx_-1,cy_+2,3,4,'#efe6cc');F(cx_,cy_-9,1,1,'#ff4d5e');}
