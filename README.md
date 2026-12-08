@@ -55,6 +55,7 @@ Then run:
 python3 tests/syntax_check.py                       # syntax check of all JavaScript
 python3 tests/mini_bot.py perfect ship:1,hall:2     # play mini-games (1 = normal, 2 = hard, e = endless)
 python3 tests/level_bot.py 0 sloppy                 # play a level with a sloppy bot
+python3 tests/level_bot.py 2 sprint                 # perfect, plus a CLANG on every 'and' in MARCH (sprint march)
 python3 tests/saga_flow.py                          # saga map: fail, skip, move on
 python3 tests/level_bot.py 9 perfect                # free play (fri1); modes: perfect | sloppy | noshield | none
 python3 tests/free_saga.py                          # free play in the saga: win it and open the next stop
