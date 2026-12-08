@@ -1,6 +1,6 @@
 """Spelar minispel med bot och skriver ut resultatet.
 Exempel:  python3 tests/mini_bot.py perfect ship:1,hall:2,run:e
-  mode: perfect | sloppy | none      typ:variant  (1 = vanlig, 2 = svår, e = endless)
+  mode: perfect | sloppy | none      typ:variant  (1 = vanlig, 2 = svår, n = mardröm, e = endless)
   SECS=120 sätter max antal sekunder per spel."""
 import asyncio, sys, json, os
 from playwright.async_api import async_playwright
@@ -12,7 +12,7 @@ RESULT = """()=>{const K=window.__klamp,G=K.G(),m=G.mini;const o={t:Math.round(K
 
 async def play(pg, typ, mode, secs):
     t_, v_ = typ.split(':') if ':' in typ else (typ, '1')
-    vv = "'e'" if v_ == 'e' else v_
+    vv = f"'{v_}'" if v_ in ('e', 'n') else v_
     await pg.evaluate(f"()=>window.__klamp.startMini('{t_}',{{v:{vv}}})")
     if mode != 'none':
         await pg.evaluate(f"()=>window.__mbot('{mode}')")
