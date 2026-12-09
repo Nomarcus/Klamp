@@ -2,7 +2,9 @@
 med testbutiken (tests/iap_mock.js) som Capacitor-pluginet KlampStore.
 Kollar att avbrutet resultat, kastat avbrott, overifierat köp, väntande köp och byte av App Store-land
 ger olika meddelanden, att inget låses upp utan verifierad köprätt, att priset hämtas igen när landet byts,
-att diagnosen bara syns i diagnosbyggen, och att ett köp öppnar Över fjorden även efter omstart.
+att Återställ köp fungerar och att ett köp öppnar Över fjorden även efter omstart.
+Allt körs två gånger: som releasebygget (diagnosen av, ingen diagnosruta) och som diagnosbygget
+(Info.plist KlampIAPDiagnostics = YES, som TestFlight 1.0 (17)). Köpbeteendet ska vara detsamma.
 Kör först:  npm run build:ios && npx cap sync ios
 Exempel:    python3 tests/iap_diag.py [sökväg till index.html]"""
 import asyncio, pathlib, sys
@@ -53,72 +55,85 @@ async def buy(pg, wait=900):
 async def started(pg):
     return await pg.evaluate("()=>{const G=window.__klamp.G();return G.on?(G.mini?G.mini.type:G.lv.id):null}")
 
+def dgok(c, diag, needle=''):
+    """Diagnosrutan syns bara i diagnosbygget, och visar då needle. I releasebygget finns den inte alls."""
+    return (bool(c['dg']) and needle in c['dg']) if diag else c['dg'] is None
+
+async def suite(b, diag, allerr):
+    tag = 'diagnos på' if diag else 'release (diagnos av)'
+    print(f'--- {tag}')
+    # avbrutet resultat, kastat avbrott, overifierat, väntande, misslyckat: olika meddelanden och inget låses upp
+    for nxt, want, step in [('cancel', 'Köpet avbröts', 'result.userCancelled'),
+                            ('cancelThrow', 'App Store avbröt köpet', 'StoreKitError.userCancelled'),
+                            ('unverified', 'kunde inte verifiera', 'VerificationError'),
+                            ('pending', 'väntar på godkännande', 'result.pending'),
+                            ('fail', 'gick inte igenom', 'ASDErrorDomain:500')]:
+        pg, errs = await open_app(b, {'diag': diag, 'next': nxt})
+        c = await buy(pg)
+        check(f'{tag} · {nxt}: rätt meddelande, inget upplåst' + (f', diagnosen visar {step}' if diag else ', ingen diagnos'),
+              want in c['st'] and not c['owned'] and not c['open'] and dgok(c, diag, step), c)
+        if nxt == 'cancelThrow' and diag:
+            await pg.screenshot(path=str(OUT / 'iap_diag_cancelthrow.png'))
+        allerr += errs; await pg.close()
+
+    # inloggning i köprutan byter App Store-land: priset hämtas igen och nästa försök går igenom
+    pg, errs = await open_app(b, {'diag': diag, 'storefront': 'USA', 'next': 'sfchange'})
+    await pg.evaluate(f"()=>window.__klamp.showBuy({FJORD})"); await pg.wait_for_timeout(500)
+    c0 = await card(pg)
+    await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(900)
+    c1 = await card(pg)
+    if diag:
+        await pg.screenshot(path=str(OUT / 'iap_diag_sfchange.png'))
+    check(f'{tag} · USA-butik: priset kommer från butiken ($2.99)', '$2.99' in c0['go'] and dgok(c0, diag, 'Butik: USA'), c0)
+    check(f'{tag} · landet byts under köpet: eget meddelande, nytt pris (39,00 kr), inget upplåst',
+          'landet ändrades' in c1['st'] and '39,00 kr' in c1['go'] and not c1['owned'] and dgok(c1, diag, 'USA → SWE'), c1)
+    await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(900)
+    c2 = await card(pg)
+    check(f'{tag} · andra försöket: verifierat köp låser upp', c2['owned'] and c2['open'] and 'Tack' in c2['st'] and dgok(c2, diag, 'verified'), c2)
+    await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(500)
+    nc = await pg.evaluate("()=>({buy:document.querySelector('#buyCard').hidden,node:!document.querySelector('#nodeCard').hidden,name:document.querySelector('#ncName').textContent})")
+    await pg.evaluate("()=>document.querySelector('#ncPlay').click()"); await pg.wait_for_timeout(600)
+    check(f'{tag} · Fortsätt sagan visar Över fjorden och den startar', nc['buy'] and nc['node'] and await started(pg) == 'ship', nc)
+    # omstart av appen: köprätten läses från StoreKit igen och fjorden är fortfarande öppen och spelbar
+    await pg.reload(); await pg.wait_for_timeout(700); await pg.evaluate(BOTS)
+    s = await pg.evaluate("()=>({owned:window.__klamp.IAP.owned,open:window.__klamp.nodeOpen(6),locked:window.__klamp.nodeLocked(6),done5:window.__klamp.nodeDone(5)})")
+    await pg.evaluate(f"()=>window.__klamp.startNode({FJORD})"); await pg.wait_for_timeout(600)
+    check(f'{tag} · efter omstart: köprätten och framstegen finns kvar och Över fjorden startar',
+          s['owned'] and s['open'] and not s['locked'] and s['done5'] and await started(pg) == 'ship', s)
+    allerr += errs; await pg.close()
+
+    # Avbryt, men StoreKit har redan en verifierad köprätt: lås upp
+    pg, errs = await open_app(b, {'diag': diag, 'next': 'cancelOwned'})
+    c = await buy(pg)
+    check(f'{tag} · avbrutet men redan köpt (verifierad köprätt): låses upp', c['owned'] and c['open'], c)
+    allerr += errs; await pg.close()
+
+    # inställningarna: diagnosen bara i diagnosbygget, Återställ köp finns alltid
+    pg, errs = await open_app(b, {'diag': diag, 'next': 'cancelThrow'})
+    await buy(pg)
+    await pg.evaluate("()=>{document.querySelector('#buyCard').hidden=true;window.__klamp.go('sSet')}"); await pg.wait_for_timeout(500)
+    d = await pg.evaluate("()=>{const e=document.querySelector('#sIapDg');return {dg:e.hidden?null:e.textContent,row:!document.querySelector('#rowIap').hidden,rest:!!document.querySelector('#bRestore')}}")
+    check(f'{tag} · inställningarna: Återställ köp finns' + (', samma diagnos' if diag else ', ingen diagnos'),
+          d['row'] and d['rest'] and (d['dg'] and 'bygge 15' in d['dg'] and 'com.nomarcus.klamp.fullgame' in d['dg'] and 'StoreKitError.userCancelled' in d['dg'] if diag else d['dg'] is None), d)
+    if diag:
+        await pg.screenshot(path=str(OUT / 'iap_diag_settings.png'))
+    allerr += errs; await pg.close()
+
+    # återställ köp på en ny enhet: köprätten finns hos Apple men inte lokalt
+    pg, errs = await open_app(b, {'diag': diag, 'server': True})
+    await pg.evaluate(f"()=>window.__klamp.showBuy({FJORD})"); await pg.wait_for_timeout(400)
+    await pg.evaluate("()=>document.querySelector('#buyRest').click()"); await pg.wait_for_timeout(700)
+    c = await card(pg)
+    check(f'{tag} · Återställ köp låser upp', c['owned'] and c['open'] and dgok(c, diag, 'restore.synced'), c)
+    allerr += errs; await pg.close()
+
 async def main():
     print('fil:', FILE)
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_kw())
         allerr = []
-
-        # vanligt bygge: ingen diagnos
-        pg, errs = await open_app(b, {})
-        c = await buy(pg, 0)
-        check('vanligt bygge: diagnosen syns inte', c['dg'] is None and 'Lås upp' in c['go'] and '39,00 kr' in c['go'], c)
-        allerr += errs; await pg.close()
-
-        # avbrutet resultat, kastat avbrott, overifierat, väntande, misslyckat: olika meddelanden och inget låses upp
-        for nxt, want, step in [('cancel', 'Köpet avbröts', 'result.userCancelled'),
-                                ('cancelThrow', 'App Store avbröt köpet', 'StoreKitError.userCancelled'),
-                                ('unverified', 'kunde inte verifiera', 'VerificationError'),
-                                ('pending', 'väntar på godkännande', 'result.pending'),
-                                ('fail', 'gick inte igenom', 'ASDErrorDomain:500')]:
-            pg, errs = await open_app(b, {'diag': True, 'next': nxt})
-            c = await buy(pg)
-            check(f'{nxt}: rätt meddelande, inget upplåst, diagnosen visar {step}',
-                  want in c['st'] and not c['owned'] and not c['open'] and c['dg'] and step in c['dg'], c)
-            if nxt == 'cancelThrow':
-                await pg.screenshot(path=str(OUT / 'iap_diag_cancelthrow.png'))
-            allerr += errs; await pg.close()
-
-        # inloggning i köprutan byter App Store-land: priset hämtas igen och nästa försök går igenom
-        pg, errs = await open_app(b, {'diag': True, 'storefront': 'USA', 'next': 'sfchange'})
-        await pg.evaluate(f"()=>window.__klamp.showBuy({FJORD})"); await pg.wait_for_timeout(500)
-        c0 = await card(pg)
-        await pg.screenshot(path=str(OUT / 'iap_diag_usa.png'))
-        await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(900)
-        c1 = await card(pg)
-        await pg.screenshot(path=str(OUT / 'iap_diag_sfchange.png'))
-        check('USA-butik: priset kommer från butiken ($2.99) och diagnosen visar USA', '$2.99' in c0['go'] and 'Butik: USA' in (c0['dg'] or ''), c0)
-        check('landet byts under köpet: eget meddelande, nytt pris (39,00 kr), inget upplåst',
-              'landet ändrades' in c1['st'] and '39,00 kr' in c1['go'] and not c1['owned'] and 'USA → SWE' in (c1['dg'] or ''), c1)
-        await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(900)
-        c2 = await card(pg)
-        check('andra försöket: verifierat köp låser upp', c2['owned'] and c2['open'] and 'verified' in (c2['dg'] or ''), c2)
-        await pg.evaluate("()=>document.querySelector('#buyGo').click()"); await pg.wait_for_timeout(500)
-        nc = await pg.evaluate("()=>({buy:document.querySelector('#buyCard').hidden,node:!document.querySelector('#nodeCard').hidden,name:document.querySelector('#ncName').textContent})")
-        await pg.evaluate("()=>document.querySelector('#ncPlay').click()"); await pg.wait_for_timeout(600)
-        check('Fortsätt sagan visar Över fjorden och den startar', nc['buy'] and nc['node'] and await started(pg) == 'ship', nc)
-        # omstart av appen: köprätten läses från StoreKit igen och fjorden är fortfarande öppen och spelbar
-        await pg.reload(); await pg.wait_for_timeout(700); await pg.evaluate(BOTS)
-        s = await pg.evaluate("()=>({owned:window.__klamp.IAP.owned,open:window.__klamp.nodeOpen(6),locked:window.__klamp.nodeLocked(6)})")
-        await pg.evaluate(f"()=>window.__klamp.startNode({FJORD})"); await pg.wait_for_timeout(600)
-        check('efter omstart: köprätten finns kvar och Över fjorden startar', s['owned'] and s['open'] and not s['locked'] and await started(pg) == 'ship', s)
-        allerr += errs; await pg.close()
-
-        # Avbryt, men StoreKit har redan en verifierad köprätt: lås upp
-        pg, errs = await open_app(b, {'diag': True, 'next': 'cancelOwned'})
-        c = await buy(pg)
-        check('avbrutet men redan köpt (verifierad köprätt): låses upp', c['owned'] and c['open'], c)
-        allerr += errs; await pg.close()
-
-        # diagnosen i inställningarna
-        pg, errs = await open_app(b, {'diag': True, 'next': 'cancelThrow'})
-        await buy(pg)
-        await pg.evaluate("()=>{document.querySelector('#buyCard').hidden=true;window.__klamp.go('sSet')}"); await pg.wait_for_timeout(500)
-        d = await pg.evaluate("()=>{const e=document.querySelector('#sIapDg');return e.hidden?null:e.textContent}")
-        check('inställningarna visar samma diagnos', d and 'bygge 15' in d and 'com.nomarcus.klamp.fullgame' in d and 'StoreKitError.userCancelled' in d, d)
-        await pg.screenshot(path=str(OUT / 'iap_diag_settings.png'))
-        allerr += errs; await pg.close()
-
+        await suite(b, False, allerr)
+        await suite(b, True, allerr)
         await b.close()
         ok = sum(1 for _, x in RES if x)
         print(f'\n{ok}/{len(RES)} OK' + ('' if ok == len(RES) else '  FAIL: ' + ', '.join(n for n, x in RES if not x)))

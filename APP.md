@@ -121,7 +121,9 @@ I Codemagic finns arbetsflödet **Klamp - Purchase check**. Det bygger appen fö
 
 ### Köpdiagnos i TestFlight (grenen `klamp/iap-diagnostics`)
 
-Arbetsflödet **Klamp - IAP diagnostics (internal TestFlight)** startar av sig självt vid push till `klamp/iap-diagnostics` och laddar upp ett bygge som bara interna testare ser. Det sätter `KlampIAPDiagnostics = YES` i `Info.plist`. Då visar köpkortet och Inställningar en gul ruta med:
+Diagnosen finns kvar i koden men är **av** i releasebygget: den syns bara när `Info.plist` har `KlampIAPDiagnostics = YES`. Den nyckeln sätts bara av arbetsflödet **Klamp - IAP diagnostics (internal TestFlight)** på grenen `klamp/iap-diagnostics` (det fanns bakom TestFlight 1.0 (17)). Releasegrenen har inte det flödet, och **Klamp - Internal TestFlight** och **Klamp - App Store candidate** stoppar bygget om nyckeln finns i `Info.plist`. Köpkoden är densamma med och utan diagnos; `python3 tests/iap_diag.py` kör alla köputfall i båda lägena.
+
+I ett diagnosbygge visar köpkortet och Inställningar en gul ruta med:
 
 | Rad | Innehåll |
 |---|---|

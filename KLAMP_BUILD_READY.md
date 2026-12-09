@@ -1,81 +1,72 @@
-# KLAMP – grenen är redo för iPhone-bygge
+# KLAMP 1.0 – releasekandidat för iPhone
 
-**Gren:** `claude/klamp-fullgame-iap`
-**Skriven:** 8 december 2026, efter att alla tester nedan gått igenom.
+**Gren:** `klamp/release-1-0`
+**Grund:** `4454e1a` på `klamp/iap-diagnostics`, alltså koden bakom TestFlight 1.0 (17). Där fungerade köpet på en riktig iPhone: 39 kr, hela sagan upplåst och kvar efter omstart.
+**Skriven:** 9 december 2026, efter att testerna nedan gått igenom.
 
-Den här filen ligger i grenens sista commit. Allt i commitarna före den är testat enligt listan nedan.
+Spelet (`index.html`) och köpkoden (`ios/App/App/KlampStorePlugin.swift`) är **byte för byte samma** som i bygge 17. Releasegrenen ändrar bara byggflöden, tester och dokumentation.
 
-## Det här ska köras
+## Det här ska byggas
 
-Codemagic-flödet **Klamp - Purchase check (simulator build, no upload)** (`klamp-iap-check`).
+Codemagic-flödet **Klamp - App Store candidate** (`klamp-appstore`) på den här grenens sista commit.
 
-Det här är inte gjort, med flit:
+- Det laddar upp till App Store Connect men skickar inget till granskning (`submit_to_testflight: false`, `submit_to_app_store: false`).
+- Bygget syns i TestFlight för interna testare. Där testar du köp och omstart, och sedan kan **samma bygge** skickas till granskning.
+- Använd **inte** "Klamp - Internal TestFlight" för releasen. Det exporterar med `testFlightInternalTestingOnly`, och ett sådant bygge går inte att skicka till App Store-granskning.
+- Byggnumret blir `PROJECT_BUILD_NUMBER + 5`, alltså högre än 17.
 
-- Codemagic är inte startat.
-- Inget är mergat till `klamp/internal-testflight`.
-- Inget är uppladdat till TestFlight eller App Store.
+Inget flöde startar av sig självt vid push till den här grenen.
 
-## Marcus ändringar för iOS 27 är med
+## Allt från webbversionen är med
 
-Commitarna `843979d` (scenstöd i `AppDelegate.swift`) och `89d862e` (scenmanifestet i `Info.plist`) ligger kvar oförändrade. Allt nytt är sammanslaget ovanpå dem.
+`main` (`c174403`) har samma innehåll som `cb48ee6`, och den commiten finns i grenens historik. Allt kom in via riktiga merges, inte cherry-pick:
 
-## Byggfelet är åtgärdat (SwiftPM)
+| Merge i köpgrenen | Tog in från main |
+|---|---|
+| `d3b4054` | Mjödhallen med PERFEKT/BRA/MISS och festen som växer (`fd0e455`, PR 6) |
+| `d39c3de` | Sex nya hjältar och Flotthoppet (`f1db1cc`), brygga i mål (`17cedeb`), SKÖLD-fixen i Irrblossmyren (`f01edfc`) |
+| `0cabe8c` | Variation i marschen, språngmarsch och Flotthoppet i Midgard (`8d40781`, PR 7) |
+| `51c3dc9` | Dokumentation av marschen (`ae1e022`) och Mardröm i alla nio minispel (`cb48ee6`, PR 8) |
 
-- **Låst version:** `@capacitor/core`, `@capacitor/ios` och `@capacitor/cli` är låsta till exakt **8.3.7** i `package.json` och `package-lock.json`. Taggen 8.3.8, som Xcode letade efter, finns inte i `capacitor-swift-pm`.
-- **Package.swift:** `ios/App/CapApp-SPM/Package.swift` pekar på `capacitor-swift-pm` med `exact: "8.3.7"`.
-- **Plugins:** Haptics och Preferences 8.0.1 kräver `from: "8.0.0"` och passar ihop med 8.3.7.
-- **Inga gamla versioner kvar:** ingen `Package.resolved` är incheckad, ingen fil i grenen nämner 8.3.8, och `npx cap sync ios` ändrar ingen incheckad fil.
+Marcus iOS-ändringar finns också med: scenstödet (`843979d`, `89d862e`), App Store-flödet (`efbcf90`) och diagnosbygget (`4454e1a`).
 
-## Köp och gratisdel
+## Ändrat i releasegrenen
 
-- **Gratis:** Midgard, alltså kapitel 1 med nod 0–5: Skogsstigen, Vättebron, Jarlens gästabud, Gårdsräden, **Flottfärden** och Gravhögen. Det betyder två gratis minispel: Mjödhallen och Flotthoppet.
-- **Betalt:** de övriga 32 av 38 noderna kräver helspelet `com.nomarcus.klamp.fullgame`.
-- **Mardröm (☠)** följer den svåra varianten II och kräver alltså köpet. Utan köp finns ingen knapp, och variant n går inte att starta.
-- **Testbutiken:** avbrutet, väntande och godkänt köp fungerar, liksom "Återställ köp".
-- **Inga testknappar:** "Öppna alla banor" och "Testguld +500" finns inte i appen. `scripts/stage_ios.py` tar bort dem, och bygget avbryts om något blir kvar.
-- **Gammal sparfil:** en sparfil med `allOpen=true` låser inte upp betalda banor. Framsteg, stjärnor, guld och köp finns kvar.
-
-## Nytt i grenen sedan förra bygget
-
-- **Flotthoppet är gratis:** Flottfärden ligger nu i Midgard (nod 4), före Gravhögen.
-- **Variation i marschen:**
-  - Varannan marsch i rad smyckar hövdingen ut med KLING på "och", och du härmar honom.
-  - **Språngmarsch** är frivillig. Lägg KLING på alla tre "och" i MARSCH, så springer truppen 1,7 gånger så långt och får bonus.
-- **Mardröm (☠)** är en supersvår nivå i alla nio minispel, och den låses upp när man vunnit II:
-  - snävare tajming, högre tempo och de svåraste mönstren från start
-  - dolda svar och få hjärtan, där varje miss kostar ett
-- **Buggfix:** Örnflykten kunde krascha i ritningen när ett tryck tidsstämplades en aning framåt.
+- **Diagnosen är av.** Rutan syns bara om `Info.plist` har `KlampIAPDiagnostics = YES`, och den nyckeln finns inte här.
+  - Diagnosflödet är borttaget ur `codemagic.yaml`.
+  - "Klamp - Internal TestFlight" och "Klamp - App Store candidate" stoppar bygget om nyckeln ändå dyker upp.
+- **Köpkoden är densamma.** `tests/iap_diag.py` kör alla köputfall både med diagnosen av och på, och beteendet är identiskt.
+- **Nytt test:** `tests/mem_soak.py` spelar banor, minispel och menyer i en lång session och mäter om minne, ljudnoder, DOM eller ljudtrådens last växer.
 
 ## Tester som gick igenom
 
-Testerna kördes i Linux med Chromium och Playwright, på grenens kod och på samma spelkod i webbgrenen.
+Testerna kördes i Linux med Chromium och Playwright.
 
 | Test | Resultat |
 |---|---|
-| `npm test`, `build:ios`, `cap sync ios`, `cmp`, testknappar och StoreKit-JSON (stegen i Purchase check utom `xcodebuild`) | OK |
-| `ios_build_check.py`: appens paketerade sida med gratisdel, allOpen, köp, återställning, Mardröm och inga testknappar | 28/28 |
-| `iap_flow.py`: köpflöden i webb- och appläge | 40/40 |
-| `iap_chapter.py` mot appbygget med `allOpen=true`: Midgard (sex noder) utan köp, köpkortet efter Gravhögen och kapitel 2 efter köp | 3/3 |
-| `iap_chapter.py` mot webben | 3/3 |
-| `app_check.py`: inga nätanrop, typsnitt, vibration och sparning via Preferences | OK |
-| `syntax_check.py`, `saga_flow.py`, `free_saga.py` | OK |
-| Alla 20 banor med perfect-botten | 20/20 SEGER ★★★ |
-| Språngmarsch-botten på bana 0, 2, 6, 10, 16 och 19 | 6/6 vunna |
-| Slarvig bot på bana 2, 8 och 12 | vunna, ★★☆ |
-| Alla 9 minispel på normal, svår och Mardröm med perfect-botten | 27/27 SEGER ★★★ |
-| Slarvig bot på Mardröm (8 minispel) | förlorar alla, som det ska vara |
-| Endless i alla 9 minispel utan tryck | 9/9 tar slut |
+| `npm run build:ios`, `cap copy ios`, `cmp`, `syntax_check.py` (webb och app) | OK |
+| `ios_build_check.py`: inga testknappar, ingen diagnosnyckel, gratisdel, köp, återställning, Mardröm | 29/29 |
+| `iap_diag.py`: alla köputfall med diagnos av och på (avbrutet, kastat avbrott, overifierat, väntande, fel, landbyte USA → SWE, köp, omstart, återställning) | 26/26 |
+| `iap_flow.py`: gratisdel och köpspärr | 40/40 |
+| `iap_chapter.py` mot appen och mot webben: kapitel 1 gratis, köpkort efter Gravhögen, kapitel 2 efter köp | 3/3 och 3/3 |
+| Alla nio minispel med perfect-botten, plus Mardröm i Örnflykten och Mjödhallen | 11/11 SEGER |
+| `app_check.py`: offline, vibration, sparning via Preferences | OK |
+| `mem_soak.py`: 32 min 8-bit, 15 min orkester, 15 min techno | Ingen läcka (se nedan) |
 
-Banorna och minispelen kördes på webbgrenens kod (`cb48ee6`). Det är samma spelkod som här; köpgrenen lägger bara till köpspärren och appbitarna, och dem täcker köptesterna ovan.
+## Minne och lagg
+
+- **Ingen läcka.** Minnet efter skräpsamling planar ut runt 4,8 MB. Ljudnoder, DOM-noder och lyssnare växer inte. Heap-snapshots vid samma punkt i varv 2, 3 och 4 skiljer bara 12 kB.
+- **Orkesterstilen är tyngst för ljudtråden.** Den är 2–3 gånger tyngre än 8-bit och techno: median 18,6 % mot 6,6 % och 9,9 % i Flykten, med toppar upp mot 90 % på en server.
+  - Kören och stråkarna använder många samtidiga sågtandsoscillatorer.
+  - På en äldre iPhone räcker det för att ljudet ska hacka.
+  - Ljudet är inte ändrat i den här kandidaten.
+
+## Känd egenhet (finns även på webben, inte ändrad)
+
+- **Trumduellen:** perfekt spel ger ibland ★☆☆, ibland ★★★. Stjärnorna verkar bero på hur rundorna faller ut, inte bara på träffsäkerheten. Spelkoden är densamma som i bygge 17 och på webben.
 
 ## Inte testat på riktig iPhone
 
-- **Bygget:** själva Xcode-bygget och SwiftPM-upplösningen. Det finns ingen Mac här, och det är just det som Purchase check gör.
-- **Riktiga köp:** StoreKit, varken i sandbox eller med `KlampStore.storekit` i simulatorn. Testerna ovan kör mot en låtsasbutik (`tests/iap_mock.js`).
-- **iOS 27-starten:** Marcus scenändringar är inte körda här, eftersom de bara syns i en riktig iOS-app.
-- **Spelkänslan på telefonen:**
-  - Mardröm med touch: om de snäva fönstren känns rättvisa med telefonens ljudfördröjning (kalibreringen räknas med)
-  - styrningen i Flotthoppet
-  - vibration och ljudfördröjning
-- **Sparningen:** att sparfilen återställs från Preferences i en riktig WKWebView efter att appen rensats eller startats om.
-- **Prestanda:** hur spelet flyter och hur varm telefonen blir på äldre iPhones.
+- **Bygget:** själva Xcode-bygget av den här commiten. Koden är densamma som i bygge 17, som byggde.
+- **Köpet:** riktigt köp, avbrott, omstart och Återställ köp i det nya bygget.
+- **Lagg på äldre telefoner:** om orkesterstilen hackar, och om 8-bit håller längre.

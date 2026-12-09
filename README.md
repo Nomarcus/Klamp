@@ -70,6 +70,8 @@ python3 tests/app_check.py                          # app readiness: offline, ha
 python3 tests/iap_flow.py                           # free part and purchase gate with the test store
 python3 tests/iap_chapter.py                        # play all of chapter 1 for free, then buy (takes a few minutes)
 python3 tests/ios_build_check.py                    # the iOS build: no test buttons, normal progression, purchase (run npm run build:ios && npx cap copy ios first)
+python3 tests/iap_diag.py                           # every purchase outcome in the iOS build, with purchase diagnostics off and on
+python3 tests/mem_soak.py 15 ork                    # long session: checks that memory, audio nodes and audio load don't grow
 ```
 
 Screenshots and recordings end up in `tests/out/`.

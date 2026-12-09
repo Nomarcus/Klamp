@@ -23,6 +23,7 @@ workflows:
           cmp www/index.html ios/App/App/public/index.html
           if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
           plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
+          if grep -q KlampIAPDiagnostics ios/App/App/Info.plist; then echo "The purchase diagnostics flag must not be in this build"; exit 1; fi
       - name: Sign and build the internal beta
         script: |
           set -e
@@ -90,6 +91,7 @@ workflows:
           cmp www/index.html ios/App/App/public/index.html
           if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
           plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
+          if grep -q KlampIAPDiagnostics ios/App/App/Info.plist; then echo "The purchase diagnostics flag must not be in this build"; exit 1; fi
       - name: Sign and export for App Store
         script: |
           set -e
@@ -97,61 +99,6 @@ workflows:
           (
             cd ios/App
             agvtool new-version -all "$((PROJECT_BUILD_NUMBER + 5))"
-          )
-          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
-    artifacts:
-      - build/ios/ipa/*.ipa
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: false
-        submit_to_app_store: false
-
-  # Internt TestFlight-diagnosbygge (bara interna testare). Startar av sig själv vid push till klamp/iap-diagnostics.
-  # Samma app som App Store-kandidaten, men köpkortet och inställningarna visar en köpdiagnos
-  # (bygge, produkt-ID, App Store-land, pris, vilket steg köpet stannade på och felkod).
-  # Inga kontouppgifter, lösenord eller kvitton visas eller loggas.
-  klamp-iap-diagnostics:
-    name: Klamp - IAP diagnostics (internal TestFlight)
-    max_build_duration: 45
-    instance_type: mac_mini_m2
-    integrations:
-      app_store_connect: Codemagic
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: 'klamp/iap-diagnostics'
-          include: true
-          source: true
-      cancel_previous_builds: true
-    environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.nomarcus.klamp
-      xcode: latest
-      node: 24
-    scripts:
-      - name: Install, check and package the game
-        script: |
-          set -e
-          npm ci
-          npm test
-          npm run build:ios
-          npx cap sync ios
-          python3 tests/syntax_check.py www/index.html
-          cmp www/index.html ios/App/App/public/index.html
-          if grep -q -e 'id="bGold"' -e 'data-t="allOpen"' -e 'SET.allOpen' ios/App/App/public/index.html; then echo "Test buttons are still in the app"; exit 1; fi
-          plutil -replace KlampIAPDiagnostics -bool YES ios/App/App/Info.plist
-          plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
-      - name: Sign and build the internal diagnostics beta
-        script: |
-          set -e
-          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly":true}'
-          (
-            cd ios/App
-            agvtool new-version -all "$((PROJECT_BUILD_NUMBER + 5))"
-            echo "Diagnostics build number: $((PROJECT_BUILD_NUMBER + 5))"
           )
           xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
     artifacts:

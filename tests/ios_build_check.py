@@ -61,6 +61,8 @@ async def main():
     html = FILE.read_text(encoding='utf-8')
     check('paketet: ingen Testguld-knapp eller klickfunktion', 'bGold' not in html and 's_tgold"' not in html)
     check('paketet: ingen Öppna alla banor och ingen SET.allOpen', 'data-t="allOpen"' not in html and 'SET.allOpen' not in html)
+    plist = (ROOT / 'ios' / 'App' / 'App' / 'Info.plist').read_text(encoding='utf-8')
+    check('Info.plist: köpdiagnosen är av (ingen KlampIAPDiagnostics)', 'KlampIAPDiagnostics' not in plist)
     async with async_playwright() as p:
         b = await p.chromium.launch(**launch_kw())
         allerr = []
