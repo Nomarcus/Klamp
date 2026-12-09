@@ -24,6 +24,7 @@ You can also tap the drum buttons on mobile.
 ## What's in the game
 
 - **Saga:** a long adventure map with 36 stops across 6 chapters. It mixes 20 marching levels with 16 mini-games, and has fog, landmarks and a troop that walks between the stops.
+- **Boss fights:** every chapter has a boss with its own drum beat, and the beat changes when the boss is down to half. Bosses keep their guard up, so normal attacks barely hurt. Nail the boss's beat and thunder strikes, and the boss is open for one full blow. The nine bosses are the Draug King, the Lantern Man, the Nix, the Mountain Giant, the Frost Giant, the Mountain King, the Lindworm, Surt and Fenrir.
 - **Free play:** in The Silent Drum (chapter 3) the chief stays silent. You drum the commands from memory and choose them yourself: march, attack, shield, retreat or rest. A yellow **!** over an enemy means an attack is coming (SHIELD). A red **!** means a huge one (RETREAT).
 - **Mini-games (8):** Jarl's Feast, Longship, The Escape, Smithy, Shield Wall, Duel, Ice Fishing and Eagle Flight.
   - Each has a normal mode, a hard mode, a **Nightmare** mode and an endless mode.
@@ -58,6 +59,7 @@ python3 tests/mini_bot.py perfect ship:1,hall:2     # play mini-games (1 = norma
 python3 tests/level_bot.py 0 sloppy                 # play a level with a sloppy bot
 python3 tests/level_bot.py 2 sprint                 # perfect, plus a CLANG on every 'and' in MARCH (sprint march)
 python3 tests/saga_flow.py                          # saga map: fail, skip, move on
+python3 tests/boss_check.py                         # every boss level: the boss's own beat, thunder strikes, perfect wins
 python3 tests/level_bot.py 9 perfect                # free play (fri1); modes: perfect | sloppy | noshield | none
 python3 tests/free_saga.py                          # free play in the saga: win it and open the next stop
 python3 tests/free_shots.py                         # screenshots of free play
