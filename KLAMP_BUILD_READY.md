@@ -4,7 +4,7 @@
 **Grund:** `4454e1a` på `klamp/iap-diagnostics`, alltså koden bakom TestFlight 1.0 (17). Där fungerade köpet på en riktig iPhone: 39 kr, hela sagan upplåst och kvar efter omstart.
 **Skriven:** 9 december 2026, efter att testerna nedan gått igenom.
 
-Spelet (`index.html`) och köpkoden (`ios/App/App/KlampStorePlugin.swift`) är **byte för byte samma** som i bygge 17. Releasegrenen ändrar bara byggflöden, tester och dokumentation.
+**Uppdaterad 10 december 2026:** bossfighterna från main (PR #9, `f242daa`) är inslagna i merge `0d67c0c`. Köpkoden (`ios/App/App/KlampStorePlugin.swift`) och köpspärren i `index.html` är oförändrade sedan bygge 17. Den enda konflikten var testkroken `window.__klamp`, som nu har både köpets och bossarnas exporter.
 
 ## Det här ska byggas
 
@@ -29,6 +29,13 @@ Inget flöde startar av sig självt vid push till den här grenen.
 | `51c3dc9` | Dokumentation av marschen (`ae1e022`) och Mardröm i alla nio minispel (`cb48ee6`, PR 8) |
 
 Marcus iOS-ändringar finns också med: scenstödet (`843979d`, `89d862e`), App Store-flödet (`efbcf90`) och diagnosbygget (`4454e1a`).
+
+## Bossfighter (PR #9)
+
+- Varje kapitel har en boss med en egen trumtakt i två faser: Draugkungen, Lyktgubben, Näcken, Bergsjätten, Rimtursen, Bergakungen, Lindormen, Surt och Fenrir.
+- Testat på main före merge: `boss_check.py` vann alla nio bossbanor med perfect-botten. Alla banor och alla nio minispel vann också med perfect, och `app_check.py` gick igenom.
+- Testat på releasecommiten: `syntax_check.py` och `npm run build:ios` gick igenom, och `cap copy ios` gav en identisk kopia (`cmp`). Testknapparna och diagnosnyckeln saknas.
+- Köptesterna nedan kördes på `3f1c4ce`, före bossarna. Bossarna rör inte köpkoden.
 
 ## Ändrat i releasegrenen
 
